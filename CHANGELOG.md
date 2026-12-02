@@ -2,10 +2,12 @@
 
 ## 0.2.6 · Desktop Foundation
 
+- GitHub Connection valida la credencial antes de guardarla en el llavero del sistema. El motor Rust limita las operaciones a GitHub y filtra la procedencia de cada contribución antes de entregarla al dashboard.
+- Caché local de REST público y controles para limpiar caché e historial. Modo anónimo verificado en la app nativa.
 - Shell React/Vite empaquetable, navegación local, iconos de escritorio y configuración Tauri 2.
 - Checkpoint verificado y decisión de migrar el shell de Next.js a Vite/Tauri 2.
 
-## 0.2.5 · En revisión
+## 0.2.5 · Aprobación provisional del supervisor (95/100)
 
 - La bienvenida de cinco pasos permite seleccionar tema, consultar un perfil público o elegir la demo. Settings y la paleta permiten repetir la bienvenida y el tutorial contextual sobre seis controles del dashboard.
 - Galería de los seis temas, cinco pasos de bienvenida y vídeo del tour. Plan documentado de migración a escritorio.

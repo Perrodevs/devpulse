@@ -5,11 +5,13 @@ import { defaults } from "@/preferences/model";
 import { usePreferences, updatePreferences } from "@/preferences/store";
 import { ThemePicker } from "@/components/ThemePicker";
 import { requestGuide } from "./guidance/controller";
+import { GitHubConnection, LocalData } from "./GitHubConnection";
 export function Settings() {
   const p = usePreferences() ?? defaults;
   const [notice, setNotice] = useState("");
   return (
     <div className="settingsgrid">
+      <GitHubConnection />
       <section id="appearance" className="panel chartpanel appearance-panel">
         <h2>
           <Palette />
@@ -82,6 +84,7 @@ export function Settings() {
         <p className="caption">Version 0.2.6 · Desktop</p>
         <p>Explore public GitHub activity, languages and repositories.</p>
       </section>
+      <LocalData />
     </div>
   );
 }

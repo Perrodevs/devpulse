@@ -116,7 +116,7 @@ export function createEngine(client = new GitHubClient(), ttl = 300000) {
             notes.push("Public events unavailable. " + explain(e));
             return null;
           }),
-        client.token
+        client.authenticated
           ? contributions(client, user, sig).catch((e) => {
               notes.push(
                 "Public contributions could not be verified. " + explain(e),
@@ -126,9 +126,9 @@ export function createEngine(client = new GitHubClient(), ttl = 300000) {
           : Promise.resolve(null),
         directory(),
       ]);
-      if (!client.token)
+      if (!client.authenticated)
         notes.push(
-          "Contribution calendar requires a server-side GitHub token.",
+          "Contribution calendar requires a connection in desktop Settings.",
         );
       sig.throwIfAborted();
       const repositories = [...repos.values()];

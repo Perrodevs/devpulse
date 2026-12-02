@@ -115,7 +115,7 @@ it("paginates, deduplicates, caps byte lookups and operates without credentials"
     if (u.pathname.endsWith("/languages")) return Response.json({ Rust: 15 });
     if (u.pathname.endsWith("/public")) return Response.json([]);
     return Response.json(p);
-  }, "");
+  }, false);
   const data = await createEngine(client).details("octocat", sig);
   expect(data.repositories).toHaveLength(101);
   expect(data.complete).toBe(true);
@@ -129,7 +129,7 @@ it("maps 404, network and rate errors and observes cooldown", async () => {
     async () =>
       new Response(null, { status: 429, headers: { "Retry-After": "70" } }),
   );
-  const c = new GitHubClient(f, "");
+  const c = new GitHubClient(f, false);
   for (let i = 0; i < 2; i++)
     await expect(c.request("/users/a", sig)).rejects.toMatchObject({
       code: "rate",
@@ -145,7 +145,7 @@ it("maps 404, network and rate errors and observes cooldown", async () => {
     ],
   ] as const)
     await expect(
-      new GitHubClient(fn, "").request("/users/a", sig),
+      new GitHubClient(fn, false).request("/users/a", sig),
     ).rejects.toMatchObject({ code });
 });
 it("shares simultaneous reads and expires cached records", async () => {
@@ -209,14 +209,14 @@ it("cancels one subscriber without interrupting another reader", async () => {
 it("distinguishes a forbidden credential from GraphQL throttling over HTTP 200", async () => {
   const denied = new GitHubClient(
     async () => new Response("Forbidden", { status: 403 }),
-    "",
+    false,
   );
   await expect(denied.request("/users/a", sig)).rejects.toMatchObject({
     code: "denied",
   });
   const client = new GitHubClient(
     async () => Response.json({ errors: [{ type: "RATE_LIMITED" }] }),
-    "",
+    false,
   );
   await expect(
     client.request("/graphql", sig, { query: "test" }),

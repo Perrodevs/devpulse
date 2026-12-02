@@ -7,7 +7,9 @@ import { LiveWorkspace } from "@/features/LiveWorkspace";
 import { dataset, demoProvider } from "@/data/demo";
 import { nav } from "@/config/navigation";
 import { normalizeUsername } from "@/lib/username";
-import { useLocation } from "./navigation";
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { useRouter, useLocation } from "./navigation";
 import type { Scenario } from "@/domain/model";
 import "@/app/globals.css";
 function Demo({
@@ -37,6 +39,31 @@ function Demo({
   );
 }
 function App() {
+  const router = useRouter();
+  useEffect(() => {
+    if (!isTauri()) return;
+    const listener = listen<string>("workspace-action", ({ payload }) => {
+      if (document.querySelector("dialog[open]")) return;
+      if (payload === "pulse-settings") router.push("/settings");
+      if (payload === "pulse-search")
+        document.querySelector<HTMLButtonElement>(".tools .search")?.click();
+    });
+    const external = (event: MouseEvent) => {
+      const link = (event.target as Element)?.closest<HTMLAnchorElement>(
+        "a[href]",
+      );
+      if (!link || !/^https?:/i.test(link.getAttribute("href") ?? "")) return;
+      event.preventDefault();
+      void invoke("open_external", { url: link.href }).catch(() =>
+        window.alert("This external link could not be opened."),
+      );
+    };
+    document.addEventListener("click", external, true);
+    return () => {
+      void listener.then((unlisten) => unlisten());
+      document.removeEventListener("click", external, true);
+    };
+  }, [router]);
   const path = useLocation(),
     url = new URL(path, "https://devpulse.local");
   const slug = url.pathname.slice(1);

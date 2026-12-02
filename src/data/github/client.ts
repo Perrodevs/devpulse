@@ -86,7 +86,7 @@ export class GitHubClient {
   private blocked = new Map<string, number>();
   constructor(
     private fetcher: typeof fetch = fetch,
-    readonly token: string | undefined = undefined,
+    readonly authenticated = false,
   ) {}
   async request(
     path: string,
@@ -119,9 +119,6 @@ export class GitHubClient {
           Accept: "application/vnd.github+json",
           "User-Agent": "DevPulse/0.2",
           "X-GitHub-Api-Version": "2022-11-28",
-          ...(body && this.token
-            ? { Authorization: "Bearer " + this.token }
-            : {}),
         },
         redirect: "error",
         cache: "no-store",

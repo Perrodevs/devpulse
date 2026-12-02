@@ -13,6 +13,7 @@ import { ThemePicker } from "@/components/ThemePicker";
 import { usePreferences } from "@/preferences/store";
 import { themes } from "@/preferences/model";
 import { normalizeUsername } from "@/lib/username";
+import { workspaceResponse } from "@/desktop/transport";
 import type { ProfileResult } from "@/domain/github";
 const steps = [
   "Welcome to DevPulse",
@@ -66,9 +67,7 @@ function Lookup({
     active.current = req;
     setStatus("Looking up public profile…");
     try {
-      const r = await fetch("/api/developer/" + name + "?section=profile", {
-        signal: req.signal,
-      });
+      const r = await workspaceResponse(name, "profile", req.signal);
       if (!r.ok) {
         setStatus(
           r.status === 404

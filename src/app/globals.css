@@ -1,9 +1,22 @@
 @import "tailwindcss";
 @import "../preferences/themes.css";
 @import "../features/guidance/guidance.css";
-@font-face{font-family:Geist;src:url('/fonts/Geist-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url('/fonts/GeistMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{--font-geist-sans:Geist;--font-geist-mono:"Geist Mono"}
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --font-geist-sans: Geist;
+  --font-geist-mono: "Geist Mono";
+}
 * {
   box-sizing: border-box;
 }
@@ -1107,4 +1120,28 @@ dialog::backdrop {
 #analytics,
 #repositories {
   scroll-margin: 14px;
+}
+.connection-panel {
+  grid-column: 1/-1;
+}
+.connection-panel > p,
+.connection-form p {
+  margin: 8px 0;
+}
+.connection-form {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  justify-items: start;
+}
+.connection-form label {
+  display: grid;
+  gap: 5px;
+  width: min(360px, 100%);
+}
+.connection-form input {
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--bg);
+  padding: 7px 10px;
 }

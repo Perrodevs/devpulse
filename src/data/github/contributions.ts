@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { GitHubClient, EngineError } from "./client";
 import { periodStart } from "../../lib/username";
-const query = `query PublicActivity($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){totalRepositoriesWithContributedCommits commits:commitContributionsByRepository(maxRepositories:50){contributions(first:100){pageInfo{hasNextPage} nodes{isRestricted occurredAt commitCount repository{visibility}}}} issues:issueContributions(first:100){pageInfo{hasNextPage} nodes{isRestricted occurredAt source:issue{repository{visibility}}}} pulls:pullRequestContributions(first:100){pageInfo{hasNextPage} nodes{isRestricted occurredAt source:pullRequest{repository{visibility}}}} reviews:pullRequestReviewContributions(first:100){pageInfo{hasNextPage} nodes{isRestricted occurredAt repository{visibility}}} repos:repositoryContributions(first:100){pageInfo{hasNextPage} nodes{isRestricted occurredAt repository{visibility}}}}}}`;
 const visibility = z.object({
   visibility: z.enum(["PUBLIC", "PRIVATE", "INTERNAL"]),
 });
@@ -77,7 +76,6 @@ export async function contributions(
     depth: number,
   ): Promise<{ date: string; count: number }[]> {
     const raw = await client.request("/graphql", signal, {
-      query,
       variables: {
         login: user,
         from: from + "T00:00:00Z",

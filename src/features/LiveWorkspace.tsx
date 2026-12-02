@@ -7,6 +7,7 @@ import { Heatmap } from "./Heatmap";
 import { Languages } from "./Languages";
 import { Repositories } from "./Repositories";
 import { periodStart } from "@/lib/username";
+import { workspaceResponse } from "@/desktop/transport";
 import { number } from "@/lib/metrics";
 class RequestFailure extends Error {
   constructor(
@@ -18,13 +19,10 @@ class RequestFailure extends Error {
 }
 async function read<T>(
   user: string,
-  section: string,
+  section: "profile" | "details",
   signal: AbortSignal,
 ): Promise<T> {
-  const r = await fetch("/api/developer/" + user + "?section=" + section, {
-    signal,
-    cache: "no-store",
-  });
+  const r = await workspaceResponse(user, section, signal);
   if (!r.ok) {
     const errors: Record<string, string> = {
       denied: "GitHub denied access",
