@@ -1,33 +1,22 @@
-# Arquitectura
+# Arquitectura de DevPulse Desktop
 
-Next.js App Router resuelve las ocho vistas mediante una ruta opcional con segmentos validados. Una ruta desconocida produce 404. El layout compartido mantiene navegación, apariencia y búsqueda entre vistas. Los componentes de servidor esperan al proveedor y entregan objetos serializables a la interfaz. Suspense muestra la carga y la frontera de lectura convierte una respuesta vacía o una excepción en una vista recuperable.
+Tauri 2 carga archivos locales generados por Vite en WKWebView en macOS o WebView2 en Windows. React dibuja el dashboard compartido. La dirección interna usa el fragmento de la URL para que abrir un perfil o navegar por el historial funcione dentro del bundle. La preview de desarrollo conserva las rutas HTTP para abrir vistas en el navegador. [Decisión de arquitectura](adr/desktop-architecture.md).
 
-| Directorio            | Responsabilidad                                          |
-| --------------------- | -------------------------------------------------------- |
-| src/app               | Layout, rutas, metadatos y estilos                       |
-| src/config            | Registro de navegación                                   |
-| src/domain            | Contratos de datos y proveedor                           |
-| src/data              | Fixture determinista y proveedor de demostración         |
-| src/features          | Dashboard, directorio, calendario, lenguajes y actividad |
-| src/components        | Shell, paleta, identidad, métricas y estados             |
-| src/lib               | Formato, periodos, niveles y filtrado                    |
-| tests/unit, tests/e2e | Invariantes y flujos de usuario                          |
-| screenshots           | Capturas reales del navegador                            |
+| Módulo | Responsabilidad |
+| --- | --- |
+| src/desktop | Punto de entrada, navegación, adaptación del transporte IPC y caché REST |
+| src/domain, src/data | Contratos, demo local, normalización, cálculo y cobertura |
+| src/features, src/components | Dashboard, repositorios, lenguajes, actividad, estados de carga y búsqueda |
+| src/preferences | Seis temas, movimiento y estado del onboarding |
+| src-tauri/src | Ventana y menú, comandos tipados, repositorio de credenciales, HTTPS con GitHub y filtro GraphQL |
+| vite.config.ts | Servidor de desarrollo y preview de pruebas con middleware REST anónimo |
 
-En la demostración, el snapshot termina el 31 de diciembre de 2025 UTC. Los periodos son los últimos 3, 6 o 12 meses de ese año. Las contribuciones y la cronología se filtran por periodo. Repositorios, seguidores, estrellas y lenguajes describen el snapshot final. Las minigráficas representan muestras del periodo. El porcentaje por lenguaje representa volumen de código simulado. El calendario usa fechas UTC y una semilla fija.
+## Carga de un perfil
 
-En la demo, la paleta consulta un índice de nombres recibido del servidor. La búsqueda de repositorios combina texto, topics y lenguaje. El tema se guarda en localStorage. La demo funciona sin credenciales.
+La vista pide primero la identidad y después sus detalles. El proveedor comparte trabajos simultáneos, controla límites y conserva resultados verificados cuando falla una sección. En escritorio, el adaptador transforma cada operación en un comando nativo. Rust fija la URL y sanea las respuestas autenticadas. El proveedor valida los datos antes de contar repositorios o sumar contribuciones. La demo lee un snapshot local cuyo cierre es el 31 de diciembre de 2025. [Motor](GITHUB_ENGINE.md) · [Cálculos](DATA_METHODOLOGY.md).
 
-## Fase 02
+## Integración con el sistema
 
-App Router resuelve /developer/[username] antes de la ruta genérica. LiveWorkspace carga perfil y detalle de forma progresiva y cancela peticiones cuando cambia la cuenta. Reutiliza el shell, identidad, directorio, calendario y visualización de lenguajes. El origen demo o GitHub queda identificado en el shell. ProfileSearch conserva solo usernames públicos de consultas exitosas.
+El menú Workspace permite abrir búsqueda y Settings. Los enlaces HTTPS externos se abren en el navegador predeterminado después de validarlos. La ventana principal restaura posición, tamaño y maximización con el plugin window-state. Su tamaño inicial es 1280 × 840 y su mínimo es 760 × 540.
 
-El handler src/app/api/developer/[username]/route.ts valida la entrada y delega en src/data/github/provider.ts. El cliente externo concentra origen, timeout y cuotas. normalize.ts verifica respuestas con Zod y convierte campos REST al dominio. contributions.ts verifica y agrupa registros GraphQL. src/domain/github.ts define los tipos serializables y DataProvider admite contratos de entrada y salida por proveedor. Las vistas no importan clientes externos ni tokens.
-
-[Motor y endpoints](GITHUB_ENGINE.md) · [Criterios de cálculo](DATA_METHODOLOGY.md)
-
-## Fase 02.5
-
-El modelo de preferencias y el catálogo viven en src/preferences. El layout inicializa los atributos visuales antes de pintar. El store del cliente difunde los cambios mediante useSyncExternalStore. Las dos vistas del selector reutilizan ThemePicker. El shell monta Guidance, que coordina bienvenida y tutorial con la navegación. Settings y la paleta pueden solicitar una guía sin modificar el estado del motor de GitHub. La búsqueda de bienvenida reutiliza el endpoint público de identidad.
-
-[Motor de temas](THEME_ENGINE.md) · [Interacción y foco](ONBOARDING.md) · [Adaptación futura a escritorio](DESKTOP_MIGRATION_PLAN.md)
+El origen local de la webview conserva temas, movimiento, estado de bienvenida, historial y caché pública. El llavero tiene una entrada independiente para la credencial. La vista de navegador usa su propio almacenamiento de origen. [Temas](THEME_ENGINE.md) · [Bienvenida y tour](ONBOARDING.md) · [Frontera de seguridad](CREDENTIAL_SECURITY.md).

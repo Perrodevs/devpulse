@@ -1,39 +1,21 @@
 # Convenciones de DevPulse
 
-Mantén TypeScript estricto. Usa npm y conserva el lockfile. Las rutas componen módulos en src/features y los componentes reciben tipos de src/domain. La lectura de datos pasa por DataProvider en el servidor. Evita que los componentes importen fixtures. Define colores de interfaz en globals.css y colores de lenguaje en lib/metrics.ts.
+## Desarrollo
 
-Mantén navegación por teclado, etiquetas en controles, foco visible y verificación en móvil. Los controles deben tener efectos observables. Identifica las rutas futuras. No agregues GitHub, autenticación, IA, publicación ni acceso privado durante la fase 01. No coloques credenciales en variables NEXT_PUBLIC_.
+DevPulse es una aplicación local para macOS y Windows. Conserva TypeScript estricto, el lockfile de npm y Cargo.lock. Las vistas componen módulos de src/features y reciben tipos de src/domain. El proveedor TypeScript valida y agrega datos públicos. Rust controla el transporte nativo y el almacén de credenciales. El modo demo usa el mismo shell y datos reproducibles.
 
-Antes de entregar ejecuta lint, typecheck, test, build y e2e. Actualiza documentación, pruebas y capturas si cambia el comportamiento. Mantén la información de demostración reproducible.
+Mantén la vista Vite con HMR en loopback, en el puerto 4173. Reutiliza la instancia del proyecto si ya está activa. Las pruebas E2E usan el puerto 4182. La aplicación instalada debe arrancar desde sus recursos empaquetados y funcionar sin un servidor Node. Comprueba en la ventana nativa cualquier cambio en navegación, seguridad o integración del sistema.
 
-<!-- BEGIN:nextjs-agent-rules -->
+Usa los tokens de src/preferences/themes.css y conserva Ember como tema inicial. Verifica teclado, foco, movimiento reducido, estado de bienvenida y vista móvil. Al modificar preferencias, prueba la migración, la persistencia y la aplicación del tema antes del primer render. Mantén las etiquetas de las métricas parciales y los estados de datos indisponibles.
 
-## This is NOT the Next.js you know
+## Integración de GitHub
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+El alcance incluye exclusivamente datos públicos. Mantén REST anónimo y la operación GraphQL fijada en Rust. Valida argumentos y procedencia de los datos antes de cruzar IPC. Guarda la credencial opcional únicamente en el almacén del sistema. Mantén secretos fuera de la interfaz después del alta, de logs, capturas, fixtures y archivos de entorno. Al cambiar permisos de IPC o destinos de red revisa las capabilities y CSP.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+Antes de entregar ejecuta lint, typecheck, tests, build, E2E, rustfmt, Clippy y pruebas Rust. Registra el sistema real usado y qué verificaciones requirieron credencial. Para cambios de empaquetado comprueba el instalador, el arranque y el cierre. [Comandos](docs/DESKTOP_BUILD.md).
 
 ## Protocolo permanente de Git y GitHub
 
-Trabaja en el repositorio privado Perrodevs/devpulse. Verifica rama y remote antes de sincronizar y conserva el historial existente. Registra cambios funcionales y verificados mediante Conventional Commits incrementales, actualiza CHANGELOG.md y ejecuta git push después de cada commit verificado. Crea un tag de versión al finalizar cada fase aprobada por el supervisor. No uses force push, reescritura destructiva ni eliminación de historial.
+Verifica la rama y el remote del repositorio privado Perrodevs/devpulse. Conserva el historial. Usa Conventional Commits incrementales después de cada implementación funcional verificada. Actualiza CHANGELOG.md y haz push de cada commit verificado. Revisa el staging para excluir tokens, credenciales, archivos .env e información sensible.
 
-Excluye tokens, credenciales, archivos .env con valores y datos sensibles. Revisa el staging antes del commit. Solo el Product Owner puede autorizar la publicación del repositorio. En cada entrega informa commits, hashes, rama, estado de push y URL del repositorio.
-
-Durante la fase 02 se permite exclusivamente la integración con datos públicos de GitHub. El token opcional reside en el servidor. Mantén activa la vista de desarrollo con HMR en loopback. Ejecuta las pruebas de producción en un puerto separado.
-
-## Personalización y dirección de producto
-
-DevPulse será una aplicación de escritorio open source para Windows y macOS. Mantén el repositorio privado hasta la autorización de lanzamiento. En fase 02.5 conserva la app local con HMR. La migración a Tauri, las credenciales nativas y los paquetes instalables requieren autorización para fase 02.6.
-
-Usa los tokens de src/preferences/themes.css y mantén Ember como valor predeterminado. Al cambiar el modelo persistido, prueba arranque antes de pintar, migración e hidratación. Respeta el movimiento reducido del sistema y del usuario. Las pruebas del primer inicio empiezan con preferencias vacías. Para cambios visuales verifica demo y datos públicos, navegación por teclado y viewport móvil. La fase 02.5 requiere aprobación del supervisor antes de etiquetarse.
+Crea el tag de cada versión cuando el supervisor apruebe la fase. La fase 02.6 está en revisión. Se prohíben el force push y la eliminación o reescritura destructiva del historial. El repositorio permanece privado hasta que el Product Owner autorice el lanzamiento oficial. Al entregar, informa los commits con sus hashes, rama, estado del push y URL. La fase 03 requiere autorización independiente.

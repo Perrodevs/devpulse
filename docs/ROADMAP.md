@@ -1,23 +1,11 @@
 # Roadmap
 
-## Fase 01 · Implementado
+| Fase | Estado y alcance |
+| --- | --- |
+| 01 | Fundación y dashboard demo. Aprobación provisional de 92/100. Tag v0.1.0 |
+| 02 | Motor público, paginación y estados parciales. Evaluación provisional de 94/100. La comprobación del calendario con credencial dedicada sigue abierta |
+| 02.5 | Seis temas, onboarding y tutorial. Aprobación provisional de 95/100. Tag v0.2.5 |
+| 02.6 | Escritorio Tauri en revisión. macOS arm64 ejecutado, x86_64 compilado y abierto mediante Rosetta. Windows x64 preparado para validación en Windows |
+| 03 | Pendiente de autorización y especificación del supervisor |
 
-Workspace local, snapshot tipado, dashboard, directorio, temas, búsqueda, filtros, ordenamiento, periodos, estados de carga/vacío/error, navegación y verificación automatizada.
-
-## Fase 02 · Evaluación provisional 94/100
-
-Búsqueda de perfiles públicos, integración REST y GraphQL, rutas compartibles, bytes por lenguaje, feed público, paginación, controles de cuota, caché con TTL y estados parciales. Ver [informe y limitaciones](PHASE_02_REPORT.md).
-
-Queda pendiente la verificación del calendario desde la instancia local con una credencial pública de mínimo privilegio antes de etiquetar v0.2.0.
-
-## Fase 02.5 · Implementada, en revisión
-
-Seis temas, preferencias persistentes, bienvenida, tour contextual y Settings. [Evidencias](PHASE_02_5_REPORT.md).
-
-## Fase 02.6 · Pendiente de autorización
-
-Migración de la aplicación local a escritorio con Tauri para Windows y macOS. [Plan técnico](DESKTOP_MIGRATION_PLAN.md).
-
-## Posterior · Pendiente
-
-Comparación entre perfiles e insights de IA requieren especificación independiente. Las rutas actuales indican explícitamente su disponibilidad futura.
+Antes de ampliar el producto conviene completar una instalación en Windows x64, probar allí el almacén de credenciales y recorrer la conexión con un token público fine-grained en la app instalada. La firma y distribución pública requieren una decisión del Product Owner. [Evidencias de escritorio](PHASE_02_6_REPORT.md) · [Fases anteriores](PHASE_02_5_REPORT.md).

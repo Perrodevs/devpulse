@@ -2,6 +2,7 @@
 
 ## 0.2.6 · Desktop Foundation
 
+- Guías de compilación y credenciales, informe con capturas y resultados por plataforma. El calendario con token fine-grained propio y la ejecución en Windows quedan pendientes de prueba.
 - Fast Refresh permite ver ediciones de componentes React en la preview sin recargar el documento. Comprobado en el servidor del proyecto.
 - Bundle macOS firmado ad hoc e instalador NSIS por usuario configurado para Windows. La revisión de dependencias sustituyó chrono por time.
 - GitHub Connection valida la credencial antes de guardarla en el llavero del sistema. El motor Rust limita las operaciones a GitHub y filtra la procedencia de cada contribución antes de entregarla al dashboard.

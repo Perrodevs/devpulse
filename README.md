@@ -1,41 +1,28 @@
-# DevPulse v0.2.5
+# DevPulse Desktop 0.2.6
 
-Dashboard local para explorar perfiles y repositorios públicos de GitHub. La página inicial conserva la demostración de la fase 01. Introduce un username o su URL pública para abrir un perfil real en /developer/[username]. También puedes buscarlo con Cmd/Ctrl + K.
+DevPulse permite explorar perfiles públicos de GitHub desde una ventana de escritorio. Busca un usuario o pega la URL de su perfil para ver sus repositorios, lenguajes y actividad. Puedes empezar con la demo, incluso sin conexión. El dashboard explica cuándo un cálculo tiene cobertura parcial.
 
-## Personalización
+La primera apertura permite escoger entre seis temas y recorrer los controles del dashboard. Para volver al tutorial, abre **Settings → Help & Getting Started**. La paleta de búsqueda se abre con Cmd/Ctrl + K. **Settings → GitHub Connection** permite habilitar el calendario público con una credencial opcional guardada en el sistema operativo.
 
-El primer inicio guía la elección de tema y perfil. Settings → Appearance contiene Obsidian, Ember, Midnight, Terminal, Dracula y Paper. Settings → Help & Getting Started permite repetir la bienvenida o el tour. También puedes abrirlos desde la paleta de comandos. Ember es el tema inicial.
+## Abrir en macOS
 
-DevPulse se orienta a una aplicación de escritorio open source para Windows y macOS. La vista de esta versión se ejecuta localmente. La migración a Tauri se propone para la fase 02.6. [Informe y capturas](docs/PHASE_02_5_REPORT.md) · [Plan de escritorio](docs/DESKTOP_MIGRATION_PLAN.md)
+Abre el DMG de tu arquitectura, arrastra DevPulse a Applications y abre la aplicación. El paquete de desarrollo de esta entrega tiene firma ad hoc. La app carga su interfaz desde el bundle y consulta GitHub directamente. La distribución pública requiere autorización del Product Owner.
 
-## Desarrollo local
+## Desarrollo
 
-Requiere Node.js 22.13 o posterior y npm. Desde el proyecto:
+Desde la raíz, con Node.js 22.13 o posterior, npm y las herramientas de Tauri instaladas, ejecuta:
 
 ```sh
 npm ci
-npm run dev -- -H 127.0.0.1 -p 4173
+npm run desktop:dev
 ```
 
-Abre [DevPulse](http://127.0.0.1:4173) o [el perfil de Octocat](http://127.0.0.1:4173/developer/octocat). El servidor de desarrollo aplica los cambios con HMR. Reutiliza la instancia activa si ya está escuchando en ese puerto.
+El comando inicia Vite y la ventana de desarrollo. Para trabajar solo en el navegador usa `npm run dev` y abre la vista local. La guía de compilación explica cómo compartir el servidor si ya está activo. [Vista con recarga en vivo](http://127.0.0.1:4173) · [Perfil de octocat](http://127.0.0.1:4173/developer/octocat).
 
-## Configuración opcional
+## Guías
 
-REST público funciona sin credenciales. Para habilitar el calendario GraphQL, copia .env.example a .env.local y configura GITHUB_TOKEN solo en el servidor. Usa una credencial fine-grained de mínimo privilegio con acceso de lectura únicamente a repositorios públicos, sin permisos de escritura ni acceso privado. Reinicia la instancia si actualizas su entorno. Nunca introduzcas el token en el navegador ni lo agregues a Git. GITHUB_CACHE_TTL_SECONDS admite 30–3600 segundos y por defecto vale 300.
-
-## Verificar
-
-```sh
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npx playwright install chromium
-npm run e2e
-```
-
-Playwright inicia su propia build en el puerto 4182 y la detiene al terminar. Las capturas de regresión se generan en test-results/screenshots/. Las evidencias de entrega permanecen en screenshots/. Para ejecutar el build manualmente en otro puerto: `npm run start -- -H 127.0.0.1 -p 4180`.
-
-## Documentación
-
-[Arquitectura](docs/ARCHITECTURE.md) · [Motor de GitHub](docs/GITHUB_ENGINE.md) · [Metodología](docs/DATA_METHODOLOGY.md) · [Sistema visual](docs/DESIGN_SYSTEM.md) · [Informe de fase 02](docs/PHASE_02_REPORT.md) · [Informe de fase 01](docs/PHASE_01_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Convenciones](AGENTS.md)
+- [Desarrollo, pruebas, firma y compilación por plataforma](docs/DESKTOP_BUILD.md)
+- [Conexión de GitHub y almacenamiento de credenciales](docs/CREDENTIAL_SECURITY.md)
+- [Arquitectura](docs/ARCHITECTURE.md) · [Decisión de migración](docs/adr/desktop-architecture.md)
+- [Motor de GitHub](docs/GITHUB_ENGINE.md) · [Metodología de los datos](docs/DATA_METHODOLOGY.md)
+- [Informe de la fase 02.6 y capturas](docs/PHASE_02_6_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
