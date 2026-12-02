@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 · Desktop Foundation
+
+- Checkpoint verificado y decisión de migrar el shell de Next.js a Vite/Tauri 2.
+
 ## 0.2.5 · En revisión
 
 - La bienvenida de cinco pasos permite seleccionar tema, consultar un perfil público o elegir la demo. Settings y la paleta permiten repetir la bienvenida y el tutorial contextual sobre seis controles del dashboard.
