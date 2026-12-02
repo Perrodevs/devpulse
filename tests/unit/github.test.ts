@@ -184,3 +184,41 @@ it("counts only unrestricted contributions with explicit PUBLIC visibility", () 
   c.totalRepositoriesWithContributedCommits = 3;
   expect(publicDays(raw, day, day)).toBeNull();
 });
+
+it("cancels one subscriber without interrupting another reader", async () => {
+  const shared = new SharedReads<number>(new MemoryCache(), 100);
+  const one = new AbortController(),
+    two = new AbortController();
+  let release!: (n: number) => void;
+  let upstream: AbortSignal | undefined;
+  const load = (signal: AbortSignal) => {
+    upstream = signal;
+    return new Promise<number>((resolve) => {
+      release = resolve;
+    });
+  };
+  const first = shared.read("key", one.signal, load),
+    second = shared.read("key", two.signal, load);
+  await Promise.resolve();
+  one.abort();
+  await expect(first).rejects.toMatchObject({ code: "network" });
+  expect(upstream?.aborted).toBe(false);
+  release(7);
+  await expect(second).resolves.toBe(7);
+});
+it("distinguishes a forbidden credential from GraphQL throttling over HTTP 200", async () => {
+  const denied = new GitHubClient(
+    async () => new Response("Forbidden", { status: 403 }),
+    "",
+  );
+  await expect(denied.request("/users/a", sig)).rejects.toMatchObject({
+    code: "denied",
+  });
+  const client = new GitHubClient(
+    async () => Response.json({ errors: [{ type: "RATE_LIMITED" }] }),
+    "",
+  );
+  await expect(
+    client.request("/graphql", sig, { query: "test" }),
+  ).rejects.toMatchObject({ code: "rate" });
+});

@@ -28,6 +28,7 @@ async function read<T>(
   });
   if (!r.ok) {
     const errors: Record<string, string> = {
+      denied: "GitHub denied access",
       missing: "Profile not found",
       rate: "GitHub rate limit exceeded",
       busy: "Workspace request limit reached",

@@ -113,6 +113,8 @@ test("invalid URL is rejected before navigation", async ({ page }) => {
     .getByLabel("GitHub username or profile URL")
     .fill("https://example.org/octocat");
   await page.getByRole("button", { name: "Explore profile" }).click();
-  await expect(page.locator("main").getByRole("alert")).toContainText("Enter a username");
+  await expect(page.locator("main").getByRole("alert")).toContainText(
+    "Enter a username",
+  );
   await expect(page).toHaveURL(/\/$/);
 });

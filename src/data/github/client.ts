@@ -1,6 +1,7 @@
 export class EngineError extends Error {
   constructor(
-    public code: "invalid" | "missing" | "rate" | "network" | "schema" | "busy",
+    public code:
+      "invalid" | "missing" | "rate" | "network" | "schema" | "busy" | "denied",
     public status: number,
     public retry = 0,
   ) {
@@ -130,7 +131,13 @@ export class GitHubClient {
       const reset = Number(response.headers.get("x-ratelimit-reset")) * 1000;
       const exhausted = response.headers.get("x-ratelimit-remaining") === "0";
       if (exhausted) this.blocked.set(resource, Math.max(reset, now + 1000));
-      if (response.status === 429 || response.status === 403) {
+      const forbidden = response.status === 403;
+      const limitSignal =
+        exhausted ||
+        response.headers.has("retry-after") ||
+        (forbidden &&
+          /rate limit|secondary limit/i.test(await response.text()));
+      if (response.status === 429 || (forbidden && limitSignal)) {
         const retry = Math.max(
           1,
           Number(response.headers.get("retry-after")) ||
@@ -140,9 +147,27 @@ export class GitHubClient {
         this.blocked.set(resource, now + retry * 1000);
         throw new EngineError("rate", 429, retry);
       }
+      if (forbidden || response.status === 401)
+        throw new EngineError("denied", 403);
       if (response.status === 404) throw new EngineError("missing", 404);
       if (!response.ok) throw new EngineError("network", 502);
-      return await response.json();
+      const data = await response.json();
+      if (
+        body &&
+        Array.isArray(data?.errors) &&
+        data.errors.some(
+          (e: unknown) =>
+            typeof e === "object" &&
+            e !== null &&
+            "type" in e &&
+            e.type === "RATE_LIMITED",
+        )
+      ) {
+        const retry = Math.max(60, Math.ceil((reset - now) / 1000));
+        this.blocked.set(resource, now + retry * 1000);
+        throw new EngineError("rate", 429, retry);
+      }
+      return data;
     } catch (e) {
       if (e instanceof EngineError) throw e;
       throw new EngineError("network", 502);

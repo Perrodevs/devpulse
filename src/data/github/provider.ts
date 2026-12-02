@@ -19,6 +19,8 @@ function explain(e: unknown) {
   if (e instanceof EngineError) {
     if (e.code === "busy" || e.code === "rate")
       return "Request limit reached. Retry in " + e.retry + " s.";
+    if (e.code === "denied")
+      return "GitHub denied access. Check the public-read credential.";
     if (e.code === "network") return "GitHub network request failed.";
   }
   return "Response could not be verified.";

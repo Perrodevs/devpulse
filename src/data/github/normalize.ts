@@ -6,7 +6,7 @@ const timestamp = z.iso.datetime({ offset: true });
 const text = z.string().nullable();
 const profileSchema = z.object({
   login: z.string(),
-  type: z.literal("User"),
+  type: z.enum(["User", "Organization", "Bot"]),
   name: text,
   avatar_url: z.string(),
   bio: text,

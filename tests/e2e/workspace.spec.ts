@@ -77,9 +77,9 @@ for (const [width, height] of [
       ),
     ).toBe(true);
     if ([390, 1440, 1920].includes(width)) {
-      await mkdir("screenshots", { recursive: true });
+      await mkdir("test-results/screenshots", { recursive: true });
       await page.screenshot({
-        path: "screenshots/dashboard-" + width + "x" + height + ".png",
+        path: "test-results/screenshots/dashboard-" + width + "x" + height + ".png",
       });
     }
     if (width === 390) {
