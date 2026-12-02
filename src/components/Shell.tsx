@@ -1,0 +1,158 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Activity,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  ChevronRight,
+  Layers,
+} from "lucide-react";
+import { nav } from "@/config/navigation";
+import { Palette } from "./Palette";
+export function Shell({
+  children,
+  names,
+}: {
+  children: React.ReactNode;
+  names: string[];
+}) {
+  const path = usePathname();
+  const [compact, setCompact] = useState(false),
+    [mobile, setMobile] = useState(false);
+  const modal = useRef<HTMLDialogElement>(null),
+    drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const saved = localStorage.getItem("devpulse-theme") === "light";
+    document.documentElement.dataset.theme = saved ? "light" : "dark";
+    const handler = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (modal.current?.open) modal.current.close();
+        else modal.current?.showModal();
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+  function theme() {
+    const light = document.documentElement.dataset.theme === "light";
+    document.documentElement.dataset.theme = light ? "dark" : "light";
+    localStorage.setItem("devpulse-theme", light ? "dark" : "light");
+  }
+  const brand = (
+    <span className="brand">
+      <span className="brandmark">
+        <Activity size={22} strokeWidth={2.6} />
+      </span>
+      <span className="brandtext">DevPulse</span>
+    </span>
+  );
+  const links = (start: number, end: number) =>
+    nav.slice(start, end).map((n) => (
+      <Link
+        key={n.slug}
+        title={n.label}
+        aria-label={n.label}
+        aria-current={path === "/" + n.slug ? "page" : undefined}
+        onClick={() => drawer.current?.close()}
+        href={"/" + n.slug}
+      >
+        <n.icon size={17} />
+        <span>{n.label}</span>
+      </Link>
+    ));
+  const menu = (
+    <>
+      <div className="brandrow">{brand}</div>
+      <nav aria-label="Workspace">{links(0, 6)}</nav>
+      <div className="sidebottom">
+        <nav aria-label="Support">{links(6, 8)}</nav>
+        <div className="workspace">
+          <Layers size={17} />
+          <span>
+            Demo workspace<small>LOCAL ENVIRONMENT</small>
+          </span>
+        </div>
+      </div>
+    </>
+  );
+  return (
+    <div className={"shell " + (compact ? "compact" : "")}>
+      <a href="#main" className="skip">
+        Skip to content
+      </a>
+      <aside>{menu}</aside>
+      <dialog ref={drawer} onClose={() => setMobile(false)} className="drawer">
+        <button
+          className="icon close"
+          aria-label="Close navigation"
+          onClick={() => drawer.current?.close()}
+        >
+          <X />
+        </button>
+        {menu}
+      </dialog>
+      <div className="body">
+        <header className="top">
+          <div className="crumb">
+            <button
+              className="icon desktop"
+              aria-label="Toggle sidebar"
+              onClick={() => setCompact(!compact)}
+            >
+              {compact ? <PanelLeftOpen /> : <PanelLeftClose />}
+            </button>
+            <button
+              className="icon mobile"
+              aria-label="Open navigation"
+              aria-expanded={mobile}
+              onClick={() => {
+                drawer.current?.showModal();
+                setMobile(true);
+              }}
+            >
+              <Menu />
+            </button>
+            <span>Workspace</span>
+            <ChevronRight size={13} />
+            <strong>
+              {nav.find((n) => "/" + n.slug === path)?.label ?? "Page"}
+            </strong>
+          </div>
+          <div className="tools">
+            <button
+              className="search"
+              aria-label="Global search"
+              onClick={() => modal.current?.showModal()}
+            >
+              <Search size={15} />
+              <span>Search workspace...</span>
+              <kbd>⌘ K</kbd>
+            </button>
+            <span className="demo">
+              <i />
+              Demo mode
+            </span>
+            <button
+              className="icon"
+              aria-label="Toggle appearance"
+              onClick={theme}
+            >
+              <Moon className="moon" />
+              <Sun className="sun" />
+            </button>
+          </div>
+        </header>
+        <main id="main">{children}</main>
+      </div>
+      <Palette dialog={modal} names={names} />
+    </div>
+  );
+}

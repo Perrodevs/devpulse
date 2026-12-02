@@ -1,0 +1,7 @@
+node_modules
+.next
+package-lock.json
+screenshots
+test-results
+next-env.d.ts
+public
