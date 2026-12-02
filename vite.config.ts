@@ -1,3 +1,4 @@
+import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { fileURLToPath } from "node:url";
 import { bootstrap } from "./src/preferences/model";
@@ -53,7 +54,7 @@ function browserPreview(): Plugin {
   };
 }
 export default defineConfig({
-  plugins: [browserPreview()],
+  plugins: [react(), browserPreview()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   build: { target: "es2022" },
   server: { host: "127.0.0.1", strictPort: true },
