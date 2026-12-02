@@ -24,6 +24,12 @@ export function Shell({
   names: string[];
 }) {
   const path = usePathname();
+  const live = path.startsWith("/developer/");
+  const destination = (slug: string) =>
+    live && ["", "repositories", "analytics"].includes(slug)
+      ? path +
+        ({ repositories: "#repositories", analytics: "#analytics" }[slug] ?? "")
+      : "/" + slug;
   const [compact, setCompact] = useState(false),
     [mobile, setMobile] = useState(false);
   const modal = useRef<HTMLDialogElement>(null),
@@ -62,7 +68,7 @@ export function Shell({
         aria-label={n.label}
         aria-current={path === "/" + n.slug ? "page" : undefined}
         onClick={() => drawer.current?.close()}
-        href={"/" + n.slug}
+        href={destination(n.slug)}
       >
         <n.icon size={17} />
         <span>{n.label}</span>
@@ -77,7 +83,8 @@ export function Shell({
         <div className="workspace">
           <Layers size={17} />
           <span>
-            Demo workspace<small>LOCAL ENVIRONMENT</small>
+            {live ? "GitHub workspace" : "Demo workspace"}
+            <small>DEVPULSE v0.2.0</small>
           </span>
         </div>
       </div>
@@ -123,7 +130,8 @@ export function Shell({
             <span>Workspace</span>
             <ChevronRight size={13} />
             <strong>
-              {nav.find((n) => "/" + n.slug === path)?.label ?? "Page"}
+              {nav.find((n) => "/" + n.slug === path)?.label ??
+                (live ? "Public profile" : "Page")}
             </strong>
           </div>
           <div className="tools">
@@ -138,7 +146,7 @@ export function Shell({
             </button>
             <span className="demo">
               <i />
-              Demo mode
+              {live ? "Public GitHub" : "Demo mode"}
             </span>
             <button
               className="icon"
@@ -152,7 +160,7 @@ export function Shell({
         </header>
         <main id="main">{children}</main>
       </div>
-      <Palette dialog={modal} names={names} />
+      <Palette dialog={modal} names={live ? [] : names} />
     </div>
   );
 }

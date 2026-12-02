@@ -1,16 +1,28 @@
 import Image from "next/image";
 import { MapPin, CalendarDays } from "lucide-react";
 import type { Developer } from "@/domain/model";
-export function Profile({ profile: p }: { profile: Developer }) {
+import type { PublicProfile } from "@/domain/github";
+export function Profile({
+  profile: p,
+  live,
+}: {
+  profile: Developer;
+  live?: PublicProfile;
+}) {
   return (
     <section className="profile panel">
       <div className="profileart" aria-hidden />
-      <Image
-        src="/avatar.svg"
-        width={76}
-        height={76}
-        alt="Alex Morgan’s pixel avatar"
-      />
+      {(!live || live.avatar) && (
+        <Image
+          unoptimized
+          loading="eager"
+          referrerPolicy="no-referrer"
+          src={live?.avatar ?? "/avatar.svg"}
+          width={76}
+          height={76}
+          alt={p.handle + " avatar"}
+        />
+      )}
       <div className="identity">
         <div className="nameline">
           <h2>{p.name}</h2>
@@ -20,12 +32,17 @@ export function Profile({ profile: p }: { profile: Developer }) {
         <div className="metaline">
           <span>
             <MapPin />
-            {p.location}
+            {p.location || "Location unavailable"}
           </span>
           <span>
             <CalendarDays />
             Joined {p.joined}
           </span>
+          {live?.website && (
+            <a href={live.website} rel="noreferrer">
+              {new URL(live.website).hostname}
+            </a>
+          )}
         </div>
       </div>
     </section>

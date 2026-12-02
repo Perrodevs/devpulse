@@ -1034,3 +1034,111 @@ dialog::backdrop {
 [data-theme="light"] .sun {
   display: none;
 }
+.profile-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.profile-search label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--secondary);
+}
+.profile-search input {
+  font-size: 14px;
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+}
+.profile-search .button {
+  background: var(--tint);
+  color: var(--accent);
+}
+.profile-search [role="alert"] {
+  width: 100%;
+  color: var(--accent);
+}
+.refresh {
+  gap: 6px;
+}
+.refresh:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.coverage,
+.repodetails {
+  color: var(--secondary);
+  font-size: 13px;
+}
+.coverage {
+  padding: 10px 16px;
+}
+.coverage ul {
+  padding: 8px 18px;
+}
+.coverage summary,
+.repodetails summary {
+  cursor: pointer;
+}
+.topicbutton {
+  font: 11px var(--mono);
+  border-radius: 4px;
+  background: var(--raised);
+  padding: 3px 6px;
+}
+.repodetails {
+  margin: 0 0 10px;
+}
+.repodetails p {
+  margin: 5px 0;
+}
+.reponame h3,
+.identity,
+.langcontent li,
+.repo p,
+.metaline a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.repo footer,
+.metaline {
+  flex-wrap: wrap;
+}
+.liveperiod {
+  width: fit-content;
+  margin-bottom: 6px;
+}
+.unavailable {
+  height: 100%;
+  min-height: 140px;
+}
+.unavailable p {
+  color: var(--secondary);
+  margin-top: 8px;
+}
+.skeleton i {
+  height: 9px;
+  width: 64%;
+  margin-top: 10px;
+  background: var(--raised);
+  display: block;
+  border-radius: 4px;
+}
+.skeleton i:last-child {
+  width: 38%;
+}
+.langcontent ul {
+  max-height: 205px;
+  overflow: auto;
+}
+#analytics,
+#repositories {
+  scroll-margin: 14px;
+}

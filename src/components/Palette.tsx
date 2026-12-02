@@ -3,6 +3,7 @@ import { useState, type RefObject } from "react";
 import Link from "next/link";
 import { Search, X, BookMarked } from "lucide-react";
 import { nav } from "@/config/navigation";
+import { normalizeUsername } from "@/lib/username";
 export function Palette({
   dialog,
   names,
@@ -19,6 +20,13 @@ export function Palette({
       icon: BookMarked,
     })),
   ].filter((n) => n.name.toLowerCase().includes(query.toLowerCase()));
+  const handle = normalizeUsername(query);
+  if (handle)
+    actions.push({
+      name: "Explore @" + handle + " on GitHub",
+      url: "/developer/" + handle,
+      icon: Search,
+    });
   return (
     <dialog
       ref={dialog}
@@ -31,7 +39,7 @@ export function Palette({
         <input
           autoFocus
           aria-label="Search pages and repositories"
-          placeholder="Search pages and repositories..."
+          placeholder="Search pages, repositories or GitHub users..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {

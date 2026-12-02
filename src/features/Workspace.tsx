@@ -5,6 +5,7 @@ import { CalendarDays, ChevronDown, FlaskConical } from "lucide-react";
 import { nav } from "@/config/navigation";
 import { selectDays } from "@/lib/metrics";
 import type { Dataset } from "@/domain/model";
+import { ProfileSearch } from "@/components/ProfileSearch";
 import { Profile } from "@/components/Profile";
 import { Metrics } from "@/components/Metrics";
 import { Heatmap } from "./Heatmap";
@@ -55,6 +56,7 @@ export function Workspace({
           </label>
         )}
       </div>
+      {(slug === "" || slug === "developers") && <ProfileSearch />}
       {(slug === "" || slug === "developers") && (
         <Profile profile={data.profile} />
       )}{" "}
@@ -127,7 +129,7 @@ export function Workspace({
             contribution calendar to inspect dates.
           </p>
           <p>
-            Repository topics open a filtered directory. All data is local and
+            Repository topics open a filtered directory. Demo data is local and
             requires no GitHub account.
           </p>
         </section>

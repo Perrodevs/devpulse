@@ -67,7 +67,9 @@ export class SharedReads<T> {
       const cancel = () => reject(new EngineError("network", 503));
       signal.addEventListener("abort", cancel, { once: true });
       if (signal.aborted) cancel();
-      shared.promise.then(resolve, reject);
+      shared.promise
+        .then(resolve, reject)
+        .finally(() => signal.removeEventListener("abort", cancel));
     }).finally(() => {
       if (--shared.users === 0) {
         shared.controller.abort();

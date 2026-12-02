@@ -18,6 +18,7 @@ export interface ProfileResult {
   refreshed: string;
 }
 export interface PublicDetails {
+  refreshAfter: string;
   repositories: PublicRepository[];
   complete: boolean;
   stars: number | null;

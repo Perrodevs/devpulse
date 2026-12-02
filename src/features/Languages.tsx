@@ -2,6 +2,13 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { Code2 } from "lucide-react";
 import type { Dataset } from "@/domain/model";
 import { colors } from "@/lib/metrics";
+function color(name: string) {
+  return Object.hasOwn(colors, name)
+    ? colors[name]
+    : "hsl(" +
+        Array.from(name).reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 360, 0) +
+        " 56% 65%)";
+}
 export function Languages({ data }: { data: Dataset["languages"] }) {
   return (
     <section className="panel chartpanel">
@@ -27,7 +34,7 @@ export function Languages({ data }: { data: Dataset["languages"] }) {
                 isAnimationActive={false}
               >
                 {data.map((l) => (
-                  <Cell key={l.name} fill={colors[l.name]} />
+                  <Cell key={l.name} fill={color(l.name)} />
                 ))}
               </Pie>
               <Tooltip
@@ -45,7 +52,7 @@ export function Languages({ data }: { data: Dataset["languages"] }) {
           {data.map((l) => (
             <li key={l.name}>
               <span>
-                <i style={{ background: colors[l.name] }} />
+                <i style={{ background: color(l.name) }} />
                 {l.name}
               </span>
               <b>{l.share.toFixed(1)}%</b>

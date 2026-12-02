@@ -25,7 +25,9 @@ export function filterRepos(
         ? a.name.localeCompare(b.name)
         : sort === "Updated"
           ? b.updated.localeCompare(a.updated)
-          : b.stars - a.stars,
+          : sort === "Forks"
+            ? b.forks - a.forks
+            : b.stars - a.stars,
     );
 }
 export const colors: Record<string, string> = {

@@ -2,6 +2,7 @@
 
 ## En desarrollo · 0.2.0
 
+- Perfiles compartibles, búsqueda con historial local, métricas verificadas, directorio filtrable y estados parciales. Vista de desarrollo separada de las pruebas E2E.
 - Motor GitHub con validación de recursos públicos, caché, cancelación y degradación por sección.
 - Repositorio privado, protocolo de commits verificados y vistas locales con HMR.
 

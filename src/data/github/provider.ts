@@ -130,15 +130,16 @@ export function createEngine(client = new GitHubClient(), ttl = 300000) {
         );
       sig.throwIfAborted();
       const repositories = [...repos.values()];
-      const originals = repositories.filter((r) => !r.fork);
+
       return {
         repositories,
         complete,
-        stars: complete ? originals.reduce((s, r) => s + r.stars, 0) : null,
-        forks: complete ? originals.reduce((s, r) => s + r.forks, 0) : null,
+        stars: complete ? repositories.reduce((s, r) => s + r.stars, 0) : null,
+        forks: complete ? repositories.reduce((s, r) => s + r.forks, 0) : null,
         days: calendar,
         events: activity,
         ...languageStats(repositories),
+        refreshAfter: new Date(Date.now() + ttl + 1000).toISOString(),
         notes,
         refreshed: new Date().toISOString(),
       };

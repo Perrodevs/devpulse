@@ -8,18 +8,14 @@ const fmt = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
+import { streaks } from "@/lib/username";
 export function Heatmap({ days }: { days: Day[] }) {
   const [active, setActive] = useState<number | null>(null),
     [focus, setFocus] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
   const pad = new Date(days[0].date).getUTCDay(),
     weeks = Math.ceil((days.length + pad) / 7);
-  let streak = 0,
-    best = 0;
-  for (const d of days) {
-    streak = d.count ? streak + 1 : 0;
-    best = Math.max(streak, best);
-  }
+  const { current, best } = streaks(days);
   const total = days.reduce((a, d) => a + d.count, 0);
   return (
     <section className="panel chartpanel heat">
@@ -124,7 +120,7 @@ export function Heatmap({ days }: { days: Day[] }) {
           ) : (
             <>
               <Flame />
-              {best}-day longest streak
+              {current}-day current · {best}-day longest streak
             </>
           )}
         </span>
