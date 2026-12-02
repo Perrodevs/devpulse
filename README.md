@@ -1,6 +1,12 @@
-# DevPulse v0.2.0
+# DevPulse v0.2.5
 
 Dashboard local para explorar perfiles y repositorios públicos de GitHub. La página inicial conserva la demostración de la fase 01. Introduce un username o su URL pública para abrir un perfil real en /developer/[username]. También puedes buscarlo con Cmd/Ctrl + K.
+
+## Personalización
+
+El primer inicio guía la elección de tema y perfil. Settings → Appearance contiene Obsidian, Ember, Midnight, Terminal, Dracula y Paper. Settings → Help & Getting Started permite repetir la bienvenida o el tour. También puedes abrirlos desde la paleta de comandos. Ember es el tema inicial.
+
+DevPulse se orienta a una aplicación de escritorio open source para Windows y macOS. La vista de esta versión se ejecuta localmente. La migración a Tauri se propone para la fase 02.6. [Informe y capturas](docs/PHASE_02_5_REPORT.md) · [Plan de escritorio](docs/DESKTOP_MIGRATION_PLAN.md)
 
 ## Desarrollo local
 

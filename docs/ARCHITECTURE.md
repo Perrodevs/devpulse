@@ -25,3 +25,9 @@ App Router resuelve /developer/[username] antes de la ruta genérica. LiveWorksp
 El handler src/app/api/developer/[username]/route.ts valida la entrada y delega en src/data/github/provider.ts. El cliente externo concentra origen, timeout y cuotas. normalize.ts verifica respuestas con Zod y convierte campos REST al dominio. contributions.ts verifica y agrupa registros GraphQL. src/domain/github.ts define los tipos serializables y DataProvider admite contratos de entrada y salida por proveedor. Las vistas no importan clientes externos ni tokens.
 
 [Motor y endpoints](GITHUB_ENGINE.md) · [Criterios de cálculo](DATA_METHODOLOGY.md)
+
+## Fase 02.5
+
+El modelo de preferencias y el catálogo viven en src/preferences. El layout inicializa los atributos visuales antes de pintar. El store del cliente difunde los cambios mediante useSyncExternalStore. Las dos vistas del selector reutilizan ThemePicker. El shell monta Guidance, que coordina bienvenida y tutorial con la navegación. Settings y la paleta pueden solicitar una guía sin modificar el estado del motor de GitHub. La búsqueda de bienvenida reutiliza el endpoint público de identidad.
+
+[Motor de temas](THEME_ENGINE.md) · [Interacción y foco](ONBOARDING.md) · [Adaptación futura a escritorio](DESKTOP_MIGRATION_PLAN.md)

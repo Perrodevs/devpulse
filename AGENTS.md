@@ -31,3 +31,9 @@ Trabaja en el repositorio privado Perrodevs/devpulse. Verifica rama y remote ant
 Excluye tokens, credenciales, archivos .env con valores y datos sensibles. Revisa el staging antes del commit. Solo el Product Owner puede autorizar la publicación del repositorio. En cada entrega informa commits, hashes, rama, estado de push y URL del repositorio.
 
 Durante la fase 02 se permite exclusivamente la integración con datos públicos de GitHub. El token opcional reside en el servidor. Mantén activa la vista de desarrollo con HMR en loopback. Ejecuta las pruebas de producción en un puerto separado.
+
+## Personalización y dirección de producto
+
+DevPulse será una aplicación de escritorio open source para Windows y macOS. Mantén el repositorio privado hasta la autorización de lanzamiento. En fase 02.5 conserva la app local con HMR. La migración a Tauri, las credenciales nativas y los paquetes instalables requieren autorización para fase 02.6.
+
+Usa los tokens de src/preferences/themes.css y mantén Ember como valor predeterminado. Al cambiar el modelo persistido, prueba arranque antes de pintar, migración e hidratación. Respeta el movimiento reducido del sistema y del usuario. Las pruebas del primer inicio empiezan con preferencias vacías. Para cambios visuales verifica demo y datos públicos, navegación por teclado y viewport móvil. La fase 02.5 requiere aprobación del supervisor antes de etiquetarse.
