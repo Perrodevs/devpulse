@@ -1,5 +1,4 @@
 use crate::{calendar, vault};
-use chrono::{NaiveDate, Utc};
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -9,31 +8,18 @@ use std::{
     time::{Duration, Instant},
 };
 use tauri::State;
+use time::{Date, OffsetDateTime};
 use tokio::sync::{oneshot, Mutex as AsyncMutex};
 use zeroize::Zeroizing;
 pub const QUERY: &str = include_str!("public.graphql");
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum Operation {
-    Profile {
-        user: String,
-    },
-    Repositories {
-        user: String,
-        page: u8,
-    },
-    Events {
-        user: String,
-    },
-    Languages {
-        user: String,
-        repo: String,
-    },
-    Calendar {
-        user: String,
-        from: NaiveDate,
-        to: NaiveDate,
-    },
+    Profile { user: String },
+    Repositories { user: String, page: u8 },
+    Events { user: String },
+    Languages { user: String, repo: String },
+    Calendar { user: String, from: Date, to: Date },
 }
 fn valid_user(s: &str) -> bool {
     let c = s.as_bytes();
@@ -76,8 +62,8 @@ impl Operation {
             }
             Self::Calendar { from, to, .. }
                 if from <= to
-                    && (*to - *from).num_days() <= 366
-                    && *to <= Utc::now().date_naive() =>
+                    && (*to - *from).whole_days() <= 366
+                    && *to <= OffsetDateTime::now_utc().date() =>
             {
                 body = Some(json!({
                     "query": QUERY,
@@ -137,7 +123,7 @@ impl Engine {
         token: Option<&str>,
     ) -> Result<Reply, String> {
         let kind = if body.is_some() { "graphql" } else { "rest" };
-        let now = Utc::now().timestamp();
+        let now = OffsetDateTime::now_utc().unix_timestamp();
         if self
             .quotas
             .lock()
@@ -314,7 +300,7 @@ pub fn connection_status(state: State<'_, Engine>) -> Result<Status, String> {
     })
 }
 async fn validate(engine: &Engine, token: Option<&str>) -> Result<(), String> {
-    let today = Utc::now().date_naive();
+    let today = OffsetDateTime::now_utc().date();
     let reply = if token.is_some() {
         let (url, body) = Operation::Calendar {
             user: "torvalds".into(),
@@ -368,6 +354,81 @@ pub async fn disconnect(state: State<'_, Engine>) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn calendar_ipc_parses_dates_and_bounds_the_range() {
+        let parse = |from: &str, to: &str| {
+            serde_json::from_value::<Operation>(
+                json!({"kind":"calendar","user":"octocat","from":from,"to":to}),
+            )
+        };
+        let (url, body) = parse("2025-01-01", "2025-01-02")
+            .unwrap()
+            .endpoint()
+            .unwrap();
+        assert_eq!(url, "https://api.github.com/graphql");
+        assert_eq!(body.unwrap()["variables"]["from"], "2025-01-01T00:00:00Z");
+        assert!(parse("2025-02-31", "2025-03-01").is_err());
+        for (from, to) in [
+            ("2025-01-02", "2025-01-01"),
+            ("2020-01-01", "2024-01-01"),
+            ("2099-01-01", "2099-02-01"),
+        ] {
+            assert!(parse(from, to).unwrap().endpoint().is_err());
+        }
+    }
+
+    // Explicit network QA with an already-authorized CLI. No credential is read from gh.
+    #[test]
+    #[ignore = "requires an authenticated GitHub CLI and network"]
+    fn live_public_query_through_cli() {
+        let (url, body) = serde_json::from_value::<Operation>(json!({
+            "kind":"calendar", "user":"torvalds", "from":"2025-10-01", "to":"2025-10-07"
+        }))
+        .unwrap()
+        .endpoint()
+        .unwrap();
+        assert_eq!(url, "https://api.github.com/graphql");
+        let mut child = std::process::Command::new("gh")
+            .args(["api", "--hostname", "github.com", "graphql", "--input", "-"])
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        use std::io::Write;
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(&serde_json::to_vec(&body.unwrap()).unwrap())
+            .unwrap();
+        let response = child.wait_with_output().unwrap();
+        assert!(response.status.success());
+        let raw: Value = serde_json::from_slice(&response.stdout).unwrap();
+        let public = calendar::filter(&raw).unwrap();
+        let c = &public["data"]["user"]["contributionsCollection"];
+        let mut commits = 0;
+        for group in c["commits"].as_array().unwrap() {
+            assert_eq!(group["contributions"]["pageInfo"]["hasNextPage"], false);
+            for row in group["contributions"]["nodes"].as_array().unwrap() {
+                assert_eq!(row["repository"]["visibility"], "PUBLIC");
+                assert_eq!(row["isRestricted"], false);
+                commits += row["commitCount"].as_u64().unwrap();
+            }
+        }
+        assert!(commits > 0);
+        println!("torvalds, 2025-10-01 through 2025-10-07: {commits} public commits in verified records.");
+    }
+
+    #[tokio::test]
+    #[ignore = "requires a fine-grained token saved through DevPulse Settings"]
+    async fn live_connection_from_desktop_vault() {
+        let secret = vault::read()
+            .unwrap()
+            .expect("Configure a token in DevPulse Settings first");
+        validate(&Engine::new(), Some(secret.as_str()))
+            .await
+            .unwrap();
+    }
     #[test]
     fn fixed_endpoints() {
         for name in ["", "../private", "https://evil.test", "x/y", "-a"] {
