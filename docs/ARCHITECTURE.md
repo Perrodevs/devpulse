@@ -14,6 +14,14 @@ Next.js App Router resuelve las ocho vistas mediante una ruta opcional con segme
 | tests/unit, tests/e2e | Invariantes y flujos de usuario                          |
 | screenshots           | Capturas reales del navegador                            |
 
-El snapshot termina el 31 de diciembre de 2025 UTC. Los periodos son los últimos 3, 6 o 12 meses de ese año. Las contribuciones y la cronología se filtran por periodo. Repositorios, seguidores, estrellas y lenguajes describen el snapshot final. Las minigráficas representan muestras del periodo. El porcentaje por lenguaje representa volumen de código simulado. El calendario usa fechas UTC y una semilla fija.
+En la demostración, el snapshot termina el 31 de diciembre de 2025 UTC. Los periodos son los últimos 3, 6 o 12 meses de ese año. Las contribuciones y la cronología se filtran por periodo. Repositorios, seguidores, estrellas y lenguajes describen el snapshot final. Las minigráficas representan muestras del periodo. El porcentaje por lenguaje representa volumen de código simulado. El calendario usa fechas UTC y una semilla fija.
 
-La paleta consulta un índice de nombres recibido del servidor. La búsqueda de repositorios combina texto, topics y lenguaje. El tema se guarda en localStorage. No hay cuenta, cookies de sesión, API externa ni configuración secreta.
+En la demo, la paleta consulta un índice de nombres recibido del servidor. La búsqueda de repositorios combina texto, topics y lenguaje. El tema se guarda en localStorage. La demo funciona sin credenciales.
+
+## Fase 02
+
+App Router resuelve /developer/[username] antes de la ruta genérica. LiveWorkspace carga perfil y detalle de forma progresiva y cancela peticiones cuando cambia la cuenta. Reutiliza el shell, identidad, directorio, calendario y visualización de lenguajes. El origen demo o GitHub queda identificado en el shell. ProfileSearch conserva solo usernames públicos de consultas exitosas.
+
+El handler src/app/api/developer/[username]/route.ts valida la entrada y delega en src/data/github/provider.ts. El cliente externo concentra origen, timeout y cuotas. normalize.ts verifica respuestas con Zod y convierte campos REST al dominio. contributions.ts verifica y agrupa registros GraphQL. src/domain/github.ts define los tipos serializables y DataProvider admite contratos de entrada y salida por proveedor. Las vistas no importan clientes externos ni tokens.
+
+[Motor y endpoints](GITHUB_ENGINE.md) · [Criterios de cálculo](DATA_METHODOLOGY.md)

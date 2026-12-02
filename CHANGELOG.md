@@ -1,7 +1,8 @@
 # Changelog
 
-## En desarrollo · 0.2.0
+## 0.2.0 · Pendiente de aprobación
 
+- Integración real comprobada en octocat y torvalds por REST y GraphQL. Evidencias de escritorio y móvil incluidas en el informe.
 - Manejo diferenciado de credenciales rechazadas y cuotas GraphQL, incluso con respuesta HTTP 200.
 - Perfiles compartibles, búsqueda con historial local, métricas verificadas, directorio filtrable y estados parciales. Vista de desarrollo separada de las pruebas E2E.
 - Motor GitHub con validación de recursos públicos, caché, cancelación y degradación por sección.

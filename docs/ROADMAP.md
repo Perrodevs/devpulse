@@ -4,9 +4,9 @@
 
 Workspace local, snapshot tipado, dashboard, directorio, temas, búsqueda, filtros, ordenamiento, periodos, estados de carga/vacío/error, navegación y verificación automatizada.
 
-## Fase 02 · Propuesta pendiente de autorización
+## Fase 02 · Implementada, pendiente de aprobación
 
-Implementar un proveedor GitHub de servidor limitado a datos públicos. Definir paginación, caché, cuotas y tratamiento de campos desconocidos. Validar equivalencia de métricas y cobertura real del calendario antes de presentar datos. Probar errores y límites con fixtures de contrato.
+Búsqueda de perfiles públicos, integración REST y GraphQL, rutas compartibles, bytes por lenguaje, feed público, paginación, controles de cuota, caché con TTL y estados parciales. Ver [informe y limitaciones](PHASE_02_REPORT.md).
 
 ## Posterior · Pendiente
 
