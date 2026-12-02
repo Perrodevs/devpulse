@@ -1,0 +1,14 @@
+fn main() {
+    tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
+        tauri_build::AppManifest::new().commands(&[
+            "github_request",
+            "cancel_request",
+            "connection_status",
+            "save_token",
+            "validate_connection",
+            "disconnect",
+            "open_external",
+        ]),
+    ))
+    .expect("desktop build");
+}

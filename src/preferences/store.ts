@@ -1,4 +1,3 @@
-"use client";
 import { useSyncExternalStore } from "react";
 import { defaults, key, readPreferences, type Preferences } from "./model";
 let current: Preferences | undefined;

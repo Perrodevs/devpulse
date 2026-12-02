@@ -149,8 +149,3 @@ export function createEngine(client = new GitHubClient(), ttl = 300000) {
   }
   return { profile: provider.load, details: loadDetails };
 }
-const ttl = Number(process.env.GITHUB_CACHE_TTL_SECONDS || 300);
-export const engine = createEngine(
-  new GitHubClient(),
-  (Number.isFinite(ttl) ? Math.min(3600, Math.max(30, ttl)) : 300) * 1000,
-);

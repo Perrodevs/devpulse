@@ -1,6 +1,5 @@
-"use client";
 import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter, usePathname } from "@/desktop/navigation";
 import { usePreferences, updatePreferences } from "@/preferences/store";
 import { Welcome } from "./Welcome";
 import type { Guide } from "./controller";

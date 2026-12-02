@@ -1,0 +1,18 @@
+{
+  "identifier": "main-local",
+  "description": "Commands available only to the bundled main webview.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-github-request",
+    "allow-cancel-request",
+    "allow-connection-status",
+    "allow-save-token",
+    "allow-validate-connection",
+    "allow-disconnect",
+    "allow-open-external"
+  ]
+}

@@ -1,6 +1,5 @@
-"use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/desktop/navigation";
 import { Search } from "lucide-react";
 import { normalizeUsername } from "@/lib/username";
 export function recentNames() {

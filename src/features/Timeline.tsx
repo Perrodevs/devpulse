@@ -1,6 +1,6 @@
 import { GitCommitHorizontal, GitPullRequest, Tag } from "lucide-react";
 import type { Dataset } from "@/domain/model";
-import Link from "next/link";
+import Link from "@/desktop/navigation";
 export function Timeline({ events }: { events: Dataset["events"] }) {
   return (
     <section className="panel chartpanel timeline">

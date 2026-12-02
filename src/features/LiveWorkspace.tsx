@@ -1,4 +1,3 @@
-"use client";
 import { useState, useEffect } from "react";
 import { BookMarked, GitFork, Star, UsersRound, RefreshCw } from "lucide-react";
 import type { ProfileResult, PublicDetails } from "@/domain/github";

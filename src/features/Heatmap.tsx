@@ -93,14 +93,14 @@ export function Heatmap({ days }: { days: Day[] }) {
                     if (e.key === "Escape") setActive(null);
                     if (step[e.key]) {
                       e.preventDefault();
+                      const next = Math.max(
+                        0,
+                        Math.min(days.length - 1, i + step[e.key]),
+                      );
                       grid.current
                         ?.querySelectorAll("button")
-                        [
-                          Math.max(
-                            0,
-                            Math.min(days.length - 1, i + step[e.key]),
-                          )
-                        ]?.focus();
+                        .item(next)
+                        ?.focus();
                     }
                   }}
                 />

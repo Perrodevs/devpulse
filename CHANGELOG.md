@@ -2,6 +2,7 @@
 
 ## 0.2.6 · Desktop Foundation
 
+- Shell React/Vite empaquetable, navegación local, iconos de escritorio y configuración Tauri 2.
 - Checkpoint verificado y decisión de migrar el shell de Next.js a Vite/Tauri 2.
 
 ## 0.2.5 · En revisión

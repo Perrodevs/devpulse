@@ -1,6 +1,5 @@
-"use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/desktop/navigation";
 import { Compass, Palette, SlidersHorizontal, Info } from "lucide-react";
 import { defaults } from "@/preferences/model";
 import { usePreferences, updatePreferences } from "@/preferences/store";
@@ -80,7 +79,7 @@ export function Settings() {
           <Info />
           About DevPulse
         </h2>
-        <p className="caption">Version 0.2.5 · Local preview</p>
+        <p className="caption">Version 0.2.6 · Desktop</p>
         <p>Explore public GitHub activity, languages and repositories.</p>
       </section>
     </div>

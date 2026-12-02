@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/desktop/navigation";
 import { useState } from "react";
 import { BookMarked, Star, GitFork, Scale, Search } from "lucide-react";
 import type { Repository } from "@/domain/model";

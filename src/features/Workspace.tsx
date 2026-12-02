@@ -1,6 +1,5 @@
-"use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/desktop/navigation";
 import { CalendarDays, ChevronDown, FlaskConical } from "lucide-react";
 import { nav } from "@/config/navigation";
 import { selectDays } from "@/lib/metrics";

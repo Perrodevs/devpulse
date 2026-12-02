@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { MapPin, CalendarDays } from "lucide-react";
 import type { Developer } from "@/domain/model";
 import type { PublicProfile } from "@/domain/github";
@@ -13,8 +12,7 @@ export function Profile({
     <section className="profile panel">
       <div className="profileart" aria-hidden />
       {(!live || live.avatar) && (
-        <Image
-          unoptimized
+        <img
           loading="eager"
           referrerPolicy="no-referrer"
           src={live?.avatar ?? "/avatar.svg"}

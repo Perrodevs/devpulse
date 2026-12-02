@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/desktop/navigation";
 export function Status({ kind }: { kind: "loading" | "empty" | "error" }) {
   return (
     <section className="panel status" role="status">

@@ -86,7 +86,7 @@ export class GitHubClient {
   private blocked = new Map<string, number>();
   constructor(
     private fetcher: typeof fetch = fetch,
-    readonly token: string | undefined = process.env.GITHUB_TOKEN,
+    readonly token: string | undefined = undefined,
   ) {}
   async request(
     path: string,

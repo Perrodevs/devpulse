@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-validate-connection"
+description = "Enables the validate_connection command without any pre-configured scope."
+commands.allow = ["validate_connection"]
+
+[[permission]]
+identifier = "deny-validate-connection"
+description = "Denies the validate_connection command without any pre-configured scope."
+commands.deny = ["validate_connection"]

@@ -1,4 +1,3 @@
-"use client";
 import { Check } from "lucide-react";
 import { themes, defaults } from "@/preferences/model";
 import { usePreferences, updatePreferences } from "@/preferences/store";

@@ -1,7 +1,6 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/desktop/navigation";
+import { usePathname } from "@/desktop/navigation";
 import {
   Activity,
   PanelLeftClose,
@@ -79,7 +78,7 @@ export function Shell({
           <Layers size={17} />
           <span>
             {live ? "GitHub workspace" : "Demo workspace"}
-            <small>DEVPULSE v0.2.5</small>
+            <small>DEVPULSE v0.2.6</small>
           </span>
         </div>
       </div>

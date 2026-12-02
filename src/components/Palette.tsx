@@ -1,6 +1,5 @@
-"use client";
 import { useState, type RefObject } from "react";
-import Link from "next/link";
+import Link from "@/desktop/navigation";
 import { Search, X, BookMarked } from "lucide-react";
 import { nav } from "@/config/navigation";
 import { requestGuide } from "@/features/guidance/controller";
