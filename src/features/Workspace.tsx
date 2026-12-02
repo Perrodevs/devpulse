@@ -6,7 +6,7 @@ import { nav } from "@/config/navigation";
 import { selectDays } from "@/lib/metrics";
 import type { Dataset } from "@/domain/model";
 import { ProfileSearch } from "@/components/ProfileSearch";
-import { ThemePicker } from "@/components/ThemePicker";
+import { Settings } from "./Settings";
 import { Profile } from "@/components/Profile";
 import { Metrics } from "@/components/Metrics";
 import { Heatmap } from "./Heatmap";
@@ -99,20 +99,7 @@ export function Workspace({
           </Link>
         </section>
       )}
-      {slug === "settings" && (
-        <section className="panel chartpanel">
-          <h2 id="appearance">Appearance</h2>
-          <ThemePicker />
-          <h3>Preview data states</h3>
-          <div className="filters">
-            {["loading", "empty", "error"].map((v) => (
-              <Link className="button" key={v} href={"/?scenario=" + v}>
-                {v}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {slug === "settings" && <Settings />}
       {slug === "help" && (
         <section className="panel chartpanel">
           <h2>Using DevPulse</h2>

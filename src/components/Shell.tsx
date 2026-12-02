@@ -14,6 +14,7 @@ import {
   Layers,
 } from "lucide-react";
 import { nav } from "@/config/navigation";
+import { Guidance } from "@/features/guidance/Guidance";
 import { Palette } from "./Palette";
 export function Shell({
   children,
@@ -36,6 +37,8 @@ export function Shell({
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        if (document.querySelector("dialog[open]") && !modal.current?.open)
+          return;
         e.preventDefault();
         if (modal.current?.open) modal.current.close();
         else modal.current?.showModal();
@@ -152,6 +155,7 @@ export function Shell({
         </header>
         <main id="main">{children}</main>
       </div>
+      <Guidance />
       <Palette dialog={modal} names={live ? [] : names} />
     </div>
   );

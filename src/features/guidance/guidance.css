@@ -1,0 +1,396 @@
+.settingsgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.appearance-panel {
+  grid-column: 1/-1;
+}
+.appearance-panel .themegrid {
+  margin-top: 18px;
+}
+.settingsgrid h2 {
+  margin-bottom: 5px;
+}
+.settingsgrid summary,
+.settingsgrid p,
+.prefrow {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.settingsgrid summary {
+  cursor: pointer;
+}
+.prefrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+  gap: 15px;
+}
+.prefrow span {
+  color: var(--text);
+}
+.prefrow small {
+  display: block;
+  color: var(--meta);
+}
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+.successnote:not(:empty) {
+  color: var(--success);
+  margin-top: 8px;
+}
+.welcome {
+  margin: auto;
+  width: min(620px, calc(100vw - 28px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 90px var(--scrim);
+}
+.welcome::backdrop {
+  background: var(--scrim);
+}
+.welcomehead,
+.welcomefoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.welcomehead {
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--edge);
+}
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.welcome-brand svg {
+  color: var(--accent);
+}
+.welcomehead button {
+  color: var(--secondary);
+  font-size: 13px;
+  padding: 5px 8px;
+}
+.welcomebody {
+  padding: 25px 28px 22px;
+}
+.stepcount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 11px var(--mono);
+  letter-spacing: 1.3px;
+  color: var(--accent);
+}
+.stepcount i {
+  width: 17px;
+  border-top: 1px solid currentColor;
+}
+.welcomebody h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -1.6px;
+  line-height: 1.15;
+  margin: 12px 0 8px;
+}
+.welcomebody h2:focus,
+.tour-layer h2:focus {
+  outline: none;
+}
+.welcomebody p,
+.tour-layer p {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.welcomebody .lead {
+  font-size: 17px;
+}
+.signal-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin: 20px 0 16px;
+  height: 145px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--edge) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.signal-art:before,
+.signal-art:after {
+  content: "";
+  position: absolute;
+  width: 45%;
+  height: 68%;
+  background: var(--l2);
+  mask: url("/terrain.svg") center/cover;
+  z-index: -1;
+  opacity: 0.6;
+}
+.signal-art:before {
+  left: -3%;
+  top: 0;
+}
+.signal-art:after {
+  right: -3%;
+  bottom: 0;
+  rotate: 180deg;
+}
+.signal-logo {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border: 1px solid var(--l3);
+  border-radius: 20px;
+  background: var(--tint);
+  color: var(--accent);
+  animation: signal-in 650ms ease-out both;
+}
+.signalring {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  z-index: -1;
+}
+.signalring.inner {
+  width: 180px;
+  height: 180px;
+}
+.welcomefoot {
+  padding: 15px 26px;
+  border-top: 1px solid var(--edge);
+  background: var(--bg);
+}
+.welcomefoot > div,
+.tour-layer footer,
+.lookup form > div,
+.tour-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steps i {
+  width: 19px;
+  height: 3px;
+  background: var(--edge);
+  border-radius: 3px;
+}
+.steps i[data-active="true"] {
+  background: var(--accent);
+}
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 6px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.primary:hover {
+  background: var(--highlight);
+  color: var(--on-accent);
+}
+.welcomebody .themegrid {
+  margin-top: 16px;
+}
+.welcomebody .mini {
+  height: 65px;
+}
+.lookup {
+  margin-top: 20px;
+}
+.lookup label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.lookup input {
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--bg);
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+}
+.lookup .button {
+  gap: 5px;
+}
+.lookup p:not(:empty) {
+  margin: 8px 0;
+}
+.demo-option,
+.readycard,
+.metric-guide > div {
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+}
+.demo-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px;
+  margin-top: 16px;
+}
+.demo-option svg,
+.readycard svg,
+.metric-guide svg {
+  color: var(--accent);
+}
+.demo-option small {
+  display: block;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.demo-option b {
+  font-size: 14px;
+}
+.demo-option[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.metric-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 16px 0;
+}
+.metric-guide > div {
+  padding: 14px;
+}
+.metric-guide h3 {
+  font-size: 15px;
+  margin: 7px 0 3px;
+}
+.metric-guide p {
+  font-size: 13px;
+}
+.metric-guide svg {
+  width: 19px;
+}
+.readycard {
+  display: flex;
+  gap: 17px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.readycard dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 18px;
+  font-size: 14px;
+}
+.readycard dt {
+  color: var(--secondary);
+}
+.readycard dd {
+  font-weight: 600;
+}
+.tour-opt {
+  font-size: 14px;
+}
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text);
+}
+.tour-layer::backdrop {
+  background: transparent;
+}
+.tour-layer article {
+  position: absolute;
+  width: min(320px, calc(100vw - 24px));
+  border: 1px solid var(--l2);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--scrim);
+}
+.tour-layer h2 {
+  margin: 6px 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.tour-layer footer {
+  justify-content: space-between;
+  margin-top: 13px;
+}
+.spotlight {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 7px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 200vmax var(--scrim);
+}
+@keyframes signal-in {
+  from {
+    transform: translateY(5px);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 620px) {
+  .settingsgrid {
+    grid-template-columns: 1fr;
+  }
+  .welcomebody,
+  .welcomehead,
+  .welcomefoot {
+    padding: 15px 17px;
+  }
+  .welcomebody .mini {
+    height: 49px;
+  }
+  .welcomebody .themechoice small {
+    font-size: 11px;
+  }
+  .welcomebody .themegrid {
+    gap: 6px;
+  }
+  .steps i {
+    width: 11px;
+  }
+  .welcomefoot > div {
+    gap: 5px;
+  }
+  .signal-art {
+    height: 120px;
+  }
+  .metric-guide > div {
+    padding: 10px;
+  }
+}

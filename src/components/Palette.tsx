@@ -3,6 +3,7 @@ import { useState, type RefObject } from "react";
 import Link from "next/link";
 import { Search, X, BookMarked } from "lucide-react";
 import { nav } from "@/config/navigation";
+import { requestGuide } from "@/features/guidance/controller";
 import { normalizeUsername } from "@/lib/username";
 export function Palette({
   dialog,
@@ -14,6 +15,8 @@ export function Palette({
   const [query, setQuery] = useState("");
   const actions = [
     { name: "Appearance settings", url: "/settings#appearance", icon: Search },
+    { name: "Restart onboarding", url: "#welcome", icon: Search },
+    { name: "Replay guided tour", url: "#tour", icon: Search },
     ...nav.map((n) => ({ name: n.label, url: "/" + n.slug, icon: n.icon })),
     ...names.map((name) => ({
       name,
@@ -64,7 +67,13 @@ export function Palette({
           <Link
             href={a.url}
             key={a.url}
-            onClick={() => dialog.current?.close()}
+            onClick={(event) => {
+              dialog.current?.close();
+              if (a.url === "#welcome" || a.url === "#tour") {
+                event.preventDefault();
+                requestGuide(a.url === "#welcome" ? "welcome" : "tour");
+              }
+            }}
           >
             <a.icon size={16} />
             {a.name}

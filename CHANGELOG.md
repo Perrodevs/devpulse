@@ -2,6 +2,7 @@
 
 ## 0.2.5 · En revisión
 
+- La bienvenida de cinco pasos permite seleccionar tema, consultar un perfil público o elegir la demo. Settings y la paleta permiten repetir la bienvenida y el tutorial contextual sobre seis controles del dashboard.
 - Seis temas semánticos con selector, persistencia y migración de la preferencia anterior.
 
 ## 0.2.0 · Pendiente de aprobación
