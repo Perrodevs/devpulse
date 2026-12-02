@@ -13,6 +13,7 @@ export function Palette({
 }) {
   const [query, setQuery] = useState("");
   const actions = [
+    { name: "Appearance settings", url: "/settings#appearance", icon: Search },
     ...nav.map((n) => ({ name: n.label, url: "/" + n.slug, icon: n.icon })),
     ...names.map((name) => ({
       name,

@@ -6,6 +6,7 @@ import { nav } from "@/config/navigation";
 import { selectDays } from "@/lib/metrics";
 import type { Dataset } from "@/domain/model";
 import { ProfileSearch } from "@/components/ProfileSearch";
+import { ThemePicker } from "@/components/ThemePicker";
 import { Profile } from "@/components/Profile";
 import { Metrics } from "@/components/Metrics";
 import { Heatmap } from "./Heatmap";
@@ -100,11 +101,8 @@ export function Workspace({
       )}
       {slug === "settings" && (
         <section className="panel chartpanel">
-          <h2>Workspace settings</h2>
-          <p className="caption">
-            Use the sun or moon in the top bar to change the theme on this
-            device.
-          </p>
+          <h2 id="appearance">Appearance</h2>
+          <ThemePicker />
           <h3>Preview data states</h3>
           <div className="filters">
             {["loading", "empty", "error"].map((v) => (

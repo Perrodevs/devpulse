@@ -1,43 +1,5 @@
 @import "tailwindcss";
-:root {
-  color-scheme: dark;
-  --bg: #080808;
-  --surface: #111111;
-  --raised: #171717;
-  --edge: #262626;
-  --text: #fafafa;
-  --secondary: #a1a1aa;
-  --muted: #71717a;
-  --meta: #99999f;
-  --accent: #efa475;
-  --tint: #261e19;
-  --active: #25211e;
-  --low: #242323;
-  --l1: #513328;
-  --l2: #965634;
-  --l3: #cf8252;
-  --l4: #f7b387;
-  --mono: var(--font-geist-mono), monospace;
-  --radius: 10px;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f7f7f6;
-  --surface: #fff;
-  --raised: #efefed;
-  --edge: #d8d8d6;
-  --text: #181818;
-  --secondary: #54545d;
-  --meta: #5f5f68;
-  --accent: #984d24;
-  --tint: #fbede3;
-  --active: #f5e9e1;
-  --low: #eeeae6;
-  --l1: #ebc9b2;
-  --l2: #d79973;
-  --l3: #a75d36;
-  --l4: #794120;
-}
+@import "../preferences/themes.css";
 * {
   box-sizing: border-box;
 }
@@ -77,7 +39,7 @@ a:hover {
   color: var(--text);
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 h1,
@@ -373,15 +335,15 @@ h1 {
   isolation: isolate;
 }
 .profile img {
-  border: 1px solid #654630;
+  border: 1px solid var(--l1);
   border-radius: 12px;
 }
 .profileart {
   position: absolute;
   inset: 0 0 0 auto;
   width: 42%;
-  background: url("/terrain.svg") center/cover;
-  mask-image: linear-gradient(to right, transparent, #000 60%);
+  background: var(--accent);
+  mask: url("/terrain.svg") center / cover;
   opacity: 0.57;
   z-index: -1;
 }
@@ -768,7 +730,7 @@ h1 {
   background: var(--surface);
 }
 dialog::backdrop {
-  background: #0009;
+  background: var(--scrim);
 }
 .palettebar {
   gap: 10px;
@@ -1028,10 +990,10 @@ dialog::backdrop {
 .moon {
   display: none;
 }
-[data-theme="light"] .moon {
+[data-theme="paper"] .moon {
   display: block;
 }
-[data-theme="light"] .sun {
+[data-theme="paper"] .sun {
   display: none;
 }
 .profile-search {

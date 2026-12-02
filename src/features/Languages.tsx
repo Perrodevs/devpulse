@@ -38,8 +38,14 @@ export function Languages({ data }: { data: Dataset["languages"] }) {
                 ))}
               </Pie>
               <Tooltip
+                itemStyle={{ color: "var(--text)" }}
                 formatter={(v) => String(v) + "%"}
-                contentStyle={{ color: "#171717", fontSize: 12 }}
+                contentStyle={{
+                  color: "var(--text)",
+                  background: "var(--surface)",
+                  borderColor: "var(--edge)",
+                  fontSize: 12,
+                }}
               />
             </PieChart>
           </ResponsiveContainer>

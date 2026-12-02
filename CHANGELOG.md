@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 · En revisión
+
+- Seis temas semánticos con selector, persistencia y migración de la preferencia anterior.
+
 ## 0.2.0 · Pendiente de aprobación
 
 - Integración real comprobada en octocat y torvalds por REST y GraphQL. Evidencias de escritorio y móvil incluidas en el informe.

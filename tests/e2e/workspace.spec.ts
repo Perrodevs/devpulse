@@ -35,9 +35,10 @@ test("navigation, appearance and future phases", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Toggle sidebar").click();
   await expect(page.locator(".shell")).toHaveClass(/compact/);
-  await page.getByLabel("Toggle appearance").click();
+  await page.getByLabel("Appearance settings", { exact: true }).click();
+  await page.getByRole("button", { name: "Paper", exact: true }).click();
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "paper");
   await page.getByRole("link", { name: "AI Insights", exact: true }).click();
   await expect(page.getByText("Planned for a future phase")).toBeVisible();
 });
@@ -79,7 +80,8 @@ for (const [width, height] of [
     if ([390, 1440, 1920].includes(width)) {
       await mkdir("test-results/screenshots", { recursive: true });
       await page.screenshot({
-        path: "test-results/screenshots/dashboard-" + width + "x" + height + ".png",
+        path:
+          "test-results/screenshots/dashboard-" + width + "x" + height + ".png",
       });
     }
     if (width === 390) {

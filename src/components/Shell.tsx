@@ -8,7 +8,6 @@ import {
   PanelLeftOpen,
   Search,
   Sun,
-  Moon,
   Menu,
   X,
   ChevronRight,
@@ -35,8 +34,6 @@ export function Shell({
   const modal = useRef<HTMLDialogElement>(null),
     drawer = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const saved = localStorage.getItem("devpulse-theme") === "light";
-    document.documentElement.dataset.theme = saved ? "light" : "dark";
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -47,11 +44,6 @@ export function Shell({
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
-  function theme() {
-    const light = document.documentElement.dataset.theme === "light";
-    document.documentElement.dataset.theme = light ? "dark" : "light";
-    localStorage.setItem("devpulse-theme", light ? "dark" : "light");
-  }
   const brand = (
     <span className="brand">
       <span className="brandmark">
@@ -84,7 +76,7 @@ export function Shell({
           <Layers size={17} />
           <span>
             {live ? "GitHub workspace" : "Demo workspace"}
-            <small>DEVPULSE v0.2.0</small>
+            <small>DEVPULSE v0.2.5</small>
           </span>
         </div>
       </div>
@@ -148,14 +140,14 @@ export function Shell({
               <i />
               {live ? "Public GitHub" : "Demo mode"}
             </span>
-            <button
+            <Link
               className="icon"
-              aria-label="Toggle appearance"
-              onClick={theme}
+              href="/settings#appearance"
+              aria-label="Appearance settings"
+              title="Appearance settings"
             >
-              <Moon className="moon" />
-              <Sun className="sun" />
-            </button>
+              <Sun />
+            </Link>
           </div>
         </header>
         <main id="main">{children}</main>
