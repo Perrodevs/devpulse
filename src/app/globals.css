@@ -1026,7 +1026,7 @@ dialog::backdrop {
 }
 .profile-search [role="alert"] {
   width: 100%;
-  color: var(--accent);
+  color: var(--error);
 }
 .refresh {
   gap: 6px;

@@ -260,3 +260,11 @@ option {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.recharts-default-tooltip {
+  border-radius: 5px;
+}
+.tooltip,
+input::placeholder {
+  color: var(--meta);
+}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 const stops = [
   [
     ".profile-search",
@@ -22,7 +22,7 @@ const stops = [
     "Compare the share of measured code bytes across languages.",
   ],
   [
-    ".repogrid",
+    ".repogrid > article:first-child",
     "Repository directory",
     "Explore repository metadata, topics, stars and forks.",
   ],
@@ -51,7 +51,7 @@ export function Tour({ onExit }: { onExit: () => void }) {
         trigger.focus({ preventScroll: true });
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     let node: HTMLElement | null = null;
     const started = Date.now();
     function locate() {
