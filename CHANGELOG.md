@@ -2,6 +2,7 @@
 
 ## En desarrollo · 0.2.0
 
+- Motor GitHub con validación de recursos públicos, caché, cancelación y degradación por sección.
 - Repositorio privado, protocolo de commits verificados y vistas locales con HMR.
 
 ## 0.1.0

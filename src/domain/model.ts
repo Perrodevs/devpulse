@@ -40,6 +40,6 @@ export interface Dataset {
   }[];
 }
 export type Scenario = "ready" | "loading" | "empty" | "error";
-export interface DataProvider {
-  load(scenario: Scenario): Promise<Dataset | null>;
+export interface DataProvider<Input = Scenario, Output = Dataset | null> {
+  load(input: Input): Promise<Output>;
 }
