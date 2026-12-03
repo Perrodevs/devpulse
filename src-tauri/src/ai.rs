@@ -130,7 +130,7 @@ async fn client(u: &Url, cloud: bool, timeout: u64) -> Result<Client> {
         .build()
         .map_err(|_| "Cannot create provider client.".into())
 }
-#[derive(Deserialize)]
+#[derive(Clone, Copy, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Action {
     Discover,
@@ -371,7 +371,8 @@ async fn run_job(
         }
         jobs.insert(id, Some(tx));
     }
-    let work = async {
+    let timeout = Duration::from_secs(config.timeout.min(180));
+    let consent = async {
         if config.kind.cloud() {
             let url = config.endpoint()?;
             if !authorized {
@@ -381,20 +382,76 @@ async fn run_job(
                 Action::Discover => "Retrieve the provider model list",
                 Action::Generate => "Send the reviewed evidence for generation",
             };
-            let answer = rfd::AsyncMessageDialog::new().set_title("DevPulse cloud request")
-            .set_description(format!("{operation} at {url}? The endpoint receives its saved key. Provider charges may apply."))
-            .set_buttons(rfd::MessageButtons::OkCancel).show().await;
-            if answer != rfd::MessageDialogResult::Ok {
-                return Err("Request cancelled.".into());
-            }
+            confirm_cloud(format!("{operation} at {url}? The endpoint receives its saved key. Provider charges may apply.")).await?;
         }
-        exchange(&config, action, &facts, authorized).await
+        Ok(())
     };
-    let timeout = Duration::from_secs(config.timeout.min(180));
-    let result = tokio::select! {_=rx=>Err("Request cancelled.".into()),r=tokio::time::timeout(timeout,work)=>r.unwrap_or_else(|_|Err("Provider timed out.".into()))};
+    let result = authorized_exchange(
+        rx,
+        timeout,
+        consent,
+        exchange(&config, action, &facts, authorized),
+    )
+    .await;
     state.0.lock().map_err(|_| "Provider busy.")?.remove(&id);
     result
 }
+// Keep the same cancellation signal and deadline across consent and transport.
+// Poll both guards first even when an old approval and cancellation are ready together.
+async fn authorized_exchange<T>(
+    mut cancelled: oneshot::Receiver<()>,
+    timeout: Duration,
+    consent: impl std::future::Future<Output = Result<()>>,
+    transport: impl std::future::Future<Output = Result<T>>,
+) -> Result<T> {
+    let deadline = tokio::time::sleep(timeout);
+    tokio::pin!(deadline);
+    tokio::select! {
+        biased;
+        _ = &mut cancelled => return Err("Request cancelled.".into()),
+        _ = &mut deadline => return Err("Provider timed out.".into()),
+        approval = consent => approval?,
+    }
+    tokio::select! {
+        biased;
+        _ = cancelled => Err("Request cancelled.".into()),
+        _ = deadline => Err("Provider timed out.".into()),
+        result = transport => result,
+    }
+}
+
+#[cfg(target_os = "macos")]
+async fn confirm_cloud(message: String) -> Result<()> {
+    use std::process::Stdio;
+    let status = tokio::process::Command::new("/usr/bin/osascript")
+        .kill_on_drop(true)
+        .args(["-e", r#"on run argv
+display dialog (item 1 of argv) with title "DevPulse cloud request" buttons {"Cancel", "Allow once"} default button "Cancel" cancel button "Cancel"
+end run"#, &message])
+        .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null())
+        .status().await.map_err(|_| "Could not open the consent dialog.")?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err("Request cancelled.".into())
+    }
+}
+
+#[cfg(not(target_os = "macos"))]
+async fn confirm_cloud(message: String) -> Result<()> {
+    let answer = rfd::AsyncMessageDialog::new()
+        .set_title("DevPulse cloud request")
+        .set_description(message)
+        .set_buttons(rfd::MessageButtons::OkCancel)
+        .show()
+        .await;
+    if answer == rfd::MessageDialogResult::Ok {
+        Ok(())
+    } else {
+        Err("Request cancelled.".into())
+    }
+}
+
 #[tauri::command]
 pub fn ai_cancel(state: tauri::State<'_, Jobs>, id: u32) {
     cancel(&state, id);
@@ -634,6 +691,34 @@ mod tests {
 #[cfg(test)]
 mod request_lifecycle {
     use super::*;
+    #[tokio::test]
+    async fn stale_consent_cannot_start_transport() {
+        let (cancel, cancelled) = oneshot::channel();
+        cancel.send(()).unwrap();
+        let never_send = || async { panic!("transport polled without current consent") };
+        let result: Result<()> = authorized_exchange(
+            cancelled,
+            Duration::from_secs(1),
+            async { Ok(()) },
+            never_send(),
+        )
+        .await;
+        assert_eq!(result.unwrap_err(), "Request cancelled.");
+        let (_cancel, cancelled) = oneshot::channel();
+        let (allow, consent) = oneshot::channel();
+        let result: Result<()> = authorized_exchange(
+            cancelled,
+            Duration::from_millis(2),
+            async {
+                consent.await.unwrap();
+                Ok(())
+            },
+            never_send(),
+        )
+        .await;
+        assert_eq!(result.unwrap_err(), "Provider timed out.");
+        assert!(allow.send(()).is_err());
+    }
     #[tokio::test]
     async fn cancellation_releases_the_slot_and_drops_the_request() {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
