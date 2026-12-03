@@ -1,0 +1,26 @@
+name: Windows desktop test build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.event.repository.private
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: rustup target add x86_64-pc-windows-msvc
+      - run: npm ci
+      - run: npm test
+      - run: npm run desktop:build -- --target x86_64-pc-windows-msvc --bundles nsis
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DevPulse-Windows-x64
+          path: src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 7

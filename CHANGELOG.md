@@ -2,6 +2,7 @@
 
 ## 0.3.0 · Advanced Developer Analytics
 
+- Compilación manual de Windows x64 con instalador NSIS como artefacto privado.
 - Analytics y Compare muestran datos por periodo, Technology Profile y cobertura por perfil. Developers guarda favoritos e historial local.
 - Métricas por intervalos UTC, cobertura explícita, series semanales y mensuales y agregados de repositorios propios.
 
