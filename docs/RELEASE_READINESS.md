@@ -1,5 +1,7 @@
 # Primera beta pública · 1.0.0-beta.1
 
+**READY FOR PUBLIC BETA WITH LIMITATIONS**. Candidato 59f1e6a. Ambos instaladores y sus hashes están verificados.
+
 El propietario aprobó la licencia MIT y la distribución beta sin certificados comerciales. La publicación requiere su confirmación final después de verificar el commit candidato y los dos instaladores. Apple Silicon es la plataforma principal; Windows x64 es experimental. La prueba de un PAT dedicado en Settings y las integraciones reales con LM Studio y cloud continúan pendientes. [Verificación y checksums](PHASE_07_REPORT.md)
 
 ## Registro histórico de la fase 06
