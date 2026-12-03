@@ -7,16 +7,22 @@ import { normalizeUsername } from "@/lib/username";
 export function Palette({
   dialog,
   names,
+  destination,
 }: {
   dialog: RefObject<HTMLDialogElement | null>;
   names: string[];
+  destination: (slug: string) => string;
 }) {
   const [query, setQuery] = useState("");
   const actions = [
     { name: "Appearance settings", url: "/settings#appearance", icon: Search },
     { name: "Restart onboarding", url: "#welcome", icon: Search },
     { name: "Replay guided tour", url: "#tour", icon: Search },
-    ...nav.map((n) => ({ name: n.label, url: "/" + n.slug, icon: n.icon })),
+    ...nav.map((n) => ({
+      name: n.label,
+      url: destination(n.slug),
+      icon: n.icon,
+    })),
     ...names.map((name) => ({
       name,
       url: "/repositories?q=" + encodeURIComponent(name),

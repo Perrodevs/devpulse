@@ -167,7 +167,11 @@ export function Shell({
         <main id="main">{children}</main>
       </div>
       <Guidance />
-      <Palette dialog={modal} names={live ? [] : names} />
+      <Palette
+        destination={destination}
+        dialog={modal}
+        names={live ? [] : names}
+      />
     </div>
   );
 }

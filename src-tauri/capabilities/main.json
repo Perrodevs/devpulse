@@ -13,6 +13,7 @@
     "allow-save-token",
     "allow-validate-connection",
     "allow-disconnect",
-    "allow-open-external"
+    "allow-open-external",
+    "allow-export-report"
   ]
 }

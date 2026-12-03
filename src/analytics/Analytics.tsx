@@ -1,3 +1,4 @@
+import { ExportControls } from "./ExportControls";
 import { useState } from "react";
 import { useRouter } from "../desktop/navigation";
 import { normalizeUsername } from "../lib/username";
@@ -207,8 +208,27 @@ function ReportBody({ a }: { a: Analysis }) {
         />
       </div>
       <h2>Technology profile</h2>
+      <section className="panel chartpanel">
+        <h3>Detected ecosystems</h3>
+        <p className="caption">
+          Explicit technology topics on owned repositories
+        </p>
+        {a.ecosystems.length ? (
+          a.ecosystems.map((e) => (
+            <p key={e.topic}>
+              <b>{e.topic}</b> · {e.repositories.join(", ")}
+            </p>
+          ))
+        ) : (
+          <p>No recognized technology topics in the retrieved sample.</p>
+        )}
+      </section>
       <p className="caption">
-        Code volume from {fmt(a.coverage.byteMaps)} measured repositories.
+        {a.coverage.byteMaps === null
+          ? "Byte measurements unavailable for this snapshot."
+          : "Code volume from " +
+            a.coverage.byteMaps +
+            " measured repositories."}
         Topics are repository-declared ecosystem evidence.
       </p>
       <Chart
@@ -287,6 +307,7 @@ function ReportBody({ a }: { a: Analysis }) {
           <p key={s}>{s}</p>
         ))}
       </details>
+      <ExportControls report={a} />
     </>
   );
 }

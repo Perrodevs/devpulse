@@ -11,6 +11,7 @@ export function useRange(end: string, min: string) {
       <label>
         Period{" "}
         <select
+          aria-label="Period"
           value={preset}
           onChange={(e) => {
             if (e.target.value === "custom")

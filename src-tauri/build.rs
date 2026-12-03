@@ -8,6 +8,7 @@ fn main() {
             "validate_connection",
             "disconnect",
             "open_external",
+            "export_report",
         ]),
     ))
     .expect("desktop build");

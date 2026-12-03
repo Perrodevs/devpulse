@@ -118,6 +118,46 @@ export function analyze(source: Source, from: string, to: string) {
     weekly,
     weekdays,
     creations,
+    ecosystems: [...new Set(repos.flatMap((r) => r.topics))]
+      .filter((topic) =>
+        [
+          "react",
+          "angular",
+          "vue",
+          "svelte",
+          "nodejs",
+          "deno",
+          "bun",
+          "django",
+          "flask",
+          "fastapi",
+          "rails",
+          "spring",
+          "dotnet",
+          "android",
+          "ios",
+          "swiftui",
+          "flutter",
+          "tauri",
+          "electron",
+          "arduino",
+          "esp32",
+          "webgl",
+          "kubernetes",
+          "docker",
+          "pytorch",
+          "tensorflow",
+          "unity",
+          "godot",
+        ].includes(topic),
+      )
+      .sort()
+      .map((topic) => ({
+        topic,
+        repositories: repos
+          .filter((r) => r.topics.includes(topic))
+          .map((r) => r.name),
+      })),
     events,
     byteTotals,
     languageShares: source.languages,

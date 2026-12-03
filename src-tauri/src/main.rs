@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod calendar;
+mod export;
 mod github;
 mod vault;
 use tauri::{
@@ -69,6 +70,7 @@ fn main() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            export::export_report,
             github::github_request,
             github::cancel_request,
             github::connection_status,
