@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 · Advanced Developer Analytics
+
+- Métricas por intervalos UTC, cobertura explícita, series semanales y mensuales y agregados de repositorios propios.
+
 ## 0.2.6 · Desktop Foundation
 
 - Guías de compilación y credenciales, informe con capturas y resultados por plataforma. El calendario con token fine-grained propio y la ejecución en Windows quedan pendientes de prueba.
