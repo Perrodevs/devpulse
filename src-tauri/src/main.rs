@@ -1,4 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod ai;
 mod calendar;
 mod export;
 mod github;
@@ -49,6 +50,7 @@ fn main() {
                 .build(),
         )
         .manage(github::Engine::new())
+        .manage(ai::Jobs::default())
         .menu(|app| {
             let menu = Menu::default(app)?;
             let search = MenuItem::with_id(
@@ -70,6 +72,9 @@ fn main() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            ai::ai_request,
+            ai::ai_cancel,
+            vault::ai_credential,
             export::export_report,
             github::github_request,
             github::cancel_request,

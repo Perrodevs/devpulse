@@ -14,6 +14,9 @@
     "allow-validate-connection",
     "allow-disconnect",
     "allow-open-external",
-    "allow-export-report"
+    "allow-export-report",
+    "allow-ai-request",
+    "allow-ai-cancel",
+    "allow-ai-credential"
   ]
 }

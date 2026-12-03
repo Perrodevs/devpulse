@@ -45,3 +45,77 @@ mod tests {
         erase(&entry).unwrap();
     }
 }
+
+fn ai_entry(base: &str) -> Result<Entry, String> {
+    Entry::new("dev.perrodevs.devpulse.ai", base).map_err(|_| FAILURE.into())
+}
+pub fn ai_read(base: &str) -> Result<Option<Zeroizing<String>>, String> {
+    read_from(&ai_entry(base)?)
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum KeyAction {
+    Status,
+    Save,
+    Remove,
+}
+#[tauri::command]
+pub async fn ai_credential(config: crate::ai::Config, action: KeyAction) -> Result<bool, String> {
+    let url = config.endpoint()?;
+    if !config.kind.cloud() {
+        return Err("Credentials are for cloud endpoints.".into());
+    }
+    let base = url.as_str().trim_end_matches('/').to_owned();
+    tauri::async_runtime::spawn_blocking(move || {
+        let entry = ai_entry(&base)?;
+        match action {
+            KeyAction::Status => Ok(read_from(&entry)?.is_some()),
+            KeyAction::Remove => {
+                erase(&entry)?;
+                Ok(false)
+            }
+            KeyAction::Save => {
+                let value = secure_input(&base)?;
+                entry.set_password(&value).map_err(|_| FAILURE.to_owned())?;
+                Ok(true)
+            }
+        }
+    })
+    .await
+    .map_err(|_| FAILURE.to_owned())?
+}
+
+fn secure_input(base: &str) -> Result<Zeroizing<String>, String> {
+    #[cfg(target_os="macos")]
+ let result=std::process::Command::new("/usr/bin/osascript").args(["-e","on run argv\nset promptText to \"Enter the API key for \" & item 1 of argv\nreturn text returned of (display dialog promptText with title \"DevPulse Intelligence\" default answer \"\" with hidden answer)\nend run",base]).output();
+    #[cfg(target_os = "windows")]
+    let result = {
+        use std::os::windows::process::CommandExt;
+        std::process::Command::new("powershell.exe").creation_flags(0x08000000).env("DEVPULSE_KEY_DESTINATION",base).args(["-NoProfile","-STA","-Command",r#"Add-Type -AssemblyName System.Windows.Forms
+$f=New-Object Windows.Forms.Form
+$f.Text='DevPulse Intelligence'; $f.Width=500; $f.Height=180
+$l=New-Object Windows.Forms.Label; $l.Text=('API key for '+$env:DEVPULSE_KEY_DESTINATION); $l.SetBounds(12,12,460,32)
+$t=New-Object Windows.Forms.TextBox; $t.UseSystemPasswordChar=$true; $t.SetBounds(12,48,450,24)
+$b=New-Object Windows.Forms.Button; $b.Text='Save'; $b.SetBounds(380,83,80,26); $b.DialogResult='OK'
+$f.Controls.AddRange(@($l,$t,$b)); $f.AcceptButton=$b; $f.ActiveControl=$t
+if($f.ShowDialog() -eq 'OK'){[Console]::Write($t.Text)}else{exit 1}"#]).output()
+    };
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    let result: std::io::Result<std::process::Output> = {
+        let _ = base;
+        Err(std::io::Error::other("Unsupported"))
+    };
+    let output = result.map_err(|_| "Could not open the secure credential dialog.")?;
+    let bytes = Zeroizing::new(output.stdout);
+    if !output.status.success() {
+        return Err("Credential entry cancelled.".into());
+    }
+    let value = std::str::from_utf8(&bytes)
+        .map_err(|_| "Invalid credential.")?
+        .trim();
+    if value.is_empty() || value.len() > 4096 || !value.bytes().all(|c| c.is_ascii_graphic()) {
+        return Err("Invalid credential.".into());
+    }
+    Ok(Zeroizing::new(value.to_owned()))
+}

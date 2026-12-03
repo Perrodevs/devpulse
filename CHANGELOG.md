@@ -2,6 +2,7 @@
 
 ## 0.5.0 · Hybrid AI Insights
 
+- Transporte nativo de Ollama y APIs compatibles, control de destino, cancelación y credenciales por endpoint en el almacén del sistema.
 - Interpretación determinista de perfiles, repositorios, tecnologías y comparaciones.
 - Contratos tipados para proveedores y selección de evidencias verificables.
 
