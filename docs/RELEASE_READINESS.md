@@ -1,4 +1,10 @@
-# Decisión para la candidata privada 0.6.0
+# Primera beta pública · 1.0.0-beta.1
+
+El propietario aprobó la licencia MIT y la distribución beta sin certificados comerciales. La publicación requiere su confirmación final después de verificar el commit candidato y los dos instaladores. Apple Silicon es la plataforma principal; Windows x64 es experimental. La prueba de un PAT dedicado en Settings y las integraciones reales con LM Studio y cloud continúan pendientes. [Verificación y checksums](PHASE_07_REPORT.md)
+
+## Registro histórico de la fase 06
+
+### Decisión para la candidata privada 0.6.0
 
 **READY WITH LIMITATIONS** para revisión privada. El modo anónimo, Built-in, Ollama y la exportación funcionaron en macOS Apple Silicon. Existen paquetes macOS y Windows x64. La aprobación del Product Owner sigue siendo necesaria para iniciar la fase 07.
 

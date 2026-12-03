@@ -2,6 +2,7 @@
 
 ## 1.0.0-beta.1 · First public beta candidate
 
+- Guía de instalación de la beta, matrices de compatibilidad y normas de participación.
 - Validación para pull requests y empaquetado manual por plataforma con permisos de lectura.
 - Licencia MIT de Perrodevs y avisos de terceros incluidos en la distribución.
 

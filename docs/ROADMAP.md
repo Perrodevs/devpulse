@@ -10,6 +10,6 @@
 | 04 | Repository Explorer, indicadores de mantenimiento, comparación de repositorios y presentación del proyecto implementados. Pendiente de revisión |
 | 05 | Insights híbridos, proveedores opcionales, evidencia, historial y exportaciones implementados. Ollama comprobado en macOS arm64. Pendiente de revisión |
 | 06 | Candidata privada 0.6.0 preparada con limitaciones. DMG arm64 probado, Intel probado con Rosetta e instalador Windows x64 compilado |
-| 07 | Lanzamiento open source pendiente de autorización explícita |
+| 07 | Primera beta MIT 1.0.0-beta.1 preparada para revisión final del propietario |
 
 El calendario con PAT dedicado, la ejecución interactiva en Windows, el hardware Intel y la firma pública siguen pendientes. [Informe 06](PHASE_06_REPORT.md) · [Criterios de lanzamiento](RELEASE_READINESS.md).

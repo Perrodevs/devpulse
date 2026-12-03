@@ -89,3 +89,9 @@ npm run desktop:build -- --target x86_64-pc-windows-msvc --bundles nsis
 El instalador se genera en `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. La configuración solicita instalación para el usuario actual y usa el icono ICO. La verificación en Windows debe incluir arranque en WebView2, teclado y menú, Credential Manager, cierre, reapertura y desinstalación. Para firma de distribución se requiere una identidad de firma de código válida para Windows. [Firma para Windows](https://v2.tauri.app/distribute/sign/windows/).
 
 El workflow manual Windows desktop test build crea el instalador NSIS x64 y conserva el artefacto privado durante siete días. Puede iniciarse desde Actions o con `gh workflow run windows-desktop.yml --ref main`.
+
+## Paquetes de la primera beta
+
+Los workflows manuales Package macOS Apple Silicon y Package Windows x64 generan artefactos para la referencia elegida y tienen permiso de lectura. El mantenedor comprueba el SHA del commit antes de preparar los archivos de GitHub Releases. El workflow de validación de pull requests ejecuta las suites web y Rust. La publicación requiere confirmación separada.
+
+La versión pública y visible es 1.0.0-beta.1. En macOS el número de compilación interno es 10001. Para una compilación macOS de distribución desde este checkout usa `RUSTFLAGS="--remap-path-prefix=$HOME=/build" CI=true npm run desktop:build -- --bundles app,dmg`. Verifica que los binarios de distribución carezcan de rutas privadas de la máquina de compilación. Incluye las sumas SHA-256 de los instaladores en la prerelease.

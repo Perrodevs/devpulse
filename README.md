@@ -4,11 +4,18 @@
 
 **Day 01 / 30 — 30 Days, 30 Projects**
 
-Explore a developer's public GitHub activity, inspect a repository's maintenance history and compare two projects side by side. Start with an offline demo or enter a GitHub username or repository. The public explorer works without an account.
+DevPulse is an open-source, privacy-first desktop application for GitHub analytics, repository intelligence, and hybrid AI insights. Explore a developer's public GitHub activity, inspect a repository's maintenance history and compare two projects side by side. Start with an offline demo or enter a GitHub username or repository. The public explorer works without an account.
 
-![Development 0.6.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
+![Beta 1.0.0-beta.1 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
 
-Version 0.6.0 is a private desktop candidate. The Apple Silicon app and Windows x64 installer have been built. Public distribution awaits signing, further platform verification and Product Owner approval. [Release readiness](docs/RELEASE_READINESS.md)
+**1.0.0-beta.1 · MIT.** Apple Silicon is the primary platform. Windows x64 is experimental. [Release readiness](docs/RELEASE_READINESS.md)
+
+## Installation and quick start
+
+1. Open [GitHub Releases](https://github.com/Perrodevs/devpulse/releases) and select **v1.0.0-beta.1** when published. Download the arm64 DMG for macOS or the x64 setup executable for Windows, together with SHA256SUMS.txt.
+2. Compare the checksum with the matching line in that file. On macOS, run `shasum -a 256 DevPulse_1.0.0-beta.1_aarch64.dmg`. In PowerShell, run `Get-FileHash .\DevPulse_1.0.0-beta.1_x64-setup.exe -Algorithm SHA256`.
+3. On macOS, open the DMG and copy DevPulse into Applications. On Windows, run the per-user installer. This beta uses an ad hoc macOS signature and has no notarization or commercial Windows signature. Gatekeeper or SmartScreen may warn or block installation. Follow your device policy and review the platform guidance. [Apple app security](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) · [Microsoft SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/)
+4. Open DevPulse and choose the offline demo or enter a public GitHub username. Try Repository Explorer with `octocat/Hello-World`, then choose **Open insights**. Built-in runs on your device without an API key.
 
 ![Repository Intelligence displaying the public octocat/Hello-World repository in the macOS app](docs/assets/repository-intelligence.webp)
 
@@ -88,12 +95,12 @@ flowchart TD
 
 | Platform | Evidence |
 | --- | --- |
-| macOS · Apple Silicon | 0.6.0 DMG installed and opened. Public REST, Built-in, local Ollama, native JSON export and Keychain checks passed. Ad hoc signature. |
-| macOS · Intel | Limited verification. The 0.6.0 x86_64 bundle opened and closed three times through Rosetta on Apple Silicon. Physical Intel testing is pending. |
-| Windows · x64 | The 0.6.0 NSIS installer built on Windows via private GitHub Actions. The packaged executable was verified as x64. Interactive Windows testing is pending. |
+| macOS · Apple Silicon | Native arm64 DMG with an ad hoc signature. See the beta verification report below. |
+| macOS · Intel | Source build only for this beta. Limited verification. The 0.6.0 x86_64 bundle opened and closed three times through Rosetta on Apple Silicon. Physical Intel testing is pending. |
+| Windows · x64 | Experimental NSIS installer built on Windows. Interactive installation, Credential Manager and WebView2 verification remain pending. |
 | Linux | Currently unsupported. |
 
-## Run locally
+## Development
 
 Use Node.js 22.13 or later and npm. For the desktop window, install stable Rust and the native Tauri prerequisites listed in the [desktop build guide](docs/DESKTOP_BUILD.md). From the repository root:
 
@@ -104,11 +111,22 @@ npm run desktop:dev
 
 For development in a browser, run `npm run dev` and open `http://127.0.0.1:4173/explorer`. Vite refreshes the page as source files change. If that server is already running, use the shared-server invocation in the [build guide](docs/DESKTOP_BUILD.md). Native credential storage and the operating system save dialog are available in the desktop window.
 
-## Public data and optional credentials
+## Privacy and GitHub authentication
 
 Repository requests use anonymous, read-only GitHub REST endpoints. The app caches public responses, shares simultaneous lookups and reports quota limits. Preferences, favorites and history stay on the device. DevPulse has no telemetry.
 
 For the public contribution calendar, open **Settings → GitHub Connection** in the desktop app. Create a fine-grained token for public read-only access, then choose **Connect GitHub → Enter token securely** and enter it in the system dialog. Rust validates it and stores it in macOS Keychain or Windows Credential Manager. A fixed GraphQL operation filters contributions by public repository visibility. **Disconnect** removes the local credential. [Credential setup and data handling](docs/CREDENTIAL_SECURITY.md)
+
+## Known limitations
+
+The optional authenticated calendar still needs an end-to-end verification with a dedicated token entered through Settings. Comparisons can use recent public events while calendar data is unavailable. GitHub rate limits and incomplete coverage affect which metrics appear.
+
+| Insights provider | Verification |
+| --- | --- |
+| Built-in | Verified locally, including offline demo |
+| Ollama | Real local model, generation and cancellation |
+| LM Studio and custom local | HTTP contract tests. Live LM Studio pending |
+| OpenAI and custom cloud | Simulated contracts and consent checks. Live provider pending. External charges may apply |
 
 ## Architecture and roadmap
 
@@ -118,11 +136,16 @@ React and TypeScript render the shared interface. Vite serves the development pr
 | --- | --- |
 | Foundation, GitHub data, personalization and desktop shell | Implemented across phases 01–02.6 |
 | Advanced developer analytics | Delivered in 0.3.0 |
-| Repository Intelligence and comparison | Implemented in 0.4.0, awaiting review |
-| Hybrid AI Insights | Implemented in 0.5.0, awaiting review |
+| Repository Intelligence and comparison | Delivered in 0.4.0 |
+| Hybrid AI Insights | Delivered in 0.5.0 |
 | Security and release readiness | 0.6.0 private candidate, ready with limitations |
-| Open-source release | Pending Product Owner authorization |
+| Open-source release | 1.0.0-beta.1 prepared for the publication checkpoint |
 
 [Phase 06 report](docs/PHASE_06_REPORT.md) · [Security audit](docs/SECURITY_AUDIT.md) · [Privacy](docs/PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [Third-party licenses](docs/THIRD_PARTY.md)
 
 [Phase 05 verification](docs/PHASE_05_REPORT.md) · [Phase 04 report](docs/PHASE_04_REPORT.md) · [Platform evidence](docs/PHASE_03_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+
+## Contributing, security and license
+
+Read the contribution guide before submitting a change. Report sensitive issues privately as described in the security policy. DevPulse is distributed under MIT. Its dependencies retain their respective licenses. [Contributing](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Beta verification](docs/PHASE_07_REPORT.md)
