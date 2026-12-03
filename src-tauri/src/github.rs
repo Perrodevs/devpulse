@@ -104,7 +104,7 @@ impl Engine {
                 .redirect(reqwest::redirect::Policy::none())
                 .connect_timeout(Duration::from_secs(5))
                 .timeout(Duration::from_secs(9))
-                .user_agent("DevPulseDesktop/0.2.6")
+                .user_agent("DevPulseDesktop/0.3.0")
                 .build()
                 .expect("HTTP initialization"),
             pending: Mutex::default(),

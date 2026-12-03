@@ -1145,3 +1145,111 @@ dialog::backdrop {
   background: var(--bg);
   padding: 7px 10px;
 }
+.analysis {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.analysis h1 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  letter-spacing: -0.045em;
+}
+.analysis-heading,
+.analysis-controls,
+.library-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.analysis-heading,
+.library-row {
+  justify-content: space-between;
+}
+.analysis-controls {
+  margin: 8px 0;
+}
+.analysis-controls select,
+.analysis-controls input:not([type="checkbox"]) {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 7px;
+  max-width: 100%;
+}
+.analysis-controls label,
+.report-table caption {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.analysis-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+}
+.analysis-metrics section {
+  padding: 16px;
+}
+.analysis-metrics strong,
+.library-row small,
+.report-table small {
+  display: block;
+}
+.analysis-metrics strong {
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  letter-spacing: -0.04em;
+}
+.analysis-metrics p,
+.library-row small,
+.chart-empty {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.report-table {
+  overflow: auto;
+}
+.report-table table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.report-table caption {
+  text-align: left;
+  padding: 14px;
+}
+.report-table td,
+.report-table th,
+.library-row,
+.compare-row {
+  padding: 10px;
+  border-bottom: 1px solid var(--edge);
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.compare-row meter {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.chart-empty {
+  padding-block: 24px;
+}
+.analysis .chartpanel {
+  min-width: 0;
+}
+.analysis .chartpanel summary {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .analysis-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

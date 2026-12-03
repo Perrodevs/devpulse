@@ -2,6 +2,7 @@
 
 ## 0.3.0 · Advanced Developer Analytics
 
+- Analytics y Compare muestran datos por periodo, Technology Profile y cobertura por perfil. Developers guarda favoritos e historial local.
 - Métricas por intervalos UTC, cobertura explícita, series semanales y mensuales y agregados de repositorios propios.
 
 ## 0.2.6 · Desktop Foundation

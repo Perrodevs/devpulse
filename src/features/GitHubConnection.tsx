@@ -1,3 +1,4 @@
+import { clearHistory } from "@/analytics/history";
 import { useEffect, useRef, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Github, Database } from "lucide-react";
@@ -196,7 +197,7 @@ export function LocalData() {
         <button
           className="button"
           onClick={() => {
-            localStorage.removeItem("devpulse-recent");
+            clearHistory();
             setMessage("Recent profile history cleared.");
           }}
         >

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "@/desktop/navigation";
-import { usePathname } from "@/desktop/navigation";
+import { usePathname, useLocation } from "@/desktop/navigation";
 import {
   Activity,
   PanelLeftClose,
@@ -23,12 +23,22 @@ export function Shell({
   names: string[];
 }) {
   const path = usePathname();
-  const live = path.startsWith("/developer/");
+  const location = useLocation();
+  const analyticsUser =
+    path === "/analytics" &&
+    new URL(location, "https://devpulse.local").searchParams.get("user");
+  const live = path.startsWith("/developer/") || !!analyticsUser;
+  const profilePath = analyticsUser
+    ? "/developer/" + encodeURIComponent(analyticsUser)
+    : path;
   const destination = (slug: string) =>
-    live && ["", "repositories", "analytics"].includes(slug)
-      ? path +
-        ({ repositories: "#repositories", analytics: "#analytics" }[slug] ?? "")
-      : "/" + slug;
+    live && slug === "analytics"
+      ? "/analytics?user=" + profilePath.split("/")[2]
+      : live && ["", "repositories"].includes(slug)
+        ? profilePath +
+          ({ repositories: "#repositories", analytics: "#analytics" }[slug] ??
+            "")
+        : "/" + slug;
   const [compact, setCompact] = useState(false),
     [mobile, setMobile] = useState(false);
   const modal = useRef<HTMLDialogElement>(null),
@@ -78,7 +88,7 @@ export function Shell({
           <Layers size={17} />
           <span>
             {live ? "GitHub workspace" : "Demo workspace"}
-            <small>DEVPULSE v0.2.6</small>
+            <small>DEVPULSE v0.3.0</small>
           </span>
         </div>
       </div>
@@ -140,7 +150,9 @@ export function Shell({
             </button>
             <span className="demo">
               <i />
-              {live ? "Public GitHub" : "Demo mode"}
+              {live || ["compare", "developers"].includes(path.slice(1))
+                ? "Public GitHub"
+                : "Demo mode"}
             </span>
             <Link
               className="icon"

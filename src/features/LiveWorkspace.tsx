@@ -7,40 +7,8 @@ import { Heatmap } from "./Heatmap";
 import { Languages } from "./Languages";
 import { Repositories } from "./Repositories";
 import { periodStart } from "@/lib/username";
-import { workspaceResponse } from "@/desktop/transport";
+import { read, RequestFailure } from "@/desktop/read";
 import { number } from "@/lib/metrics";
-class RequestFailure extends Error {
-  constructor(
-    public message: string,
-    public retry: number,
-  ) {
-    super(message);
-  }
-}
-async function read<T>(
-  user: string,
-  section: "profile" | "details",
-  signal: AbortSignal,
-): Promise<T> {
-  const r = await workspaceResponse(user, section, signal);
-  if (!r.ok) {
-    const errors: Record<string, string> = {
-      denied: "GitHub denied access",
-      missing: "Profile not found",
-      rate: "GitHub rate limit exceeded",
-      busy: "Workspace request limit reached",
-      network: "GitHub network error",
-      schema: "GitHub data could not be verified",
-      invalid: "Invalid username",
-    };
-    const body = await r.json();
-    throw new RequestFailure(
-      errors[body.code] ?? "GitHub request failed",
-      body.retry || 0,
-    );
-  }
-  return r.json();
-}
 function Skeleton() {
   return (
     <section

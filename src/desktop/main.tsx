@@ -1,3 +1,6 @@
+import { Analytics } from "@/analytics/Analytics";
+import { Compare } from "@/analytics/Compare";
+import { Developers } from "@/analytics/Developers";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
@@ -72,7 +75,16 @@ function App() {
   const scenario = url.searchParams.get("scenario");
   return (
     <Shell names={dataset.repositories.map((r) => r.name)}>
-      {user ? (
+      {slug === "analytics" ? (
+        <Analytics
+          key={url.search}
+          user={normalizeUsername(url.searchParams.get("user") ?? "") ?? ""}
+        />
+      ) : slug === "compare" ? (
+        <Compare />
+      ) : slug === "developers" ? (
+        <Developers />
+      ) : user ? (
         <LiveWorkspace key={user} user={user} />
       ) : nav.some((n) => n.slug === slug) ? (
         <Demo
