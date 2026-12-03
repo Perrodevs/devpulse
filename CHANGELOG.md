@@ -2,6 +2,7 @@
 
 ## 0.5.0 · Hybrid AI Insights
 
+- Interpretación determinista de perfiles, repositorios, tecnologías y comparaciones.
 - Contratos tipados para proveedores y selección de evidencias verificables.
 
 ## 0.4.0 · Repository Intelligence
