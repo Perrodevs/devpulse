@@ -1,5 +1,5 @@
 import { clearHistory } from "@/analytics/history";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Github, Database } from "lucide-react";
 import { resetEngine, type Connection } from "@/desktop/transport";
@@ -9,7 +9,6 @@ export function GitHubConnection() {
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
     [problem, setProblem] = useState(false);
-  const field = useRef<HTMLInputElement>(null);
   const native = isTauri();
   useEffect(() => {
     if (!native) return;
@@ -38,10 +37,7 @@ export function GitHubConnection() {
     setBusy(true);
     setMessage("");
     try {
-      const args =
-        command === "save_token" ? { token: field.current?.value.trim() } : {};
-      if (field.current) field.current.value = "";
-      await invoke(command, args);
+      await invoke(command);
       if (command !== "validate_connection") resetEngine();
       setConnection(await invoke<Connection>("connection_status"));
       setEditing(false);
@@ -132,20 +128,12 @@ export function GitHubConnection() {
               >
                 Open GitHub token settings
               </a>
-              <label>
-                Fine-grained access token
-                <input
-                  autoFocus
-                  ref={field}
-                  type="password"
-                  autoComplete="off"
-                  spellCheck={false}
-                  required
-                  maxLength={256}
-                />
-              </label>
+              <p>
+                The system dialog accepts the token directly. DevPulse validates
+                it before saving it to this device.
+              </p>
               <button className="primary" disabled={busy}>
-                Validate and save
+                Enter token securely
               </button>
             </form>
           )}

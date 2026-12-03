@@ -10,7 +10,7 @@ use std::{
 use tauri::State;
 use time::{Date, OffsetDateTime};
 use tokio::sync::{oneshot, Mutex as AsyncMutex};
-use zeroize::Zeroizing;
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum RepositoryResource {
@@ -129,7 +129,7 @@ struct Budget {
 }
 pub struct Engine {
     http: Client,
-    pending: Mutex<HashMap<u32, oneshot::Sender<()>>>,
+    pending: Mutex<HashMap<u32, Option<oneshot::Sender<()>>>>,
     quotas: Mutex<HashMap<String, Quota>>,
     budget: Mutex<Budget>,
     credentials: AsyncMutex<()>,
@@ -141,7 +141,7 @@ impl Engine {
                 .redirect(reqwest::redirect::Policy::none())
                 .connect_timeout(Duration::from_secs(5))
                 .timeout(Duration::from_secs(9))
-                .user_agent("DevPulseDesktop/0.4.0")
+                .user_agent(concat!("DevPulseDesktop/", env!("CARGO_PKG_VERSION")))
                 .build()
                 .expect("HTTP initialization"),
             pending: Mutex::default(),
@@ -306,7 +306,7 @@ pub async fn github_request(
         if pending.len() >= 12 || pending.contains_key(&id) {
             return Ok(Reply::limited(2));
         }
-        pending.insert(id, tx);
+        pending.insert(id, Some(tx));
     }
     let work = async {
         let token = if body.is_some() { vault::read()? } else { None };
@@ -320,7 +320,13 @@ pub async fn github_request(
 }
 #[tauri::command]
 pub fn cancel_request(state: State<'_, Engine>, id: u32) {
-    if let Some(tx) = state.pending.lock().unwrap().remove(&id) {
+    if let Some(tx) = state
+        .pending
+        .lock()
+        .unwrap()
+        .get_mut(&id)
+        .and_then(Option::take)
+    {
         let _ = tx.send(());
     }
 }
@@ -359,8 +365,12 @@ async fn validate(engine: &Engine, token: Option<&str>) -> Result<(), String> {
     }
 }
 #[tauri::command]
-pub async fn save_token(state: State<'_, Engine>, token: String) -> Result<(), String> {
-    let secret = Zeroizing::new(token);
+pub async fn save_token(state: State<'_, Engine>) -> Result<(), String> {
+    let _guard = state.credentials.lock().await;
+    let secret =
+        tauri::async_runtime::spawn_blocking(|| vault::secure_input("GitHub public contributions"))
+            .await
+            .map_err(|_| "Credential dialog unavailable.")??;
     if !secret.starts_with("github_pat_")
         || secret.len() > 256
         || !secret
@@ -369,7 +379,6 @@ pub async fn save_token(state: State<'_, Engine>, token: String) -> Result<(), S
     {
         return Err("Enter a fine-grained personal access token.".into());
     }
-    let _guard = state.credentials.lock().await;
     validate(&state, Some(secret.as_str())).await?;
     vault::store(&secret)
 }
@@ -383,7 +392,13 @@ pub async fn validate_connection(state: State<'_, Engine>) -> Result<(), String>
 pub async fn disconnect(state: State<'_, Engine>) -> Result<(), String> {
     let _guard = state.credentials.lock().await;
     vault::remove()?;
-    for (_, tx) in state.pending.lock().unwrap().drain() {
+    for tx in state
+        .pending
+        .lock()
+        .unwrap()
+        .values_mut()
+        .filter_map(Option::take)
+    {
         let _ = tx.send(());
     }
     Ok(())

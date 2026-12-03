@@ -86,16 +86,16 @@ pub async fn ai_credential(config: crate::ai::Config, action: KeyAction) -> Resu
     .map_err(|_| FAILURE.to_owned())?
 }
 
-fn secure_input(base: &str) -> Result<Zeroizing<String>, String> {
+pub fn secure_input(base: &str) -> Result<Zeroizing<String>, String> {
     #[cfg(target_os="macos")]
- let result=std::process::Command::new("/usr/bin/osascript").args(["-e","on run argv\nset promptText to \"Enter the API key for \" & item 1 of argv\nreturn text returned of (display dialog promptText with title \"DevPulse Intelligence\" default answer \"\" with hidden answer)\nend run",base]).output();
+ let result=std::process::Command::new("/usr/bin/osascript").args(["-e","on run argv\nset promptText to \"Enter the credential for \" & item 1 of argv\nreturn text returned of (display dialog promptText with title \"DevPulse Credentials\" default answer \"\" with hidden answer)\nend run",base]).output();
     #[cfg(target_os = "windows")]
     let result = {
         use std::os::windows::process::CommandExt;
-        std::process::Command::new("powershell.exe").creation_flags(0x08000000).env("DEVPULSE_KEY_DESTINATION",base).args(["-NoProfile","-STA","-Command",r#"Add-Type -AssemblyName System.Windows.Forms
+        std::process::Command::new(std::env::var_os("SystemRoot").map(std::path::PathBuf::from).filter(|root|root.is_absolute()).ok_or("System directory unavailable.")?.join(r"System32\WindowsPowerShell\v1.0\powershell.exe")).creation_flags(0x08000000).env("DEVPULSE_KEY_DESTINATION",base).args(["-NoProfile","-STA","-Command",r#"Add-Type -AssemblyName System.Windows.Forms
 $f=New-Object Windows.Forms.Form
-$f.Text='DevPulse Intelligence'; $f.Width=500; $f.Height=180
-$l=New-Object Windows.Forms.Label; $l.Text=('API key for '+$env:DEVPULSE_KEY_DESTINATION); $l.SetBounds(12,12,460,32)
+$f.Text='DevPulse Credentials'; $f.Width=500; $f.Height=180
+$l=New-Object Windows.Forms.Label; $l.Text=('Credential for '+$env:DEVPULSE_KEY_DESTINATION); $l.SetBounds(12,12,460,32)
 $t=New-Object Windows.Forms.TextBox; $t.UseSystemPasswordChar=$true; $t.SetBounds(12,48,450,24)
 $b=New-Object Windows.Forms.Button; $b.Text='Save'; $b.SetBounds(380,83,80,26); $b.DialogResult='OK'
 $f.Controls.AddRange(@($l,$t,$b)); $f.AcceptButton=$b; $f.ActiveControl=$t

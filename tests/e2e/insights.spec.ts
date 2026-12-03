@@ -172,3 +172,30 @@ test("simulated desktop generation sends only reviewed evidence after cloud cons
   expect(sent.config).not.toHaveProperty("key");
   await expect(page.getByText("AI-generated interpretation")).toBeVisible();
 });
+
+test("GitHub credential entry stays in the OS dialog", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.assign(window, {
+      isTauri: true,
+      __TAURI_INTERNALS__: {
+        transformCallback: () => 1,
+        unregisterCallback: () => {},
+        invoke: async (cmd: string, args: unknown) => {
+          if (cmd === "connection_status")
+            return { connected: false, quota: {} };
+          if (cmd === "save_token")
+            sessionStorage.setItem("qa.github.key.args", JSON.stringify(args));
+          return 1;
+        },
+      },
+    }),
+  );
+  await page.goto("/#/settings");
+  await page.getByRole("button", { name: "Connect GitHub" }).click();
+  await expect(page.locator("#github-connection input")).toHaveCount(0);
+  await page.getByRole("button", { name: "Enter token securely" }).click();
+  await expect(page.getByText("GitHub connection validated.")).toBeVisible();
+  expect(
+    await page.evaluate(() => sessionStorage.getItem("qa.github.key.args")),
+  ).toBe("{}");
+});

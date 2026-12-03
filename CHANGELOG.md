@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 · Security and release readiness
+
+- El token de GitHub se introduce en el diálogo nativo. Las solicitudes cloud requieren confirmación nativa antes de salir.
+
 ## 0.5.0 · Hybrid AI Insights
 
 - README e informe con diagrama, capacidades y capturas reales de Insights, Settings y Ollama en macOS.

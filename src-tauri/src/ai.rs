@@ -371,8 +371,27 @@ async fn run_job(
         }
         jobs.insert(id, Some(tx));
     }
+    let work = async {
+        if config.kind.cloud() {
+            let url = config.endpoint()?;
+            if !authorized {
+                return Err("Explicit cloud authorization is required.".into());
+            }
+            let operation = match action {
+                Action::Discover => "Retrieve the provider model list",
+                Action::Generate => "Send the reviewed evidence for generation",
+            };
+            let answer = rfd::AsyncMessageDialog::new().set_title("DevPulse cloud request")
+            .set_description(format!("{operation} at {url}? The endpoint receives its saved key. Provider charges may apply."))
+            .set_buttons(rfd::MessageButtons::OkCancel).show().await;
+            if answer != rfd::MessageDialogResult::Ok {
+                return Err("Request cancelled.".into());
+            }
+        }
+        exchange(&config, action, &facts, authorized).await
+    };
     let timeout = Duration::from_secs(config.timeout.min(180));
-    let result = tokio::select! {_=rx=>Err("Request cancelled.".into()),r=tokio::time::timeout(timeout,exchange(&config,action,&facts,authorized))=>r.unwrap_or_else(|_|Err("Provider timed out.".into()))};
+    let result = tokio::select! {_=rx=>Err("Request cancelled.".into()),r=tokio::time::timeout(timeout,work)=>r.unwrap_or_else(|_|Err("Provider timed out.".into()))};
     state.0.lock().map_err(|_| "Provider busy.")?.remove(&id);
     result
 }
