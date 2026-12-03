@@ -153,6 +153,18 @@ impl Engine {
             credentials: AsyncMutex::new(()),
         }
     }
+    fn cancel(&self, id: u32) {
+        if let Some(tx) = self
+            .pending
+            .lock()
+            .unwrap()
+            .get_mut(&id)
+            .and_then(Option::take)
+        {
+            let _ = tx.send(());
+        }
+    }
+
     async fn fetch(
         &self,
         url: String,
@@ -320,15 +332,7 @@ pub async fn github_request(
 }
 #[tauri::command]
 pub fn cancel_request(state: State<'_, Engine>, id: u32) {
-    if let Some(tx) = state
-        .pending
-        .lock()
-        .unwrap()
-        .get_mut(&id)
-        .and_then(Option::take)
-    {
-        let _ = tx.send(());
-    }
+    state.cancel(id);
 }
 #[derive(Serialize)]
 pub struct Status {
@@ -406,6 +410,17 @@ pub async fn disconnect(state: State<'_, Engine>) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn cancelled_id_stays_reserved_until_the_original_request_finishes() {
+        let engine = Engine::new();
+        let (tx, mut rx) = oneshot::channel();
+        engine.pending.lock().unwrap().insert(7, Some(tx));
+        engine.cancel(7);
+        engine.cancel(7);
+        assert_eq!(rx.try_recv(), Ok(()));
+        assert!(matches!(engine.pending.lock().unwrap().get(&7), Some(None)));
+    }
+
     #[test]
     fn calendar_ipc_parses_dates_and_bounds_the_range() {
         let parse = |from: &str, to: &str| {

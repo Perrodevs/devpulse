@@ -52,14 +52,11 @@ async function snapshot(
         : "Enter a valid GitHub username.",
     );
   const key = (repo ? "repo/" : "user/") + identity.toLowerCase(),
-    previous = cached(key);
+    candidate = cached(key);
+  const previous =
+    candidate && candidate.at <= Date.now() ? candidate : undefined;
   const epoch = cacheGeneration();
-  if (
-    previous &&
-    previous.at <= Date.now() &&
-    Date.now() - previous.at < 300000
-  )
-    return previous;
+  if (previous && Date.now() - previous.at < 300000) return previous;
   try {
     let result: Snapshot;
     if (repo) {
@@ -80,7 +77,7 @@ async function snapshot(
         : e instanceof RequestFailure
           ? /network|limit/i.test(e.message)
           : e instanceof TypeError;
-    if (!previous || !transient) throw e;
+    if (!previous || !transient || epoch !== cacheGeneration()) throw e;
     return {
       ...previous,
       facts: previous.facts.map((f) => ({

@@ -2,6 +2,7 @@
 
 ## 0.6.0 · Security and release readiness
 
+- La recuperación sin conexión descarta evidencias con fechas futuras y respeta un borrado concurrente.
 - La limpieza de caché incluye snapshots de Insights. Analytics conserva datos parciales como desconocidos y la preview limita el tamaño de las respuestas GitHub.
 - El token de GitHub se introduce en el diálogo nativo. Las solicitudes cloud requieren confirmación nativa antes de salir.
 
