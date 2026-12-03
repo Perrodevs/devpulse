@@ -1,5 +1,5 @@
 {
   "bundle": {
-    "macOS": { "signingIdentity": "-" }
+    "macOS": { "signingIdentity": "-", "bundleVersion": "1.0.0.1" }
   }
 }

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta.1 · First public beta candidate
 
 - Licencia MIT de Perrodevs y avisos de terceros incluidos en la distribución.
 
