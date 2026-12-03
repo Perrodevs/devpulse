@@ -201,7 +201,8 @@ async fn read_response(req: reqwest::RequestBuilder) -> Result<Value> {
 
 fn installed_local(row: &Value) -> bool {
     let name = row["name"].as_str().unwrap_or("").to_ascii_lowercase();
-    !name.contains("cloud")
+    !name.ends_with(":cloud")
+        && !name.ends_with("-cloud")
         && row["remote_model"].as_str().is_none_or(str::is_empty)
         && row["remote_host"].as_str().is_none_or(str::is_empty)
 }
@@ -213,8 +214,13 @@ fn generation_payload(cfg: &Config, context: &str, references: &[String], count:
     if cfg.kind == Kind::Ollama {
         body["format"] = schema;
         body["options"] = json!({"num_predict":cfg.limit,"temperature":0});
-    } else if cfg.kind == Kind::Openai {
-        body["max_completion_tokens"] = json!(cfg.limit);
+    } else if matches!(cfg.kind, Kind::Openai | Kind::Lmstudio) {
+        let limit_field = if cfg.kind == Kind::Openai {
+            "max_completion_tokens"
+        } else {
+            "max_tokens"
+        };
+        body[limit_field] = json!(cfg.limit);
         body["response_format"] = json!({"type":"json_schema","json_schema":{"name":"devpulse_briefing","strict":true,"schema":{"type":"object","properties":{"highlights":{"type":"array","items":{"type":"string","enum":references}}},"required":["highlights"],"additionalProperties":false}}});
     } else {
         body["max_tokens"] = json!(cfg.limit);
@@ -533,6 +539,10 @@ mod tests {
                         assert_eq!(b["stream"], false);
                         assert_eq!(b["messages"][0]["role"], "system");
                         assert!(b.get("tools").is_none());
+                        if kind == Kind::Lmstudio {
+                            assert_eq!(b["response_format"]["json_schema"]["strict"], true);
+                            assert_eq!(b["max_tokens"], 128);
+                        }
                         let content = r#"{"highlights":["stars.observation"]}"#;
                         if ollama {
                             assert!(b["format"].is_object());

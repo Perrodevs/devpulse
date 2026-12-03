@@ -35,7 +35,7 @@ export function capabilities(kind: Kind): Capabilities {
   const cloud = providers[kind].mode === "cloud";
   return {
     discovery: kind !== "builtin",
-    nativeSchema: kind === "ollama" || kind === "openai",
+    nativeSchema: kind === "ollama" || kind === "openai" || kind === "lmstudio",
     systemCredentials: cloud,
     remoteConsent: cloud,
   };
