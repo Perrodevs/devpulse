@@ -1,3 +1,4 @@
+import { repositoryReader } from "./intelligence";
 import { z } from "zod";
 import type { DataProvider } from "../../domain/model";
 import type {
@@ -147,5 +148,9 @@ export function createEngine(client = new GitHubClient(), ttl = 300000) {
       };
     });
   }
-  return { profile: provider.load, details: loadDetails };
+  return {
+    profile: provider.load,
+    details: loadDetails,
+    repository: repositoryReader(client, ttl),
+  };
 }

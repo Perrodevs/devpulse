@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 · Repository Intelligence
+
+- Lecturas REST anónimas de repositorios con validación pública, caché y cobertura independiente por sección.
+
 ## 0.3.0 · Advanced Developer Analytics
 
 - Evidencia nativa de Analytics, comparación pública y exportaciones. Informe de pruebas, límites y metodología de la fase 03.

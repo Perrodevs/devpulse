@@ -32,7 +32,18 @@ const nativeFetch: typeof fetch = async (input, init) => {
     };
   } else if (group === "repos" && action === "languages")
     operation = { kind: "languages", user, repo: decodeURIComponent(repo) };
-  else if (group === "users" && repo === "repos")
+  else if (group === "repos" && repo) {
+    const resource = url.pathname.split("/").slice(4).join("/");
+    const fixed: Record<string, string> = {
+      "": "metadata",
+      "releases/latest": "release",
+      "community/profile": "community",
+      events: "activity",
+    };
+    if (!Object.hasOwn(fixed, resource))
+      throw new Error("Unsupported repository operation");
+    operation = { kind: "repository", user, repo, resource: fixed[resource] };
+  } else if (group === "users" && repo === "repos")
     operation = {
       kind: "repositories",
       user,
@@ -75,6 +86,27 @@ export function resetEngine() {
   engine = undefined;
   clearPublicCache();
 }
+function getEngine() {
+  return (engine ??= invoke<Connection>("connection_status")
+    .then(
+      (s) => s.connected,
+      () => false,
+    )
+    .then((connected) =>
+      createEngine(new GitHubClient(nativeFetch, connected)),
+    ));
+}
+export async function repositoryResponse(key: string, signal: AbortSignal) {
+  if (!isTauri()) {
+    const r = await fetch("/api/repository/" + key, { signal });
+    if (!r.ok) {
+      const { code, retry } = await r.json();
+      throw new EngineError(code, r.status, retry);
+    }
+    return (await r.json()) as import("../data/github/intelligence").Intelligence;
+  }
+  return (await getEngine()).repository(key, signal);
+}
 export async function workspaceResponse(
   user: string,
   section: "profile" | "details",
@@ -85,16 +117,8 @@ export async function workspaceResponse(
       signal,
       cache: "no-store",
     });
-  engine ??= invoke<Connection>("connection_status")
-    .then(
-      (s) => s.connected,
-      () => false,
-    )
-    .then((connected) =>
-      createEngine(new GitHubClient(nativeFetch, connected)),
-    );
   try {
-    const e = await engine;
+    const e = await getEngine();
     return Response.json(
       section === "profile"
         ? await e.profile({ user, signal })

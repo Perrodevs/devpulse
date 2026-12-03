@@ -14,19 +14,32 @@ function browserPreview(): Plugin {
     next: () => void,
   ) {
     const url = new URL(req.url ?? "/", "http://localhost");
-    if (!url.pathname.startsWith("/api/developer/")) return next();
+    const repository = url.pathname.startsWith("/api/repository/");
+    if (!repository && !url.pathname.startsWith("/api/developer/"))
+      return next();
     const name = url.pathname.slice("/api/developer/".length),
       section = url.searchParams.get("section");
     res.setHeader("content-type", "application/json");
     try {
+      const ac = new AbortController();
+      res.on("close", () => ac.abort());
+      if (repository && req.method === "GET") {
+        res.end(
+          JSON.stringify(
+            await engine.repository(
+              url.pathname.slice("/api/repository/".length),
+              ac.signal,
+            ),
+          ),
+        );
+        return;
+      }
       if (
         req.method !== "GET" ||
         normalizeUsername(name) !== name ||
         !["details", "profile"].includes(section ?? "")
       )
         throw new EngineError("invalid", 400);
-      const ac = new AbortController();
-      res.on("close", () => ac.abort());
       res.end(
         JSON.stringify(
           section === "details"

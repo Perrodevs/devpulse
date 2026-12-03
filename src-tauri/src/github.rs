@@ -11,15 +11,42 @@ use tauri::State;
 use time::{Date, OffsetDateTime};
 use tokio::sync::{oneshot, Mutex as AsyncMutex};
 use zeroize::Zeroizing;
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum RepositoryResource {
+    Metadata,
+    Release,
+    Community,
+    Activity,
+}
 pub const QUERY: &str = include_str!("public.graphql");
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum Operation {
-    Profile { user: String },
-    Repositories { user: String, page: u8 },
-    Events { user: String },
-    Languages { user: String, repo: String },
-    Calendar { user: String, from: Date, to: Date },
+    Profile {
+        user: String,
+    },
+    Repositories {
+        user: String,
+        page: u8,
+    },
+    Events {
+        user: String,
+    },
+    Languages {
+        user: String,
+        repo: String,
+    },
+    Repository {
+        user: String,
+        repo: String,
+        resource: RepositoryResource,
+    },
+    Calendar {
+        user: String,
+        from: Date,
+        to: Date,
+    },
 }
 fn valid_user(s: &str) -> bool {
     let c = s.as_bytes();
@@ -44,6 +71,7 @@ impl Operation {
             Self::Profile { user }
             | Self::Repositories { user, .. }
             | Self::Events { user }
+            | Self::Repository { user, .. }
             | Self::Languages { user, .. }
             | Self::Calendar { user, .. } => user,
         };
@@ -56,6 +84,15 @@ impl Operation {
             Self::Events { .. } => format!("/users/{user}/events/public?per_page=30"),
             Self::Repositories { page, .. } if (1..=2).contains(page) => {
                 format!("/users/{user}/repos?type=owner&sort=full_name&direction=asc&per_page=100&page={page}")
+            }
+            Self::Repository { repo, resource, .. } if valid_repo(repo) => {
+                let suffix = match resource {
+                    RepositoryResource::Metadata => "",
+                    RepositoryResource::Release => "/releases/latest",
+                    RepositoryResource::Community => "/community/profile",
+                    RepositoryResource::Activity => "/events?per_page=5",
+                };
+                format!("/repos/{user}/{repo}{suffix}")
             }
             Self::Languages { repo, .. } if valid_repo(repo) => {
                 format!("/repos/{user}/{repo}/languages")
