@@ -2,6 +2,7 @@
 
 ## 0.5.0 · Hybrid AI Insights
 
+- README e informe con diagrama, capacidades y capturas reales de Insights, Settings y Ollama en macOS.
 - El adaptador de LM Studio solicita el esquema JSON de la respuesta; el adaptador compatible personalizado valida el JSON a la vuelta.
 - Briefings generativos con referencias y enfoques validados; pruebas de contratos simulados, cancelación, llavero y Ollama real.
 - Insights y Settings permiten preparar contexto, autorizar una generación, cancelar, volver a Built-in y exportar o borrar el historial local.

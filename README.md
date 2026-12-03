@@ -6,9 +6,9 @@
 
 Explore a developer's public GitHub activity, inspect a repository's maintenance history and compare two projects side by side. Start with an offline demo or enter a GitHub username or repository. The public explorer works without an account.
 
-![Development 0.4.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
+![Development 0.5.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
 
-Private development preview. Version 0.4.0 is available from source for supervisor review. Public distribution awaits Product Owner approval.
+Private development preview. Version 0.5.0 is available from source for supervisor review. Public distribution awaits Product Owner approval.
 
 ![Repository Intelligence displaying the public octocat/Hello-World repository in the macOS app](docs/assets/repository-intelligence.webp)
 
@@ -30,6 +30,7 @@ GitHub may return incomplete data or limit requests. Each section identifies una
 | Comparisons | Compare two public developers or two public repositories | Same comparisons, with available public calendar data for developers |
 | Favorites and history | Saved locally on this device | Same |
 | Report exports | Save Analytics as JSON, CSV or Markdown, including coverage | Same formats |
+| Hybrid Insights | Built-in rules, saved evidence, report history and exports. Optional AI settings are independent of GitHub access | Same modes, with available verified public calendar data |
 | Themes and onboarding | Ember (default), Obsidian, Midnight, Terminal, Dracula and Paper | Same |
 | Live contribution calendar | GitHub requires authentication. An example calendar is available in the offline demo | Optional desktop GraphQL connection. End-to-end verification with a dedicated token entered through Settings is pending |
 
@@ -43,11 +44,51 @@ GitHub may return incomplete data or limit requests. Each section identifies una
 
 The repository view was captured on macOS in 0.4.0. The dashboard, Analytics, developer comparison and themes come from earlier verified builds.
 
+## Hybrid AI Insights
+
+Open **Insights**, choose Developer, Repository, Technology or a comparison, and generate a report. Enter a public GitHub identity or leave the developer field empty for the offline demo. From an existing profile, Analytics or repository view, **Open insights** carries the source into the analysis. Expand any observation to inspect its evidence ID, period, source and coverage.
+
+| Feature | Built-in | Local AI | Cloud AI |
+| --- | --- | --- | --- |
+| Requirements | Included rules, no AI key | Running Ollama, LM Studio or a compatible loopback server with an available model | Configured public HTTPS provider and model, plus any key it requires |
+| Result | Reproducible observations and owner recommendations | Model-composed briefing with references to observations, limitations or actions | Same evidence contract and local validation |
+| Processing | On this device, including the demo and previously saved evidence offline | Requests go to the selected loopback server. Its operator controls any forwarding | Each generation requires review and explicit permission for that destination |
+| Credentials and costs | No AI key or provider fee | On-device compute. DevPulse does not start servers or install models | OS credential store, separate from GitHub. The provider may bill for API usage |
+| History and export | Local history, Markdown and JSON | Adds engine, model and usage when reported | Same |
+
+```mermaid
+flowchart TD
+  G[Public GitHub or offline demo] --> S[Validated snapshot and coverage]
+  S --> R[Built-in evidence rules]
+  R --> B[Built-in report]
+  R --> V[Review selected evidence and destination]
+  V -->|Manual request| T[Tauri native provider transport]
+  K[OS credential store] -->|Endpoint-specific cloud key| T
+  T --> L[Loopback inference]
+  T -->|Explicit cloud consent| C[Public HTTPS provider]
+  L --> X[Validate evidence references and interpretation]
+  C --> X
+  X --> H[Local history and exports]
+  B --> H
+```
+
+**Set up an optional model.** Open **Settings → Intelligence** in the desktop window. Select a provider, test the connection, choose a discovered model or enter its ID, run the synthetic generation test, then save. Ollama defaults to `http://127.0.0.1:11434`. LM Studio defaults to `http://127.0.0.1:1234/v1`. For OpenAI, use the official API endpoint and an appropriate API account. Enter a key in the native secure dialog. Removing it from DevPulse and revoking it at the provider are separate actions.
+
+**What leaves the app.** Review the exact structured evidence before generation. It contains selected metrics, dates, source identifiers, coverage and limitations. Source code, repository files and GitHub credentials are excluded. The model chooses evidence and how to present it. DevPulse renders validated observations, caveats and owner actions using the original values. Unsupported references and extra model claims are rejected. A failed request leaves Built-in available, and the user chooses whether to switch.
+
+**What was tested.** Ollama generated a real briefing on Apple Silicon with an already installed model. LM Studio and compatible local servers were tested against simulated HTTP contracts. The official OpenAI request format, consent flow and key isolation were tested without contacting a paid endpoint. Compatible cloud providers can differ in model names and supported generation parameters. [Ollama chat](https://docs.ollama.com/api/chat) · [LM Studio compatibility](https://lmstudio.ai/docs/developer/openai-compat) · [OpenAI Chat Completions](https://platform.openai.com/docs/api-reference/chat/create)
+
+| Insights on macOS | Intelligence settings |
+| --- | --- |
+| ![Built-in interpretation of the public octocat/Hello-World repository](docs/assets/insights.webp) | ![Desktop settings showing a successful generation with local Ollama](docs/assets/intelligence-settings.webp) |
+
+![Local Ollama briefing in the native Insights window with evidence references and token usage](docs/assets/local-ai-briefing.webp)
+
 ## Platform support
 
 | Platform | Evidence |
 | --- | --- |
-| macOS · Apple Silicon | Tested interactively. In 0.4.0 the native app opened a public repository and compared a second one. |
+| macOS · Apple Silicon | Tested interactively. In 0.5.0 the native app generated both Built-in insights and an Ollama briefing for a public repository. |
 | macOS · Intel | Limited verification. The 0.2.6 x86_64 build opened through Rosetta on Apple Silicon. Physical Intel testing is pending. |
 | Windows · x64 | The 0.3.0 executable and NSIS installer built on Windows via GitHub Actions. Interactive Windows testing is pending. |
 | Linux | Currently unsupported. |
@@ -78,6 +119,7 @@ React and TypeScript render the shared interface. Vite serves the development pr
 | Foundation, GitHub data, personalization and desktop shell | Implemented across phases 01–02.6 |
 | Advanced developer analytics | Delivered in 0.3.0 |
 | Repository Intelligence and comparison | Implemented in 0.4.0, awaiting review |
-| AI Insights, Security & QA, open-source release | Future phases pending authorization |
+| Hybrid AI Insights | Implemented in 0.5.0, awaiting review |
+| Security & QA, open-source release | Future phases pending authorization |
 
-[Phase 04 report](docs/PHASE_04_REPORT.md) · [Platform evidence](docs/PHASE_03_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+[Phase 05 verification](docs/PHASE_05_REPORT.md) · [Phase 04 report](docs/PHASE_04_REPORT.md) · [Platform evidence](docs/PHASE_03_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
