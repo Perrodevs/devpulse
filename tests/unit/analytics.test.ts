@@ -41,3 +41,17 @@ it("keeps partial snapshot and missing calendar distinct from zero", () => {
   expect(a.contributions.total).toBeNull();
   expect(a.snapshot.followers).toBe(924);
 });
+
+it("withholds full-directory breakdowns when no rows were retrieved", () => {
+  const a = analyze(
+    { ...demo, complete: false, repos: [] },
+    "2025-01-01",
+    "2025-12-31",
+  );
+  expect([
+    a.snapshot.archived,
+    a.snapshot.originals,
+    a.snapshot.forked,
+    a.creations,
+  ]).toEqual([null, null, null, null]);
+});

@@ -39,6 +39,7 @@ it("rejects writes from before a purge and preserves unrelated preferences", () 
   const previous = cacheGeneration();
   localStorage.setItem("devpulse.preferences.v1", "user-preference");
   cachePublicReply("profile", 42, previous);
+  localStorage.setItem("devpulse.insights.snapshots", "[]");
   clearPublicCache();
   cachePublicReply("late", 7, previous);
   expect(Object.keys(localStorage)).toEqual(["devpulse.preferences.v1"]);

@@ -79,6 +79,29 @@ export class SharedReads<T> {
     });
   }
 }
+async function boundedText(response: Response) {
+  const limit = 5_000_000;
+  const reader = response.body?.getReader();
+  if (!reader) return "";
+  let size = 0,
+    text = "";
+  const decoder = new TextDecoder();
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) {
+        await reader.cancel();
+        throw new EngineError("schema", 502);
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return text + decoder.decode();
+  } finally {
+    reader.releaseLock();
+  }
+}
 export class GitHubClient {
   private active = 0;
   private windowStart = 0;
@@ -117,7 +140,7 @@ export class GitHubClient {
         method: body ? "POST" : "GET",
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "DevPulse/0.2",
+          "User-Agent": "DevPulse",
           "X-GitHub-Api-Version": "2022-11-28",
         },
         redirect: "error",
@@ -133,7 +156,7 @@ export class GitHubClient {
         exhausted ||
         response.headers.has("retry-after") ||
         (forbidden &&
-          /rate limit|secondary limit/i.test(await response.text()));
+          /rate limit|secondary limit/i.test(await boundedText(response)));
       if (response.status === 429 || (forbidden && limitSignal)) {
         const retry = Math.max(
           1,
@@ -148,7 +171,7 @@ export class GitHubClient {
         throw new EngineError("denied", 403);
       if (response.status === 404) throw new EngineError("missing", 404);
       if (!response.ok) throw new EngineError("network", 502);
-      const data = await response.json();
+      const data = JSON.parse(await boundedText(response));
       if (
         body &&
         Array.isArray(data?.errors) &&

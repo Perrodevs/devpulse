@@ -113,13 +113,14 @@ export function analyze(source: Source, from: string, to: string) {
         0,
       ),
     }));
-  const creations = repos.every((r) => !!r.created)
-    ? sum(
-        repos
-          .filter((r) => within(r.created!))
-          .map((r) => [r.created!.slice(0, 7), 1]),
-      ).sort((a, b) => a.label.localeCompare(b.label))
-    : null;
+  const creations =
+    source.complete && repos.every((r) => !!r.created)
+      ? sum(
+          repos
+            .filter((r) => within(r.created!))
+            .map((r) => [r.created!.slice(0, 7), 1]),
+        ).sort((a, b) => a.label.localeCompare(b.label))
+      : null;
   const byteTotals = sum(
     repos.flatMap((r) => Object.entries(r.bytes ?? {})),
   ).sort((a, b) => b.value - a.value);
@@ -165,15 +166,18 @@ export function analyze(source: Source, from: string, to: string) {
       owned: source.owned,
       stars: source.complete ? repos.reduce((n, r) => n + r.stars, 0) : null,
       forks: source.complete ? repos.reduce((n, r) => n + r.forks, 0) : null,
-      originals: repos.every((r) => r.fork !== undefined)
-        ? repos.filter((r) => !r.fork).length
-        : null,
-      forked: repos.every((r) => r.fork !== undefined)
-        ? repos.filter((r) => r.fork).length
-        : null,
-      archived: repos.every((r) => r.archived !== undefined)
-        ? repos.filter((r) => r.archived).length
-        : null,
+      originals:
+        source.complete && repos.every((r) => r.fork !== undefined)
+          ? repos.filter((r) => !r.fork).length
+          : null,
+      forked:
+        source.complete && repos.every((r) => r.fork !== undefined)
+          ? repos.filter((r) => r.fork).length
+          : null,
+      archived:
+        source.complete && repos.every((r) => r.archived !== undefined)
+          ? repos.filter((r) => r.archived).length
+          : null,
       byLanguage: sum(repos.map((r) => [r.language, 1])),
       byLicense: sum(repos.map((r) => [r.license, 1])),
     },

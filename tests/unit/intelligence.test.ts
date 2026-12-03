@@ -80,3 +80,12 @@ it("propagates offline and rate errors before enrichment", async () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   }
 });
+
+it("bounds GitHub response bytes before parsing in preview", async () => {
+  const client = new GitHubClient(
+    async () => new Response(new Uint8Array(5_000_001)),
+  );
+  await expect(client.request("/users/octocat", sig())).rejects.toMatchObject({
+    code: "schema",
+  });
+});

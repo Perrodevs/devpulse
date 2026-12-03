@@ -102,7 +102,7 @@ export function Shell({
               : publicWorkspace
                 ? "GitHub workspace"
                 : "Demo workspace"}
-            <small>DEVPULSE v0.5.0</small>
+            <small>DEVPULSE v0.6.0</small>
           </span>
         </div>
       </div>

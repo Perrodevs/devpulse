@@ -83,7 +83,7 @@ export function Settings() {
           <Info />
           About DevPulse
         </h2>
-        <p className="caption">Version 0.5.0 · Desktop</p>
+        <p className="caption">Version 0.6.0 · Desktop</p>
         <p>Explore public GitHub activity, languages and repositories.</p>
       </section>
       <LocalData />

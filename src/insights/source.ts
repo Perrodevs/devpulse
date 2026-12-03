@@ -1,3 +1,4 @@
+import { cacheGeneration } from "../desktop/cache";
 import { demo } from "../analytics/demo";
 import { liveSource, type Source } from "../analytics/model";
 import { EngineError } from "../data/github/client";
@@ -52,7 +53,13 @@ async function snapshot(
     );
   const key = (repo ? "repo/" : "user/") + identity.toLowerCase(),
     previous = cached(key);
-  if (previous && Date.now() - previous.at < 300000) return previous;
+  const epoch = cacheGeneration();
+  if (
+    previous &&
+    previous.at <= Date.now() &&
+    Date.now() - previous.at < 300000
+  )
+    return previous;
   try {
     let result: Snapshot;
     if (repo) {
@@ -63,7 +70,7 @@ async function snapshot(
       result = profileSnapshot(liveSource(profile, data));
     }
     signal.throwIfAborted();
-    storeSnapshot(result);
+    if (epoch === cacheGeneration()) storeSnapshot(result);
     return result;
   } catch (e) {
     signal.throwIfAborted();

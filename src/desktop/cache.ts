@@ -34,6 +34,7 @@ export function cachePublicReply(key: string, body: unknown, epoch: number) {
 }
 export function clearPublicCache() {
   generation++;
+  localStorage.removeItem("devpulse.insights.snapshots");
   for (const k of Object.keys(localStorage))
     if (k.startsWith(prefix)) localStorage.removeItem(k);
 }
