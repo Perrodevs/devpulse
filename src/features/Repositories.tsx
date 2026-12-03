@@ -121,7 +121,20 @@ export function Repositories({
           <article className="panel repo" key={r.name}>
             <div className="reponame">
               <BookMarked />
-              <h3>{publicRepo(r) ? <a href={r.url}>{r.name}</a> : r.name}</h3>
+              <h3>
+                {publicRepo(r) ? (
+                  <Link
+                    href={
+                      "/explorer/" +
+                      new URL(r.url).pathname.slice(1).toLowerCase()
+                    }
+                  >
+                    {r.name}
+                  </Link>
+                ) : (
+                  r.name
+                )}
+              </h3>
               <small>{publicRepo(r) && r.fork ? "Fork" : "Public"}</small>
             </div>
             <p>{r.description}</p>

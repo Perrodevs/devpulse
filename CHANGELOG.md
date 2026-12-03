@@ -2,6 +2,7 @@
 
 ## 0.4.0 · Repository Intelligence
 
+- Explorer permite abrir owner/repository, volver a los resultados de la sesión y consultar indicadores de mantenimiento.
 - Lecturas REST anónimas de repositorios con validación pública, caché y cobertura independiente por sección.
 
 ## 0.3.0 · Advanced Developer Analytics

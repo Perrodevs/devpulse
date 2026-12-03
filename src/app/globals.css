@@ -1263,3 +1263,19 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.repo-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.85rem;
+}
+.repo-facts dt {
+  color: var(--muted);
+}
+.repo-facts dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}

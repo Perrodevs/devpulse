@@ -28,7 +28,10 @@ export function Shell({
     path === "/analytics" &&
     new URL(location, "https://devpulse.local").searchParams.get("user");
   const live = path.startsWith("/developer/") || !!analyticsUser;
-  const publicWorkspace = live || ["/compare", "/developers"].includes(path);
+  const publicWorkspace =
+    live ||
+    path.startsWith("/explorer") ||
+    ["/compare", "/developers", "/repository-compare"].includes(path);
   const profilePath = analyticsUser
     ? "/developer/" + encodeURIComponent(analyticsUser)
     : path;
@@ -71,7 +74,12 @@ export function Shell({
         key={n.slug}
         title={n.label}
         aria-label={n.label}
-        aria-current={path === "/" + n.slug ? "page" : undefined}
+        aria-current={
+          path === "/" + n.slug ||
+          (n.slug === "explorer" && path.startsWith("/explorer/"))
+            ? "page"
+            : undefined
+        }
         onClick={() => drawer.current?.close()}
         href={destination(n.slug)}
       >
@@ -82,9 +90,9 @@ export function Shell({
   const menu = (
     <>
       <div className="brandrow">{brand}</div>
-      <nav aria-label="Workspace">{links(0, 6)}</nav>
+      <nav aria-label="Workspace">{links(0, nav.length - 2)}</nav>
       <div className="sidebottom">
-        <nav aria-label="Support">{links(6, 8)}</nav>
+        <nav aria-label="Support">{links(nav.length - 2, nav.length)}</nav>
         <div className="workspace">
           <Layers size={17} />
           <span>

@@ -41,7 +41,11 @@ const release = z.object({
   draft: z.literal(false),
   prerelease: z.literal(false),
 });
-const file = z.object({ name: z.string() }).nullable().optional();
+const file = z
+  .object({ html_url: z.url() })
+  .transform(() => ({ name: "Detected" }))
+  .nullable()
+  .optional();
 const community = z.object({
   files: z.object({
     readme: file,
