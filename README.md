@@ -1,8 +1,10 @@
-# DevPulse Desktop 0.2.6
+# DevPulse Desktop 0.3.0
 
 DevPulse permite explorar perfiles públicos de GitHub desde una ventana de escritorio. Busca un usuario o pega la URL de su perfil para ver sus repositorios, lenguajes y actividad. Puedes empezar con la demo, incluso sin conexión. El dashboard explica cuándo un cálculo tiene cobertura parcial.
 
 La primera apertura permite escoger entre seis temas y recorrer los controles del dashboard. Para volver al tutorial, abre **Settings → Help & Getting Started**. La paleta de búsqueda se abre con Cmd/Ctrl + K. **Settings → GitHub Connection** permite habilitar el calendario público con una credencial opcional guardada en el sistema operativo.
+
+Analytics desglosa la actividad por periodo y muestra la cobertura de repositorios y lenguajes. Compare contrasta dos perfiles públicos. Developers conserva las consultas y favoritos en este equipo. Puedes guardar un informe JSON, CSV o Markdown desde Analytics. [Metodología](docs/ADVANCED_ANALYTICS.md) · [Informe de la fase 03](docs/PHASE_03_REPORT.md).
 
 ## Abrir en macOS
 

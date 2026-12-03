@@ -47,7 +47,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml live_connection_from_de
 ```sh
 CI=true npm run desktop:build -- --bundles app,dmg
 codesign --verify --deep --strict src-tauri/target/release/bundle/macos/DevPulse.app
-hdiutil verify src-tauri/target/release/bundle/dmg/DevPulse_0.2.6_aarch64.dmg
+hdiutil verify src-tauri/target/release/bundle/dmg/DevPulse_0.3.0_aarch64.dmg
 open src-tauri/target/release/bundle/macos/DevPulse.app
 ```
 
@@ -80,3 +80,5 @@ npm run desktop:build -- --target x86_64-pc-windows-msvc --bundles nsis
 ```
 
 El instalador se genera en `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. La configuración solicita instalación para el usuario actual y usa el icono ICO. La verificación en Windows debe incluir arranque en WebView2, teclado y menú, Credential Manager, cierre, reapertura y desinstalación. Para firma de distribución se requiere una identidad de firma de código válida para Windows. [Firma para Windows](https://v2.tauri.app/distribute/sign/windows/).
+
+El workflow manual Windows desktop test build crea el instalador NSIS x64 y conserva el artefacto privado durante siete días. Puede iniciarse desde Actions o con `gh workflow run windows-desktop.yml --ref main`.

@@ -1,0 +1,225 @@
+{
+  "profile": "octocat",
+  "source": "Public GitHub",
+  "queriedAt": "2026-12-03T02:24:08.323Z",
+  "period": {
+    "from": "2025-12-04",
+    "to": "2026-12-03"
+  },
+  "coverage": {
+    "calendar": "unavailable",
+    "directory": "complete",
+    "retrieved": 8,
+    "totalOwned": 8,
+    "byteMaps": 8
+  },
+  "contributions": {
+    "total": null,
+    "active": null,
+    "current": null,
+    "longest": null,
+    "average": null
+  },
+  "daily": null,
+  "monthly": null,
+  "weekly": null,
+  "weekdays": null,
+  "creations": [],
+  "ecosystems": [],
+  "events": [],
+  "byteTotals": [
+    {
+      "label": "Ruby",
+      "value": 204865
+    },
+    {
+      "label": "CSS",
+      "value": 14950
+    },
+    {
+      "label": "HTML",
+      "value": 4338
+    },
+    {
+      "label": "Shell",
+      "value": 910
+    },
+    {
+      "label": "JavaScript",
+      "value": 48
+    }
+  ],
+  "languageShares": [
+    {
+      "name": "Ruby",
+      "share": 91.00621471185326
+    },
+    {
+      "name": "CSS",
+      "share": 6.641168134831261
+    },
+    {
+      "name": "HTML",
+      "share": 1.927049322334315
+    },
+    {
+      "name": "Shell",
+      "share": 0.4042450169027724
+    },
+    {
+      "name": "JavaScript",
+      "share": 0.021322814078387996
+    }
+  ],
+  "snapshot": {
+    "followers": 25483,
+    "owned": 8,
+    "stars": 22820,
+    "forks": 171296,
+    "originals": 6,
+    "forked": 2,
+    "archived": 0,
+    "byLanguage": [
+      {
+        "label": "Unspecified",
+        "value": 5
+      },
+      {
+        "label": "Ruby",
+        "value": 1
+      },
+      {
+        "label": "CSS",
+        "value": 1
+      },
+      {
+        "label": "HTML",
+        "value": 1
+      }
+    ],
+    "byLicense": [
+      {
+        "label": "Unspecified",
+        "value": 6
+      },
+      {
+        "label": "MIT",
+        "value": 2
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "name": "boysenberry-repo-1",
+      "language": "Unspecified",
+      "topics": [],
+      "stars": 496,
+      "forks": 34,
+      "license": "Unspecified",
+      "updated": "2026-11-30T03:13:08Z",
+      "created": "2018-05-10T17:51:29Z",
+      "ageDays": 3128,
+      "bytes": {}
+    },
+    {
+      "name": "git-consortium",
+      "language": "Unspecified",
+      "topics": [],
+      "stars": 634,
+      "forks": 212,
+      "license": "MIT",
+      "updated": "2026-12-02T20:06:32Z",
+      "created": "2014-03-28T17:55:38Z",
+      "ageDays": 4632,
+      "bytes": {}
+    },
+    {
+      "name": "hello-worId",
+      "language": "Unspecified",
+      "topics": [],
+      "stars": 846,
+      "forks": 320,
+      "license": "Unspecified",
+      "updated": "2026-12-02T17:49:01Z",
+      "created": "2014-06-18T21:26:19Z",
+      "ageDays": 4550,
+      "bytes": {}
+    },
+    {
+      "name": "Hello-World",
+      "language": "Unspecified",
+      "topics": [],
+      "stars": 4073,
+      "forks": 7841,
+      "license": "Unspecified",
+      "updated": "2026-12-03T01:08:51Z",
+      "created": "2011-01-26T19:01:12Z",
+      "ageDays": 5789,
+      "bytes": {}
+    },
+    {
+      "name": "linguist",
+      "language": "Ruby",
+      "topics": [],
+      "stars": 786,
+      "forks": 291,
+      "license": "MIT",
+      "updated": "2026-12-01T23:33:02Z",
+      "created": "2016-08-02T17:35:14Z",
+      "ageDays": 3774,
+      "bytes": {
+        "Ruby": 204865,
+        "Shell": 910
+      }
+    },
+    {
+      "name": "octocat.github.io",
+      "language": "CSS",
+      "topics": [],
+      "stars": 1217,
+      "forks": 623,
+      "license": "Unspecified",
+      "updated": "2026-12-02T09:24:01Z",
+      "created": "2014-03-18T20:54:39Z",
+      "ageDays": 4642,
+      "bytes": {
+        "CSS": 14694,
+        "HTML": 3983,
+        "JavaScript": 48
+      }
+    },
+    {
+      "name": "Spoon-Knife",
+      "language": "HTML",
+      "topics": [],
+      "stars": 14256,
+      "forks": 161913,
+      "license": "Unspecified",
+      "updated": "2026-12-03T01:36:04Z",
+      "created": "2011-01-27T19:30:43Z",
+      "ageDays": 5788,
+      "bytes": {
+        "CSS": 256,
+        "HTML": 355
+      }
+    },
+    {
+      "name": "test-repo1",
+      "language": "Unspecified",
+      "topics": [],
+      "stars": 512,
+      "forks": 62,
+      "license": "Unspecified",
+      "updated": "2026-12-02T06:11:30Z",
+      "created": "2016-04-14T21:29:25Z",
+      "ageDays": 3884,
+      "bytes": {}
+    }
+  ],
+  "methodology": "UTC inclusive dates. Contributions count verified unrestricted public records. Streaks are bounded by the selection. Current repository totals cover owned public repositories. Byte shares describe measured code volume. Events are a recent sample.",
+  "limitations": [
+    "Contribution calendar requires a connection in desktop Settings.",
+    "Contribution coverage unavailable for this range.",
+    "Stars, forks and followers are current snapshots. Events cover at most 30 recent public records."
+  ]
+}
