@@ -1,3 +1,4 @@
+import { ContextLink } from "@/insights/ContextLink";
 import { useState } from "react";
 import Link from "@/desktop/navigation";
 import { ComparisonMetric } from "@/components/ComparisonMetric";
@@ -70,6 +71,12 @@ function Results({ data }: { data: Intelligence[] }) {
     <>
       <section className="panel chartpanel">
         <h2>Public repository comparison</h2>
+        <ContextLink
+          scope="Compare repositories"
+          first={names[0]}
+          second={names[1]}
+          repos={data}
+        />
         <p className="caption">Current GitHub counts · shared scale per row</p>
         {(
           ["stargazers_count", "forks_count", "subscribers_count"] as const

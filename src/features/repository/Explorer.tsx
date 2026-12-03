@@ -1,3 +1,4 @@
+import { ContextLink } from "@/insights/ContextLink";
 import { useState } from "react";
 import {
   BookOpen,
@@ -180,6 +181,7 @@ function Detail({ data: d }: { data: Intelligence }) {
             <h2>{r.full_name}</h2>
             <p>{r.description ?? "Description unavailable"}</p>
           </div>
+          <ContextLink scope="Repository" first={r.full_name} repos={[d]} />
           <a className="button" href={"https://github.com/" + r.full_name}>
             <ExternalLink size={15} />
             Open on GitHub

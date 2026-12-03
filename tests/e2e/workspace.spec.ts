@@ -39,8 +39,10 @@ test("navigation, appearance and future phases", async ({ page }) => {
   await page.getByRole("button", { name: "Paper", exact: true }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "paper");
-  await page.getByRole("link", { name: "AI Insights", exact: true }).click();
-  await expect(page.getByText("Planned for a future phase")).toBeVisible();
+  await page.getByRole("link", { name: "Insights", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Generate insights" }),
+  ).toBeVisible();
 });
 test("loading, empty and recovery", async ({ page }) => {
   await page.goto("/?scenario=loading", { waitUntil: "commit" });

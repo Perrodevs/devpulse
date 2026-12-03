@@ -1279,3 +1279,12 @@ dialog::backdrop {
   text-align: right;
   overflow-wrap: anywhere;
 }
+
+.intel fieldset, .intel-settings fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.intel h2 svg, .intel summary svg, .intel-settings h2 svg { vertical-align: middle; margin-inline-end: .35rem; }
+.intel details, .intel-settings details { margin-block: .8rem; }
+.intel summary, .intel-settings summary { cursor: pointer; color: var(--accent); }
+.intel pre, .intel-settings pre { max-height: 18rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.intel article { min-width: 0; overflow-wrap: anywhere; }
+.intel-value { display: block; font-size: 1.12rem; margin-block: .65rem; color: var(--accent); }
+.intel-settings .filters, .intel .analysis-controls { margin-block: .85rem; }

@@ -1,6 +1,7 @@
+import { ContextLink } from "@/insights/ContextLink";
 import { useState } from "react";
 import Link from "@/desktop/navigation";
-import { CalendarDays, ChevronDown, FlaskConical } from "lucide-react";
+import { CalendarDays, ChevronDown } from "lucide-react";
 import { nav } from "@/config/navigation";
 import { selectDays } from "@/lib/metrics";
 import type { Dataset } from "@/domain/model";
@@ -56,6 +57,7 @@ export function Workspace({
           </label>
         )}
       </div>
+      {slug === "" && <ContextLink />}
       {(slug === "" || slug === "developers") && <ProfileSearch />}
       {(slug === "" || slug === "developers") && (
         <Profile profile={data.profile} />
@@ -83,20 +85,6 @@ export function Workspace({
         <Link className="button" href="/">
           Explore developer activity
         </Link>
-      )}
-      {["ai-insights", "compare"].includes(slug) && (
-        <section className="panel status">
-          <FlaskConical />
-          <h2>Planned for a future phase</h2>
-          <p>
-            {slug === "compare"
-              ? "Developer and repository comparisons will appear here."
-              : "AI-assisted repository analysis will appear here."}
-          </p>
-          <Link href="/" className="button">
-            Return to overview
-          </Link>
-        </section>
       )}
       {slug === "settings" && <Settings />}
       {slug === "help" && (

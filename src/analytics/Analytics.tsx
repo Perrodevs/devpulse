@@ -1,3 +1,4 @@
+import { ContextLink } from "@/insights/ContextLink";
 import { ExportControls } from "./ExportControls";
 import { useState } from "react";
 import { useRouter } from "../desktop/navigation";
@@ -66,6 +67,10 @@ function Report({ source }: { source: Source }) {
       <div className="analysis-heading">
         <div>
           <h2>@{source.handle}</h2>
+          <ContextLink
+            first={source.origin === "Demo" ? "" : source.handle}
+            profiles={[source]}
+          />
           <p className="caption">
             {source.origin} · Snapshot {end} UTC
           </p>

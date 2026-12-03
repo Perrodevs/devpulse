@@ -1,3 +1,4 @@
+import { ContextLink } from "@/insights/ContextLink";
 import { ComparisonMetric } from "@/components/ComparisonMetric";
 import Link from "@/desktop/navigation";
 import { useState } from "react";
@@ -70,6 +71,12 @@ function Comparison({ left, right }: { left: Source; right: Source }) {
   const reports = [left, right].map((s) => analyze(s, range.from, range.to));
   return (
     <>
+      <ContextLink
+        scope="Compare developers"
+        first={left.handle}
+        second={right.handle}
+        profiles={[left, right]}
+      />
       {range.controls}
       {range.valid && (
         <>

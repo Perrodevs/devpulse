@@ -1,3 +1,5 @@
+import { liveSource } from "@/analytics/model";
+import { ContextLink } from "@/insights/ContextLink";
 import { useState, useEffect } from "react";
 import { BookMarked, GitFork, Star, UsersRound, RefreshCw } from "lucide-react";
 import type { ProfileResult, PublicDetails } from "@/domain/github";
@@ -86,6 +88,10 @@ export function LiveWorkspace({ user }: { user: string }) {
             DEVELOPER INTELLIGENCE
           </div>
           <h1>Developer overview</h1>
+          <ContextLink
+            first={user}
+            profiles={identity && data ? [liveSource(identity, data)] : []}
+          />
         </div>
         <button
           disabled={locked}

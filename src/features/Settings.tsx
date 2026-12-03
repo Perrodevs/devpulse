@@ -1,3 +1,4 @@
+import { IntelligenceSettings } from "@/insights/Settings";
 import { useState } from "react";
 import Link from "@/desktop/navigation";
 import { Compass, Palette, SlidersHorizontal, Info } from "lucide-react";
@@ -11,6 +12,7 @@ export function Settings() {
   const [notice, setNotice] = useState("");
   return (
     <div className="settingsgrid">
+      <IntelligenceSettings />
       <GitHubConnection />
       <section id="appearance" className="panel chartpanel appearance-panel">
         <h2>
@@ -81,7 +83,7 @@ export function Settings() {
           <Info />
           About DevPulse
         </h2>
-        <p className="caption">Version 0.4.0 · Desktop</p>
+        <p className="caption">Version 0.5.0 · Desktop</p>
         <p>Explore public GitHub activity, languages and repositories.</p>
       </section>
       <LocalData />

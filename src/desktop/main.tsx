@@ -1,3 +1,4 @@
+import { Insights } from "@/insights/Insights";
 import { RepositoryCompare } from "@/features/repository/RepositoryCompare";
 import { Explorer } from "@/features/repository/Explorer";
 import { repositoryKey } from "@/data/github/intelligence";
@@ -78,7 +79,9 @@ function App() {
   const scenario = url.searchParams.get("scenario");
   return (
     <Shell names={dataset.repositories.map((r) => r.name)}>
-      {slug === "repository-compare" ? (
+      {slug === "insights" || slug === "ai-insights" ? (
+        <Insights key={url.search} query={url.searchParams} />
+      ) : slug === "repository-compare" ? (
         <RepositoryCompare
           initial={repositoryKey(url.searchParams.get("first") ?? "") ?? ""}
         />
