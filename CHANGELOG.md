@@ -2,6 +2,7 @@
 
 ## 1.0.0-beta.1 · First public beta candidate
 
+- Validación para pull requests y empaquetado manual por plataforma con permisos de lectura.
 - Licencia MIT de Perrodevs y avisos de terceros incluidos en la distribución.
 
 - La confirmación cloud en macOS se cierra cuando vence o se cancela su solicitud.

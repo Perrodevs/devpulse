@@ -1,0 +1,29 @@
+name: Package macOS Apple Silicon
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: macos-package-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: rustup target add aarch64-apple-darwin
+      - run: |
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build"
+          npm run desktop:build -- --target aarch64-apple-darwin --bundles app,dmg
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: DevPulse-macOS-arm64
+          path: src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 7
