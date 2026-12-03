@@ -6,10 +6,7 @@
 
 Explore a developer's public GitHub activity, inspect a repository's maintenance history and compare two projects side by side. Start with an offline demo or enter a GitHub username or repository. The public explorer works without an account.
 
-![Development version 0.4.0](https://img.shields.io/badge/development-0.4.0-eb9967)
-![Desktop stack](https://img.shields.io/badge/desktop-Tauri_2_%2B_Rust-30343b)
-![Interface stack](https://img.shields.io/badge/interface-React_%2B_TypeScript-30343b)
-![Platform targets](https://img.shields.io/badge/targets-macOS_%7C_Windows_x64-30343b)
+![Development 0.4.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
 
 Private development preview. Version 0.4.0 is available from source for supervisor review. Public distribution awaits Product Owner approval.
 

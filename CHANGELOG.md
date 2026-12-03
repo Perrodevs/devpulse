@@ -2,7 +2,7 @@
 
 ## 0.4.0 · Repository Intelligence
 
-- Presentación en inglés con cinco capturas verificadas, matriz de capacidades por autenticación y soporte por plataforma.
+- Presentación en inglés con insignias locales, cinco capturas verificadas, matriz de capacidades por autenticación y soporte por plataforma.
 - Comparación de dos repositorios públicos con las barras de Compare Developers y cobertura por repositorio.
 - Explorer permite abrir owner/repository, volver a los resultados de la sesión y consultar indicadores de mantenimiento.
 - Lecturas REST anónimas de repositorios con validación pública, caché y cobertura independiente por sección.

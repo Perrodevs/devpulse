@@ -31,6 +31,7 @@ El calendario autenticado desde Settings con un token dedicado y la prueba inter
 | `356790b` | Motor público de repositorios |
 | `00d0f69` | Explorer e indicadores de mantenimiento |
 | `8c1dc05` | Comparación pública y pruebas de interfaz |
-| [Commit que incorpora este informe](https://github.com/Perrodevs/devpulse/commits/main/docs/PHASE_04_REPORT.md) | README, capturas optimizadas, changelog y documentación |
+| `853dd4c` | README, capturas optimizadas, changelog y documentación |
+| [Historial de las insignias](https://github.com/Perrodevs/devpulse/commits/main/docs/badges/desktop.svg) | Insignias locales verificadas, independientes del servicio de imágenes externo |
 
 La vista local usa Vite con HMR en el puerto 4173. La ruta directa es `/explorer/octocat/hello-world`.
