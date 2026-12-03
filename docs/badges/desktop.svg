@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="530" height="24" viewBox="0 0 530 24" role="img" aria-labelledby="description">
-  <title id="description">Development 0.5.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets</title>
+  <title id="description">Development 0.6.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets</title>
   <g fill="#30343b">
     <rect width="119" height="24" rx="5" fill="#ac532b"/>
     <rect x="124" width="99" height="24" rx="5"/>
@@ -7,7 +7,7 @@
     <rect x="366" width="164" height="24" rx="5"/>
   </g>
   <g fill="#fff" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
-    <text x="59.5" y="16">Development 0.5.0</text>
+    <text x="59.5" y="16">Development 0.6.0</text>
     <text x="173.5" y="16">Tauri 2 + Rust</text>
     <text x="294.5" y="16">React + TypeScript</text>
     <text x="448" y="16">Targets: macOS / Win x64</text>

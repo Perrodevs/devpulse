@@ -10,7 +10,7 @@ Usa los tokens de src/preferences/themes.css y conserva Ember como tema inicial.
 
 ## Integración de GitHub
 
-El alcance incluye exclusivamente datos públicos. Mantén REST anónimo y la operación GraphQL fijada en Rust. Valida argumentos y procedencia de los datos antes de cruzar IPC. Guarda la credencial opcional únicamente en el almacén del sistema. Mantén secretos fuera de la interfaz después del alta, de logs, capturas, fixtures y archivos de entorno. Al cambiar permisos de IPC o destinos de red revisa las capabilities y CSP.
+El alcance incluye exclusivamente datos públicos. Mantén REST anónimo y la operación GraphQL fijada en Rust. Valida argumentos y procedencia de los datos antes de cruzar IPC. Guarda la credencial opcional únicamente en el almacén del sistema. Captura credenciales exclusivamente en el diálogo del sistema. Mantén secretos fuera de la webview, de logs, capturas, fixtures y archivos de entorno. Al cambiar permisos de IPC o destinos de red revisa las capabilities y CSP.
 
 Antes de entregar ejecuta lint, typecheck, tests, build, E2E, rustfmt, Clippy y pruebas Rust. Registra el sistema real usado y qué verificaciones requirieron credencial. Para cambios de empaquetado comprueba el instalador, el arranque y el cierre. [Comandos](docs/DESKTOP_BUILD.md).
 
@@ -18,4 +18,4 @@ Antes de entregar ejecuta lint, typecheck, tests, build, E2E, rustfmt, Clippy y 
 
 Verifica la rama y el remote del repositorio privado Perrodevs/devpulse. Conserva el historial. Usa Conventional Commits incrementales después de cada implementación funcional verificada. Actualiza CHANGELOG.md y haz push de cada commit verificado. Revisa el staging para excluir tokens, credenciales, archivos .env e información sensible.
 
-Crea el tag de cada versión cuando el supervisor apruebe la fase. Se prohíben el force push y la eliminación o reescritura destructiva del historial. El repositorio permanece privado hasta que el Product Owner autorice el lanzamiento oficial. Al entregar, informa los commits con sus hashes, rama, estado del push y URL. Al cerrar la fase 05, espera autorización del supervisor para crear tags o releases y para iniciar Security & QA u Open Source Release. Para Insights, conserva el consentimiento por solicitud cloud, el transporte nativo y las claves de IA separadas por destino.
+Crea el tag de cada versión cuando el supervisor apruebe la fase. Se prohíben el force push y la eliminación o reescritura destructiva del historial. El repositorio permanece privado hasta que el Product Owner autorice el lanzamiento oficial. Al entregar, informa los commits con sus hashes, rama, estado del push y URL. La entrega 0.6.0 termina en la fase 06. Los tags, releases y la fase 07 requieren autorización explícita del supervisor. Para Insights, conserva el consentimiento por solicitud cloud, el transporte nativo y las claves de IA separadas por destino.

@@ -33,13 +33,20 @@ npm audit
 cargo audit --file src-tauri/Cargo.lock
 ```
 
-Playwright usa un servidor temporal en 4182 y requiere la build de Vite anterior. El último comando requiere cargo-audit, instalable con `cargo install cargo-audit --locked`. La prueba del llavero usa una entrada independiente, guarda un marcador de prueba y verifica su eliminación.
+Playwright usa un servidor temporal en 4182 y requiere la build de Vite anterior. Para ejecutar el último comando, instala cargo-audit con `cargo install cargo-audit --locked` si aún no está disponible. La prueba del llavero usa una entrada independiente, guarda un marcador de prueba y verifica su eliminación.
 
-Las dos pruebas en línea se ejecutan de forma explícita. La primera usa una sesión ya autorizada de GitHub CLI para comprobar la consulta y el filtro. La segunda requiere una credencial configurada por el usuario en DevPulse.
+Las dos pruebas opcionales de GitHub se ejecutan de forma explícita. La primera usa una sesión ya autorizada de GitHub CLI para comprobar la consulta y el filtro. La segunda requiere una credencial configurada por el usuario en DevPulse.
 
 ```sh
 cargo test --locked --manifest-path src-tauri/Cargo.toml live_public_query_through_cli -- --ignored --nocapture
 cargo test --locked --manifest-path src-tauri/Cargo.toml live_connection_from_desktop_vault -- --ignored
+```
+
+Para repetir la integración de Ollama con el modelo local ya instalado y el servidor en 11434, ejecuta ambas pruebas por separado.
+
+```sh
+cargo test --locked --manifest-path src-tauri/Cargo.toml existing_ollama -- --ignored
+cargo test --locked --manifest-path src-tauri/Cargo.toml cancel_live_ollama_job -- --ignored
 ```
 
 ## macOS
@@ -47,7 +54,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml live_connection_from_de
 ```sh
 CI=true npm run desktop:build -- --bundles app,dmg
 codesign --verify --deep --strict src-tauri/target/release/bundle/macos/DevPulse.app
-hdiutil verify src-tauri/target/release/bundle/dmg/DevPulse_0.3.0_aarch64.dmg
+hdiutil verify src-tauri/target/release/bundle/dmg/DevPulse_0.6.0_aarch64.dmg
 open src-tauri/target/release/bundle/macos/DevPulse.app
 ```
 

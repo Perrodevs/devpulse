@@ -2,6 +2,7 @@
 
 ## 0.6.0 · Security and release readiness
 
+- DMG Apple Silicon y NSIS Windows x64 de revisión. Se documentaron auditoría, privacidad, atribuciones y criterios para la publicación.
 - Pruebas de cancelación con Ollama real y de campos públicos no confiables. Medición de arranque, memoria y CPU por ciclo nativo.
 - La recuperación sin conexión descarta evidencias con fechas futuras y respeta un borrado concurrente.
 - La limpieza de caché incluye snapshots de Insights. Analytics conserva datos parciales como desconocidos y la preview limita el tamaño de las respuestas GitHub.

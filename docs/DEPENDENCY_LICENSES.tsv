@@ -1,0 +1,641 @@
+ecosystem	package	version	declared license	scope
+Cargo	adler2	2.0.1	0BSD OR MIT OR Apache-2.0	mac+win
+Cargo	aho-corasick	1.1.5	Unlicense OR MIT	mac+win
+Cargo	alloc-no-stdlib	3.0.0	BSD-3-Clause	mac+win
+Cargo	alloc-stdlib	0.3.0	BSD-3-Clause	mac+win
+Cargo	anyhow	1.0.105	MIT OR Apache-2.0	mac+win
+Cargo	atomic-waker	1.1.2	Apache-2.0 OR MIT	mac+win
+Cargo	autocfg	1.5.1	Apache-2.0 OR MIT	mac+win
+Cargo	base64	0.21.7	MIT OR Apache-2.0	mac
+Cargo	base64	0.22.1	MIT OR Apache-2.0	mac+win
+Cargo	base64	0.23.1	MIT OR Apache-2.0	mac+win
+Cargo	bit-set	0.11.1	Apache-2.0 OR MIT	mac+win
+Cargo	bit-vec	0.10.2	Apache-2.0 OR MIT	mac+win
+Cargo	bitflags	2.13.2	MIT OR Apache-2.0	mac+win
+Cargo	block-buffer	0.12.1	MIT OR Apache-2.0	mac+win
+Cargo	block2	0.6.2	MIT	mac
+Cargo	brotli	9.1.3	BSD-3-Clause AND MIT	mac+win
+Cargo	brotli-decompressor	6.4.1	BSD-3-Clause/MIT	mac+win
+Cargo	bs58	0.5.1	MIT/Apache-2.0	mac+win
+Cargo	byteorder	1.5.1	Unlicense OR MIT	mac+win
+Cargo	bytes	1.12.2	MIT	mac+win
+Cargo	camino	1.2.6	MIT OR Apache-2.0	mac+win
+Cargo	cargo-platform	0.3.3	MIT OR Apache-2.0	mac+win
+Cargo	cargo_metadata	0.23.1	MIT	mac+win
+Cargo	cargo_toml	1.0.1	Apache-2.0 OR MIT	mac+win
+Cargo	cc	1.12.0	MIT OR Apache-2.0	mac+win
+Cargo	cfb	0.14.0	MIT	mac+win
+Cargo	cfg-if	1.0.5	MIT OR Apache-2.0	mac+win
+Cargo	cfg_aliases	0.2.2	MIT	mac+win
+Cargo	chacha20	0.10.2	MIT OR Apache-2.0	mac+win
+Cargo	chrono	0.4.45	MIT OR Apache-2.0	mac+win
+Cargo	const-oid	0.10.3	Apache-2.0 OR MIT	mac+win
+Cargo	cookie	0.18.3	MIT OR Apache-2.0	mac+win
+Cargo	core-foundation	0.10.1	MIT OR Apache-2.0	mac
+Cargo	core-foundation-sys	0.8.7	MIT OR Apache-2.0	mac
+Cargo	core-graphics	0.25.0	MIT OR Apache-2.0	mac
+Cargo	core-graphics-types	0.2.0	MIT OR Apache-2.0	mac
+Cargo	cpufeatures	0.3.1	MIT OR Apache-2.0	mac+win
+Cargo	crc32fast	1.5.6	MIT OR Apache-2.0	mac+win
+Cargo	crossbeam-channel	0.5.17	MIT OR Apache-2.0	mac+win
+Cargo	crossbeam-utils	0.8.23	MIT OR Apache-2.0	mac+win
+Cargo	crypto-common	0.2.2	MIT OR Apache-2.0	mac+win
+Cargo	cssparser	0.38.0	MPL-2.0	mac+win
+Cargo	cssparser-macros	0.7.1	MPL-2.0	mac+win
+Cargo	ctor	1.0.14	Apache-2.0 OR MIT	mac+win
+Cargo	darling	0.24.1	MIT	mac+win
+Cargo	darling_core	0.24.1	MIT	mac+win
+Cargo	darling_macro	0.24.1	MIT	mac+win
+Cargo	deranged	0.5.9	MIT OR Apache-2.0	mac+win
+Cargo	derive_more	2.1.1	MIT	mac+win
+Cargo	derive_more-impl	2.1.1	MIT	mac+win
+Cargo	digest	0.11.3	MIT OR Apache-2.0	mac+win
+Cargo	dirs	7.0.0	MIT OR Apache-2.0	mac+win
+Cargo	dirs-sys	0.5.0	MIT OR Apache-2.0	mac+win
+Cargo	dispatch2	0.3.1	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	displaydoc	0.2.7	MIT OR Apache-2.0	mac+win
+Cargo	dom_query	0.30.0	MIT	mac+win
+Cargo	dpi	0.1.2	Apache-2.0 AND MIT	mac+win
+Cargo	dtoa	1.0.11	MIT OR Apache-2.0	mac+win
+Cargo	dtoa-short	0.3.5	MPL-2.0	mac+win
+Cargo	dunce	1.0.5	CC0-1.0 OR MIT-0 OR Apache-2.0	mac+win
+Cargo	dyn-clone	1.0.20	MIT OR Apache-2.0	mac+win
+Cargo	embed-resource	3.0.12	MIT	mac+win
+Cargo	embed_plist	1.2.2	MIT OR Apache-2.0	mac
+Cargo	equivalent	1.0.3	Apache-2.0 OR MIT	mac+win
+Cargo	erased-serde	0.4.11	MIT OR Apache-2.0	mac+win
+Cargo	errno	0.3.15	MIT OR Apache-2.0	mac
+Cargo	fastrand	2.5.0	Apache-2.0 OR MIT	mac+win
+Cargo	fdeflate	0.3.7	MIT OR Apache-2.0	mac+win
+Cargo	find-msvc-tools	0.1.16	MIT OR Apache-2.0	mac+win
+Cargo	flate2	1.1.11	MIT OR Apache-2.0	mac+win
+Cargo	fnv	1.0.7	Apache-2.0 / MIT	mac+win
+Cargo	foldhash	0.2.0	Zlib	mac+win
+Cargo	foreign-types	0.5.0	MIT/Apache-2.0	mac
+Cargo	foreign-types-macros	0.2.4	MIT/Apache-2.0	mac
+Cargo	foreign-types-shared	0.3.1	MIT/Apache-2.0	mac
+Cargo	form_urlencoded	1.2.3	MIT OR Apache-2.0	mac+win
+Cargo	futures-channel	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	futures-core	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	futures-io	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	futures-macro	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	futures-sink	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	futures-task	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	futures-util	0.3.34	MIT OR Apache-2.0	mac+win
+Cargo	getrandom	0.2.17	MIT OR Apache-2.0	mac+win
+Cargo	getrandom	0.3.4	MIT OR Apache-2.0	mac+win
+Cargo	getrandom	0.4.3	MIT OR Apache-2.0	mac+win
+Cargo	glob	0.3.4	MIT OR Apache-2.0	mac+win
+Cargo	hashbrown	0.12.3	MIT OR Apache-2.0	mac+win
+Cargo	hashbrown	0.17.2	MIT OR Apache-2.0	mac+win
+Cargo	heck	0.5.0	MIT OR Apache-2.0	mac+win
+Cargo	hex	0.4.3	MIT OR Apache-2.0	mac+win
+Cargo	html5ever	0.40.1	MIT OR Apache-2.0	mac+win
+Cargo	http	1.6.0	MIT OR Apache-2.0	mac+win
+Cargo	http-body	1.1.0	MIT	mac+win
+Cargo	http-body-util	0.1.5	MIT	mac+win
+Cargo	httparse	1.10.1	MIT OR Apache-2.0	mac+win
+Cargo	hybrid-array	0.4.15	MIT OR Apache-2.0	mac+win
+Cargo	hyper	1.13.0	MIT	mac+win
+Cargo	hyper-rustls	0.27.10	Apache-2.0 OR ISC OR MIT	mac+win
+Cargo	hyper-util	0.1.21	MIT	mac+win
+Cargo	iana-time-zone	0.1.65	MIT OR Apache-2.0	mac
+Cargo	ico	0.6.0	MIT	mac+win
+Cargo	icu_collections	2.4.0	Unicode-3.0	mac+win
+Cargo	icu_locale_core	2.4.0	Unicode-3.0	mac+win
+Cargo	icu_normalizer	2.4.0	Unicode-3.0	mac+win
+Cargo	icu_normalizer_data	2.4.0	Unicode-3.0	mac+win
+Cargo	icu_properties	2.4.0	Unicode-3.0	mac+win
+Cargo	icu_properties_data	2.4.0	Unicode-3.0	mac+win
+Cargo	icu_provider	2.4.0	Unicode-3.0	mac+win
+Cargo	ident_case	1.0.1	MIT/Apache-2.0	mac+win
+Cargo	idna	1.1.0	MIT OR Apache-2.0	mac+win
+Cargo	idna_adapter	1.2.2	Apache-2.0 OR MIT	mac+win
+Cargo	indexmap	1.9.3	Apache-2.0 OR MIT	mac+win
+Cargo	indexmap	2.14.2	Apache-2.0 OR MIT	mac+win
+Cargo	infer	0.22.0	MIT	mac+win
+Cargo	ipnet	2.12.3	MIT OR Apache-2.0	mac+win
+Cargo	itoa	1.0.19	MIT OR Apache-2.0	mac+win
+Cargo	jiff	0.2.46	Unlicense OR MIT	mac+win
+Cargo	jiff	1.1.0	Unlicense OR MIT	mac+win
+Cargo	jiff-core	0.1.8	Unlicense OR MIT	mac+win
+Cargo	jiff-core	1.1.0	Unlicense OR MIT	mac+win
+Cargo	jiff-tzdb	0.1.10	Unlicense OR MIT	win
+Cargo	jiff-tzdb	1.0.0	Unlicense OR MIT	win
+Cargo	jiff-tzdb-platform	0.1.3	Unlicense OR MIT	win
+Cargo	jiff-tzdb-platform	1.0.0	Unlicense OR MIT	win
+Cargo	json-patch	5.0.0	MIT/Apache-2.0	mac+win
+Cargo	jsonptr	0.8.2	MIT OR Apache-2.0	mac+win
+Cargo	keyboard-types	0.8.3	MIT OR Apache-2.0	mac+win
+Cargo	keyring	3.6.3	MIT OR Apache-2.0	mac+win
+Cargo	libc	0.2.191	MIT OR Apache-2.0	mac+win
+Cargo	litemap	0.8.3	Unicode-3.0	mac+win
+Cargo	lock_api	0.4.14	MIT OR Apache-2.0	mac+win
+Cargo	log	0.4.35	MIT OR Apache-2.0	mac+win
+Cargo	lru-slab	0.1.3	MIT OR Apache-2.0 OR Zlib	mac+win
+Cargo	markup5ever	0.40.0	MIT OR Apache-2.0	mac+win
+Cargo	memchr	2.8.3	Unlicense OR MIT	mac+win
+Cargo	mime	0.3.18	MIT OR Apache-2.0	mac+win
+Cargo	miniz_oxide	0.8.9	MIT OR Zlib OR Apache-2.0	mac+win
+Cargo	miniz_oxide	0.9.1	MIT OR Zlib OR Apache-2.0	mac+win
+Cargo	mio	1.2.5	MIT	mac+win
+Cargo	muda	0.22.0	Apache-2.0 OR MIT	mac+win
+Cargo	new_debug_unreachable	1.0.6	MIT	mac+win
+Cargo	num-conv	0.2.2	MIT OR Apache-2.0	mac+win
+Cargo	num-traits	0.2.19	MIT OR Apache-2.0	mac+win
+Cargo	objc2	0.6.5	MIT	mac
+Cargo	objc2-app-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	objc2-core-foundation	0.3.2	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	objc2-core-graphics	0.3.2	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	objc2-encode	4.1.0	MIT	mac
+Cargo	objc2-exception-helper	0.1.1	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	objc2-foundation	0.3.2	MIT	mac
+Cargo	objc2-io-surface	0.3.2	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	objc2-quartz-core	0.3.2	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	objc2-web-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	mac
+Cargo	once_cell	1.21.4	MIT OR Apache-2.0	mac+win
+Cargo	open	5.4.5	MIT	mac+win
+Cargo	option-ext	0.2.0	MPL-2.0	mac+win
+Cargo	parking_lot	0.12.5	MIT OR Apache-2.0	mac+win
+Cargo	parking_lot_core	0.9.12	MIT OR Apache-2.0	mac+win
+Cargo	percent-encoding	2.3.2	MIT OR Apache-2.0	mac+win
+Cargo	phf	0.14.0	MIT	mac+win
+Cargo	phf_codegen	0.14.0	MIT	mac+win
+Cargo	phf_generator	0.14.0	MIT	mac+win
+Cargo	phf_macros	0.14.0	MIT	mac+win
+Cargo	phf_shared	0.14.0	MIT	mac+win
+Cargo	pin-project-lite	0.2.19	Apache-2.0 OR MIT	mac+win
+Cargo	plist	1.10.5	MIT	mac+win
+Cargo	png	0.18.1	MIT OR Apache-2.0	mac+win
+Cargo	potential_utf	0.1.6	Unicode-3.0	mac+win
+Cargo	powerfmt	0.2.1	MIT OR Apache-2.0	mac+win
+Cargo	precomputed-hash	0.1.1	MIT	mac+win
+Cargo	proc-macro2	1.0.107	MIT OR Apache-2.0	mac+win
+Cargo	quick-xml	0.42.0	MIT	mac+win
+Cargo	quinn	0.11.12	MIT OR Apache-2.0	mac+win
+Cargo	quinn-proto	0.11.19	MIT OR Apache-2.0	mac+win
+Cargo	quinn-udp	0.5.16	MIT OR Apache-2.0	mac+win
+Cargo	quote	1.0.47	MIT OR Apache-2.0	mac+win
+Cargo	rand	0.10.4	MIT OR Apache-2.0	mac+win
+Cargo	rand_core	0.10.1	MIT OR Apache-2.0	mac+win
+Cargo	rand_pcg	0.10.3	MIT OR Apache-2.0	mac+win
+Cargo	raw-window-handle	0.6.2	MIT OR Apache-2.0 OR Zlib	mac+win
+Cargo	ref-cast	1.0.27	MIT OR Apache-2.0	mac+win
+Cargo	ref-cast-impl	1.0.27	MIT OR Apache-2.0	mac+win
+Cargo	regex	1.13.2	MIT OR Apache-2.0	mac+win
+Cargo	regex-automata	0.4.19	MIT OR Apache-2.0	mac+win
+Cargo	regex-syntax	0.8.12	MIT OR Apache-2.0	mac+win
+Cargo	reqwest	0.12.28	MIT OR Apache-2.0	mac+win
+Cargo	rfd	0.15.4	MIT	mac+win
+Cargo	ring	0.17.14	Apache-2.0 AND ISC	mac+win
+Cargo	rustc-hash	2.1.3	Apache-2.0 OR MIT	mac+win
+Cargo	rustc_version	0.4.1	MIT OR Apache-2.0	mac+win
+Cargo	rustix	1.1.6	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	mac
+Cargo	rustls	0.23.47	Apache-2.0 OR ISC OR MIT	mac+win
+Cargo	rustls-pki-types	1.16.0	MIT OR Apache-2.0	mac+win
+Cargo	rustls-webpki	0.103.17	ISC	mac+win
+Cargo	ryu	1.0.23	Apache-2.0 OR BSL-1.0	mac+win
+Cargo	same-file	1.0.6	Unlicense/MIT	mac+win
+Cargo	schemars	0.8.22	MIT	mac+win
+Cargo	schemars	0.9.0	MIT	mac+win
+Cargo	schemars	1.2.3	MIT	mac+win
+Cargo	schemars_derive	0.8.22	MIT	mac+win
+Cargo	scopeguard	1.2.0	MIT OR Apache-2.0	mac+win
+Cargo	security-framework	3.7.0	MIT OR Apache-2.0	mac
+Cargo	security-framework-sys	2.17.0	MIT OR Apache-2.0	mac
+Cargo	selectors	0.41.0	MPL-2.0	mac+win
+Cargo	semver	1.0.28	MIT OR Apache-2.0	mac+win
+Cargo	serde	1.0.229	MIT OR Apache-2.0	mac+win
+Cargo	serde-untagged	0.1.9	MIT OR Apache-2.0	mac+win
+Cargo	serde_core	1.0.229	MIT OR Apache-2.0	mac+win
+Cargo	serde_derive	1.0.229	MIT OR Apache-2.0	mac+win
+Cargo	serde_derive_internals	0.29.1	MIT OR Apache-2.0	mac+win
+Cargo	serde_json	1.0.154	MIT OR Apache-2.0	mac+win
+Cargo	serde_repr	0.1.21	MIT OR Apache-2.0	mac+win
+Cargo	serde_spanned	1.1.3	MIT OR Apache-2.0	mac+win
+Cargo	serde_urlencoded	0.7.1	MIT/Apache-2.0	mac+win
+Cargo	serde_with	3.25.0	MIT OR Apache-2.0	mac+win
+Cargo	serde_with_macros	3.25.0	MIT OR Apache-2.0	mac+win
+Cargo	serialize-to-javascript	0.1.2	MIT OR Apache-2.0	mac+win
+Cargo	serialize-to-javascript-impl	0.1.2	MIT OR Apache-2.0	mac+win
+Cargo	servo_arc	0.5.0	MIT OR Apache-2.0	mac+win
+Cargo	sha2	0.11.3	MIT OR Apache-2.0	mac+win
+Cargo	shlex	2.0.1	MIT OR Apache-2.0	mac+win
+Cargo	simd-adler32	0.3.10	MIT	mac+win
+Cargo	siphasher	1.0.4	MIT OR Apache-2.0	mac+win
+Cargo	slab	0.4.12	MIT	mac+win
+Cargo	smallvec	1.16.6	MIT OR Apache-2.0	mac+win
+Cargo	socket2	0.6.5	MIT OR Apache-2.0	mac+win
+Cargo	softbuffer	0.4.8	MIT OR Apache-2.0	win
+Cargo	stable_deref_trait	1.2.1	MIT OR Apache-2.0	mac+win
+Cargo	static_vcruntime	3.0.0	MIT OR Apache-2.0 OR Zlib	mac+win
+Cargo	string_cache	0.11.0	MIT OR Apache-2.0	mac+win
+Cargo	string_cache_codegen	0.11.2	MIT OR Apache-2.0	mac+win
+Cargo	strsim	0.11.1	MIT	mac+win
+Cargo	subtle	2.6.1	BSD-3-Clause	mac+win
+Cargo	swift-rs	1.0.9	MIT OR Apache-2.0	mac
+Cargo	syn	2.0.119	MIT OR Apache-2.0	mac+win
+Cargo	syn	3.0.10	MIT OR Apache-2.0	mac+win
+Cargo	sync_wrapper	1.0.2	Apache-2.0	mac+win
+Cargo	synstructure	0.14.0	MIT	mac+win
+Cargo	tao	0.38.0	Apache-2.0	mac+win
+Cargo	tauri	2.13.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-build	2.8.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-codegen	2.8.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-macros	2.8.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-plugin	2.8.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-plugin-window-state	2.5.1	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-runtime	2.13.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-runtime-wry	2.13.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-utils	2.11.0	Apache-2.0 OR MIT	mac+win
+Cargo	tauri-winres	0.3.7	MIT	mac+win
+Cargo	tempfile	3.27.0	MIT OR Apache-2.0	mac+win
+Cargo	tendril	0.5.1	MIT OR Apache-2.0	mac+win
+Cargo	thiserror	2.0.21	MIT OR Apache-2.0	mac+win
+Cargo	thiserror-impl	2.0.21	MIT OR Apache-2.0	mac+win
+Cargo	time	0.3.55	MIT OR Apache-2.0	mac+win
+Cargo	time-core	0.1.9	MIT OR Apache-2.0	mac+win
+Cargo	time-macros	0.2.32	MIT OR Apache-2.0	mac+win
+Cargo	tinystr	0.8.5	Unicode-3.0	mac+win
+Cargo	tinyvec	1.13.3	Zlib OR Apache-2.0 OR MIT	mac+win
+Cargo	tokio	1.54.1	MIT	mac+win
+Cargo	tokio-macros	2.7.2	MIT	mac+win
+Cargo	tokio-rustls	0.26.6	MIT OR Apache-2.0	mac+win
+Cargo	toml	1.2.3+spec-1.1.0	MIT OR Apache-2.0	mac+win
+Cargo	toml_datetime	1.1.3+spec-1.1.0	MIT OR Apache-2.0	mac+win
+Cargo	toml_parser	1.1.7+spec-1.1.0	MIT OR Apache-2.0	mac+win
+Cargo	toml_writer	1.2.0+spec-1.1.0	MIT OR Apache-2.0	mac+win
+Cargo	tower	0.5.3	MIT	mac+win
+Cargo	tower-http	0.6.11	MIT	mac+win
+Cargo	tower-layer	0.3.3	MIT	mac+win
+Cargo	tower-service	0.3.3	MIT	mac+win
+Cargo	tracing	0.1.44	MIT	mac+win
+Cargo	tracing-attributes	0.1.31	MIT	mac+win
+Cargo	tracing-core	0.1.36	MIT	mac+win
+Cargo	tray-icon	0.27.0	MIT OR Apache-2.0	mac+win
+Cargo	try-lock	0.2.5	MIT	mac+win
+Cargo	typeid	1.0.3	MIT OR Apache-2.0	mac+win
+Cargo	typenum	1.20.1	MIT OR Apache-2.0	mac+win
+Cargo	unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	mac+win
+Cargo	unicode-segmentation	1.13.3	MIT OR Apache-2.0	win
+Cargo	untrusted	0.9.0	ISC	mac+win
+Cargo	url	2.5.9	MIT OR Apache-2.0	mac+win
+Cargo	urlpattern	0.6.0	MIT	mac+win
+Cargo	utf8_iter	1.1.0	Apache-2.0 OR MIT	mac+win
+Cargo	utf_types	1.0.0	Apache-2.0 OR MIT	mac+win
+Cargo	uuid	1.29.3	Apache-2.0 OR MIT	mac+win
+Cargo	version_check	0.9.5	MIT/Apache-2.0	mac+win
+Cargo	vswhom	0.1.0	MIT	win
+Cargo	vswhom-sys	0.1.3	MIT	win
+Cargo	walkdir	2.5.1	Unlicense/MIT	mac+win
+Cargo	want	0.3.2	MIT	mac+win
+Cargo	web-time	1.1.0	MIT OR Apache-2.0	mac+win
+Cargo	web_atoms	0.3.0	MIT OR Apache-2.0	mac+win
+Cargo	webpki-roots	1.0.12	CDLA-Permissive-2.0	mac+win
+Cargo	webview2-com	0.39.1	MIT	win
+Cargo	webview2-com-macros	0.8.1	MIT	win
+Cargo	webview2-com-sys	0.39.1	MIT	win
+Cargo	winapi-util	0.1.11	Unlicense OR MIT	win
+Cargo	window-vibrancy	0.8.1	Apache-2.0 OR MIT	mac+win
+Cargo	windows	0.62.2	MIT OR Apache-2.0	win
+Cargo	windows-collections	0.3.2	MIT OR Apache-2.0	win
+Cargo	windows-core	0.62.2	MIT OR Apache-2.0	win
+Cargo	windows-future	0.3.2	MIT OR Apache-2.0	win
+Cargo	windows-implement	0.60.2	MIT OR Apache-2.0	win
+Cargo	windows-interface	0.59.3	MIT OR Apache-2.0	win
+Cargo	windows-link	0.101.0	MIT OR Apache-2.0	win
+Cargo	windows-link	0.2.1	MIT OR Apache-2.0	win
+Cargo	windows-numerics	0.3.1	MIT OR Apache-2.0	win
+Cargo	windows-result	0.4.1	MIT OR Apache-2.0	win
+Cargo	windows-strings	0.5.1	MIT OR Apache-2.0	win
+Cargo	windows-sys	0.101.0	MIT OR Apache-2.0	win
+Cargo	windows-sys	0.59.0	MIT OR Apache-2.0	win
+Cargo	windows-sys	0.60.2	MIT OR Apache-2.0	win
+Cargo	windows-sys	0.61.2	MIT OR Apache-2.0	win
+Cargo	windows-targets	0.52.6	MIT OR Apache-2.0	win
+Cargo	windows-targets	0.53.5	MIT OR Apache-2.0	win
+Cargo	windows-threading	0.2.1	MIT OR Apache-2.0	win
+Cargo	windows-version	0.1.7	MIT OR Apache-2.0	win
+Cargo	windows_x86_64_msvc	0.52.6	MIT OR Apache-2.0	win
+Cargo	windows_x86_64_msvc	0.53.1	MIT OR Apache-2.0	win
+Cargo	winnow	1.0.5	MIT	mac+win
+Cargo	winreg	0.56.0	MIT	win
+Cargo	writeable	0.6.4	Unicode-3.0	mac+win
+Cargo	wry	0.58.2	Apache-2.0 OR MIT	mac+win
+Cargo	yoke	0.8.4	Unicode-3.0	mac+win
+Cargo	yoke-derive	0.8.4	Unicode-3.0	mac+win
+Cargo	zerofrom	0.1.8	Unicode-3.0	mac+win
+Cargo	zerofrom-derive	0.1.8	Unicode-3.0	mac+win
+Cargo	zeroize	1.9.2	Apache-2.0 OR MIT	mac+win
+Cargo	zerotrie	0.2.5	Unicode-3.0	mac+win
+Cargo	zerovec	0.11.9	Unicode-3.0	mac+win
+Cargo	zerovec-derive	0.11.7	Unicode-3.0	mac+win
+Cargo	zlib-rs	0.6.9	Zlib	mac+win
+Cargo	zmij	1.0.23	MIT	mac+win
+npm	@alloc/quick-lru	5.3.0	MIT	development
+npm	@babel/code-frame	7.29.17	MIT	development
+npm	@babel/compat-data	7.29.17	MIT	development
+npm	@babel/core	7.29.17	MIT	development
+npm	@babel/generator	7.29.17	MIT	development
+npm	@babel/helper-compilation-targets	7.29.17	MIT	development
+npm	@babel/helper-globals	7.29.17	MIT	development
+npm	@babel/helper-module-imports	7.29.17	MIT	development
+npm	@babel/helper-module-transforms	7.29.17	MIT	development
+npm	@babel/helper-string-parser	7.29.17	MIT	development
+npm	@babel/helper-validator-identifier	7.29.17	MIT	development
+npm	@babel/helper-validator-option	7.29.17	MIT	development
+npm	@babel/helpers	7.29.17	MIT	development
+npm	@babel/parser	7.29.17	MIT	development
+npm	@babel/template	7.29.17	MIT	development
+npm	@babel/traverse	7.29.17	MIT	development
+npm	@babel/types	7.29.17	MIT	development
+npm	@emnapi/core	1.11.3	MIT	development
+npm	@emnapi/runtime	1.11.3	MIT	development
+npm	@emnapi/wasi-threads	1.2.3	MIT	development
+npm	@eslint-community/eslint-utils	4.10.1	MIT	development
+npm	@eslint-community/regexpp	4.12.4	MIT	development
+npm	@eslint/config-array	0.21.2	Apache-2.0	development
+npm	@eslint/config-helpers	0.4.2	Apache-2.0	development
+npm	@eslint/core	0.17.0	Apache-2.0	development
+npm	@eslint/eslintrc	3.3.7	MIT	development
+npm	@eslint/js	9.39.5	MIT	development
+npm	@eslint/object-schema	2.1.7	Apache-2.0	development
+npm	@eslint/plugin-kit	0.4.1	Apache-2.0	development
+npm	@humanfs/core	0.19.2	Apache-2.0	development
+npm	@humanfs/node	0.16.8	Apache-2.0	development
+npm	@humanfs/types	0.15.0	Apache-2.0	development
+npm	@humanwhocodes/module-importer	1.0.1	Apache-2.0	development
+npm	@humanwhocodes/retry	0.4.3	Apache-2.0	development
+npm	@isaacs/nonrecursive-glob-match	1.1.0	BlueOak-1.0.0	development
+npm	@jridgewell/gen-mapping	0.3.13	MIT	development
+npm	@jridgewell/remapping	2.3.5	MIT	development
+npm	@jridgewell/resolve-uri	3.1.3	MIT	development
+npm	@jridgewell/sourcemap-codec	1.6.0	MIT	development
+npm	@jridgewell/trace-mapping	0.3.31	MIT	development
+npm	@napi-rs/wasm-runtime	1.2.2	MIT	development
+npm	@oxc-project/types	0.160.0	MIT	development
+npm	@playwright/test	1.65.2	Apache-2.0	development
+npm	@reduxjs/toolkit	2.16.0	MIT	production/optional
+npm	@rolldown/binding-android-arm-eabi	1.3.4	MIT	development
+npm	@rolldown/binding-android-arm64	1.3.4	MIT	development
+npm	@rolldown/binding-darwin-arm64	1.3.4	MIT	development
+npm	@rolldown/binding-darwin-x64	1.3.4	MIT	development
+npm	@rolldown/binding-freebsd-x64	1.3.4	MIT	development
+npm	@rolldown/binding-linux-arm-gnueabihf	1.3.4	MIT	development
+npm	@rolldown/binding-linux-arm64-gnu	1.3.4	MIT	development
+npm	@rolldown/binding-linux-arm64-musl	1.3.4	MIT	development
+npm	@rolldown/binding-linux-ppc64-gnu	1.3.4	MIT	development
+npm	@rolldown/binding-linux-s390x-gnu	1.3.4	MIT	development
+npm	@rolldown/binding-linux-x64-gnu	1.3.4	MIT	development
+npm	@rolldown/binding-linux-x64-musl	1.3.4	MIT	development
+npm	@rolldown/binding-openharmony-arm64	1.3.4	MIT	development
+npm	@rolldown/binding-wasm32-wasi	1.3.4	MIT	development
+npm	@rolldown/binding-win32-arm64-msvc	1.3.4	MIT	development
+npm	@rolldown/binding-win32-x64-msvc	1.3.4	MIT	development
+npm	@rolldown/pluginutils	1.1.1	MIT	development
+npm	@standard-schema/spec	1.1.0	MIT	production/optional
+npm	@standard-schema/utils	0.3.0	MIT	production/optional
+npm	@tailwindcss/node	4.3.5	MIT	development
+npm	@tailwindcss/oxide	4.3.5	MIT	development
+npm	@tailwindcss/oxide-android-arm64	4.3.5	MIT	development
+npm	@tailwindcss/oxide-darwin-arm64	4.3.5	MIT	development
+npm	@tailwindcss/oxide-darwin-x64	4.3.5	MIT	development
+npm	@tailwindcss/oxide-freebsd-x64	4.3.5	MIT	development
+npm	@tailwindcss/oxide-linux-arm-gnueabihf	4.3.5	MIT	development
+npm	@tailwindcss/oxide-linux-arm64-gnu	4.3.5	MIT	development
+npm	@tailwindcss/oxide-linux-arm64-musl	4.3.5	MIT	development
+npm	@tailwindcss/oxide-linux-x64-gnu	4.3.5	MIT	development
+npm	@tailwindcss/oxide-linux-x64-musl	4.3.5	MIT	development
+npm	@tailwindcss/oxide-wasm32-wasi	4.3.5	MIT	development
+npm	@tailwindcss/oxide-win32-arm64-msvc	4.3.5	MIT	development
+npm	@tailwindcss/oxide-win32-x64-msvc	4.3.5	MIT	development
+npm	@tailwindcss/postcss	4.3.5	MIT	development
+npm	@tauri-apps/api	2.13.0	Apache-2.0 OR MIT	production/optional
+npm	@tauri-apps/cli	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-darwin-arm64	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-darwin-x64	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-linux-arm-gnueabihf	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-linux-arm64-gnu	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-linux-arm64-musl	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-linux-riscv64-gnu	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-linux-x64-gnu	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-linux-x64-musl	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-win32-arm64-msvc	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-win32-ia32-msvc	2.13.0	Apache-2.0 OR MIT	development
+npm	@tauri-apps/cli-win32-x64-msvc	2.13.0	Apache-2.0 OR MIT	development
+npm	@tybys/wasm-util	0.10.3	MIT	development
+npm	@types/chai	5.2.3	MIT	development
+npm	@types/d3-array	3.2.2	MIT	production/optional
+npm	@types/d3-color	3.1.3	MIT	production/optional
+npm	@types/d3-ease	3.0.2	MIT	production/optional
+npm	@types/d3-interpolate	3.0.4	MIT	production/optional
+npm	@types/d3-path	3.1.1	MIT	production/optional
+npm	@types/d3-scale	4.0.9	MIT	production/optional
+npm	@types/d3-shape	3.2.0	MIT	production/optional
+npm	@types/d3-time	3.0.4	MIT	production/optional
+npm	@types/d3-timer	3.0.2	MIT	production/optional
+npm	@types/deep-eql	4.0.2	MIT	development
+npm	@types/estree	1.0.11	MIT	development
+npm	@types/json-schema	7.0.15	MIT	development
+npm	@types/node	22.20.7	MIT	development
+npm	@types/react	19.3.3	MIT	production/optional
+npm	@types/react-dom	19.3.0	MIT	development
+npm	@types/use-sync-external-store	0.0.6	MIT	production/optional
+npm	@typescript-eslint/eslint-plugin	8.74.0	MIT	development
+npm	@typescript-eslint/parser	8.74.0	MIT	development
+npm	@typescript-eslint/project-service	8.74.0	MIT	development
+npm	@typescript-eslint/scope-manager	8.74.0	MIT	development
+npm	@typescript-eslint/tsconfig-utils	8.74.0	MIT	development
+npm	@typescript-eslint/type-utils	8.74.0	MIT	development
+npm	@typescript-eslint/types	8.74.0	MIT	development
+npm	@typescript-eslint/typescript-estree	8.74.0	MIT	development
+npm	@typescript-eslint/utils	8.74.0	MIT	development
+npm	@typescript-eslint/visitor-keys	8.74.0	MIT	development
+npm	@vitejs/plugin-react	6.3.1	MIT	development
+npm	@vitest/expect	4.1.12	MIT	development
+npm	@vitest/mocker	4.1.12	MIT	development
+npm	@vitest/pretty-format	4.1.12	MIT	development
+npm	@vitest/runner	4.1.12	MIT	development
+npm	@vitest/snapshot	4.1.12	MIT	development
+npm	@vitest/spy	4.1.12	MIT	development
+npm	@vitest/utils	4.1.12	MIT	development
+npm	acorn	8.19.0	MIT	development
+npm	acorn-jsx	5.3.2	MIT	development
+npm	ajv	6.15.0	MIT	development
+npm	ansi-styles	4.3.0	MIT	development
+npm	argparse	2.0.1	Python-2.0	development
+npm	assertion-error	2.0.1	MIT	development
+npm	balanced-match	1.0.2	MIT	development
+npm	balanced-match	4.0.4	MIT	development
+npm	baseline-browser-mapping	2.11.41	Apache-2.0	development
+npm	brace-expansion	1.1.22	MIT	development
+npm	brace-expansion	5.1.2	MIT	development
+npm	browserslist	4.29.6	MIT	development
+npm	callsites	3.1.0	MIT	development
+npm	caniuse-lite	1.0.30001829	CC-BY-4.0	development
+npm	chai	6.3.0	MIT	development
+npm	chalk	4.1.2	MIT	development
+npm	color-convert	2.0.1	MIT	development
+npm	color-name	1.1.4	MIT	development
+npm	concat-map	0.0.1	MIT	development
+npm	convert-source-map	2.0.0	MIT	development
+npm	cross-spawn	7.1.2	MIT	development
+npm	csstype	3.2.4	MIT	production/optional
+npm	d3-array	3.2.5	ISC	production/optional
+npm	d3-color	3.1.1	ISC	production/optional
+npm	d3-ease	3.0.2	BSD-3-Clause	production/optional
+npm	d3-format	3.1.3	ISC	production/optional
+npm	d3-interpolate	3.0.2	ISC	production/optional
+npm	d3-path	3.1.1	ISC	production/optional
+npm	d3-scale	4.0.3	ISC	production/optional
+npm	d3-shape	3.2.1	ISC	production/optional
+npm	d3-time	3.1.1	ISC	production/optional
+npm	d3-time-format	4.1.1	ISC	production/optional
+npm	d3-timer	3.0.2	ISC	production/optional
+npm	debug	4.4.3	MIT	development
+npm	decimal.js-light	2.5.1	MIT	production/optional
+npm	deep-is	0.1.4	MIT	development
+npm	detect-libc	2.1.2	Apache-2.0	development
+npm	electron-to-chromium	1.5.497	ISC	development
+npm	enhanced-resolve	5.27.1	MIT	development
+npm	es-module-lexer	2.3.2	MIT	development
+npm	es-toolkit	1.53.2	MIT	production/optional
+npm	escalade	3.2.0	MIT	development
+npm	escape-string-regexp	4.0.0	MIT	development
+npm	eslint	9.39.5	MIT	development
+npm	eslint-plugin-react-hooks	7.1.1	MIT	development
+npm	eslint-scope	8.4.0	BSD-2-Clause	development
+npm	eslint-visitor-keys	3.4.3	Apache-2.0	development
+npm	eslint-visitor-keys	4.2.1	Apache-2.0	development
+npm	eslint-visitor-keys	5.0.1	Apache-2.0	development
+npm	espree	10.4.0	BSD-2-Clause	development
+npm	esquery	1.7.0	BSD-3-Clause	development
+npm	esrecurse	4.3.0	BSD-2-Clause	development
+npm	estraverse	5.3.0	BSD-2-Clause	development
+npm	estree-walker	3.0.3	MIT	development
+npm	esutils	2.0.3	BSD-2-Clause	development
+npm	eventemitter3	5.0.4	MIT	production/optional
+npm	expect-type	1.4.0	Apache-2.0	development
+npm	fast-deep-equal	3.1.3	MIT	development
+npm	fast-json-stable-stringify	2.1.0	MIT	development
+npm	fast-levenshtein	2.0.6	MIT	development
+npm	fdir	6.5.0	MIT	development
+npm	file-entry-cache	8.0.0	MIT	development
+npm	find-up	5.0.0	MIT	development
+npm	flat-cache	4.0.1	MIT	development
+npm	flatted	3.5.1	ISC	development
+npm	fsevents	2.3.3	MIT	development
+npm	gensync	1.0.0-beta.2	MIT	development
+npm	glob-parent	6.0.2	ISC	development
+npm	globals	14.0.0	MIT	development
+npm	graceful-fs	4.2.12	BlueOak-1.0.0	development
+npm	has-flag	4.0.0	MIT	development
+npm	hermes-estree	0.25.1	MIT	development
+npm	hermes-parser	0.25.1	MIT	development
+npm	ignore	5.3.2	MIT	development
+npm	ignore	7.0.17	MIT	development
+npm	immer	11.2.14	MIT	production/optional
+npm	import-fresh	3.3.1	MIT	development
+npm	imurmurhash	0.1.4	MIT	development
+npm	internmap	2.0.3	ISC	production/optional
+npm	is-extglob	2.1.1	MIT	development
+npm	is-glob	4.0.3	MIT	development
+npm	isexe	2.0.0	ISC	development
+npm	jiti	2.7.0	MIT	development
+npm	js-tokens	4.0.0	MIT	development
+npm	js-yaml	4.3.2	MIT	development
+npm	jsesc	3.1.0	MIT	development
+npm	json-buffer	3.0.1	MIT	development
+npm	json-schema-traverse	0.4.1	MIT	development
+npm	json-stable-stringify-without-jsonify	1.0.1	MIT	development
+npm	json5	2.2.3	MIT	development
+npm	keyv	4.5.4	MIT	development
+npm	levn	0.4.1	MIT	development
+npm	lightningcss	1.33.0	MPL-2.0	development
+npm	lightningcss-android-arm64	1.33.0	MPL-2.0	development
+npm	lightningcss-darwin-arm64	1.33.0	MPL-2.0	development
+npm	lightningcss-darwin-x64	1.33.0	MPL-2.0	development
+npm	lightningcss-freebsd-x64	1.33.0	MPL-2.0	development
+npm	lightningcss-linux-arm-gnueabihf	1.33.0	MPL-2.0	development
+npm	lightningcss-linux-arm64-gnu	1.33.0	MPL-2.0	development
+npm	lightningcss-linux-arm64-musl	1.33.0	MPL-2.0	development
+npm	lightningcss-linux-x64-gnu	1.33.0	MPL-2.0	development
+npm	lightningcss-linux-x64-musl	1.33.0	MPL-2.0	development
+npm	lightningcss-win32-arm64-msvc	1.33.0	MPL-2.0	development
+npm	lightningcss-win32-x64-msvc	1.33.0	MPL-2.0	development
+npm	locate-path	6.0.0	MIT	development
+npm	lodash.merge	4.6.2	MIT	development
+npm	lru-cache	5.1.1	ISC	development
+npm	lucide-react	0.577.0	ISC	production/optional
+npm	magic-string	0.30.21	MIT	development
+npm	magic-string	1.4.5	MIT	development
+npm	minimatch	11.0.10	BlueOak-1.0.0	development
+npm	minimatch	3.1.5	ISC	development
+npm	ms	2.1.3	MIT	development
+npm	nanoid	3.3.20	MIT	development
+npm	napi-windows-process-start-time	0.1.0	MIT	development
+npm	natural-compare	1.4.0	MIT	development
+npm	node-releases	2.0.67	MIT	development
+npm	obug	2.2.1	MIT	development
+npm	optionator	0.9.4	MIT	development
+npm	p-limit	3.1.0	MIT	development
+npm	p-locate	5.0.0	MIT	development
+npm	parent-module	1.0.1	MIT	development
+npm	path-exists	4.0.0	MIT	development
+npm	path-key	3.1.1	MIT	development
+npm	pathe	2.0.3	MIT	development
+npm	picocolors	1.1.1	ISC	development
+npm	picomatch	4.0.7	MIT	development
+npm	playwright	1.65.2	Apache-2.0	development
+npm	playwright-core	1.65.2	Apache-2.0	development
+npm	postcss	8.5.34	MIT	development
+npm	prelude-ls	1.2.1	MIT	development
+npm	prettier	3.10.1	MIT	development
+npm	punycode	2.3.1	MIT	development
+npm	react	19.3.1	MIT	production/optional
+npm	react-dom	19.3.1	MIT	production/optional
+npm	react-is	19.3.1	MIT	production/optional
+npm	react-redux	9.3.1	MIT	production/optional
+npm	recharts	3.11.3	MIT	production/optional
+npm	redux	5.0.1	MIT	production/optional
+npm	redux-thunk	3.1.0	MIT	production/optional
+npm	reselect	5.2.0	MIT	production/optional
+npm	resolve-from	4.0.0	MIT	development
+npm	rolldown	1.3.4	MIT	development
+npm	scheduler	0.28.0	MIT	production/optional
+npm	semver	6.3.2	ISC	development
+npm	semver	7.8.6	ISC	development
+npm	shebang-command	2.0.0	MIT	development
+npm	shebang-regex	3.0.0	MIT	development
+npm	siginfo	2.0.0	ISC	development
+npm	source-map-js	1.3.0	BSD-3-Clause	development
+npm	stackback	0.0.2	MIT	development
+npm	std-env	4.3.0	MIT	development
+npm	strip-json-comments	3.1.1	MIT	development
+npm	supports-color	7.2.0	MIT	development
+npm	tailwindcss	4.3.5	MIT	development
+npm	tapable	2.3.4	MIT	development
+npm	tiny-invariant	1.3.3	MIT	production/optional
+npm	tinybench	2.9.0	MIT	development
+npm	tinyexec	1.4.0	MIT	development
+npm	tinyglobby	0.2.17	MIT	development
+npm	tinyrainbow	3.2.0	MIT	development
+npm	ts-api-utils	2.5.0	MIT	development
+npm	tslib	2.8.1	0BSD	development
+npm	type-check	0.4.0	MIT	development
+npm	typescript	5.9.3	Apache-2.0	development
+npm	typescript-eslint	8.74.0	MIT	development
+npm	undici-types	6.21.0	MIT	development
+npm	update-browserslist-db	1.4.0	MIT	development
+npm	uri-js	4.4.1	BSD-2-Clause	development
+npm	use-sync-external-store	1.7.0	MIT	production/optional
+npm	victory-vendor	38.1.1	MIT AND ISC AND BSD-3-Clause	production/optional
+npm	vite	8.4.1	MIT	development
+npm	vitest	4.1.12	MIT	development
+npm	which	2.0.2	ISC	development
+npm	why-is-node-running	2.3.0	MIT	development
+npm	word-wrap	1.2.5	MIT	development
+npm	yallist	3.1.1	ISC	development
+npm	yocto-queue	0.1.0	MIT	development
+npm	zod	4.6.7	MIT	production/optional
+npm	zod-validation-error	4.0.2	MIT	development

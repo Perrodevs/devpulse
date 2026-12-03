@@ -6,9 +6,9 @@
 
 Explore a developer's public GitHub activity, inspect a repository's maintenance history and compare two projects side by side. Start with an offline demo or enter a GitHub username or repository. The public explorer works without an account.
 
-![Development 0.5.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
+![Development 0.6.0 · Tauri 2 and Rust · React and TypeScript · macOS and Windows x64 targets](docs/badges/desktop.svg)
 
-Private development preview. Version 0.5.0 is available from source for supervisor review. Public distribution awaits Product Owner approval.
+Version 0.6.0 is a private desktop candidate. The Apple Silicon app and Windows x64 installer have been built. Public distribution awaits signing, further platform verification and Product Owner approval. [Release readiness](docs/RELEASE_READINESS.md)
 
 ![Repository Intelligence displaying the public octocat/Hello-World repository in the macOS app](docs/assets/repository-intelligence.webp)
 
@@ -26,7 +26,7 @@ GitHub may return incomplete data or limit requests. Each section identifies una
 | --- | --- | --- |
 | Public developer profiles and repositories | Search by username, inspect repositories and filter results | Same public scope |
 | Repository Intelligence | Languages, maintenance indicators, releases and public events | Same anonymous REST reads |
-| Developer Analytics | Repository statistics, languages and available activity with coverage labels | Can also use verified public contribution data when available |
+| Developer Analytics | Repository statistics, measured languages and recent public activity. Incomplete directory totals are marked unavailable | Can also use verified public contribution data when available |
 | Comparisons | Compare two public developers or two public repositories | Same comparisons, with available public calendar data for developers |
 | Favorites and history | Saved locally on this device | Same |
 | Report exports | Save Analytics as JSON, CSV or Markdown, including coverage | Same formats |
@@ -52,7 +52,7 @@ Open **Insights**, choose Developer, Repository, Technology or a comparison, and
 | --- | --- | --- | --- |
 | Requirements | Included rules, no AI key | Running Ollama, LM Studio or a compatible loopback server with an available model | Configured public HTTPS provider and model, plus any key it requires |
 | Result | Reproducible observations and owner recommendations | Model-composed briefing with references to observations, limitations or actions | Same evidence contract and local validation |
-| Processing | On this device, including the demo and previously saved evidence offline | Requests go to the selected loopback server. Its operator controls any forwarding | Each generation requires review and explicit permission for that destination |
+| Processing | On this device, including the demo and previously saved evidence offline | Requests go to the selected loopback server. Its operator controls any forwarding | Each remote call requires explicit permission and native confirmation of the destination |
 | Credentials and costs | No AI key or provider fee | On-device compute. DevPulse does not start servers or install models | OS credential store, separate from GitHub. The provider may bill for API usage |
 | History and export | Local history, Markdown and JSON | Adds engine, model and usage when reported | Same |
 
@@ -76,7 +76,7 @@ flowchart TD
 
 **What leaves the app.** Review the exact structured evidence before generation. It contains selected metrics, dates, source identifiers, coverage and limitations. Source code, repository files and GitHub credentials are excluded. The model chooses evidence and how to present it. DevPulse renders validated observations, caveats and owner actions using the original values. Unsupported references and extra model claims are rejected. A failed request leaves Built-in available, and the user chooses whether to switch.
 
-**What was tested.** Ollama generated a real briefing on Apple Silicon with an already installed model. LM Studio and compatible local servers were tested against simulated HTTP contracts. The official OpenAI request format, consent flow and key isolation were tested without contacting a paid endpoint. Compatible cloud providers can differ in model names and supported generation parameters. [Ollama chat](https://docs.ollama.com/api/chat) · [LM Studio compatibility](https://lmstudio.ai/docs/developer/openai-compat) · [OpenAI Chat Completions](https://platform.openai.com/docs/api-reference/chat/create)
+**What was tested in 0.6.0.** Ollama discovered the installed model, generated a briefing and supported cancellation. The saved report reopened on Apple Silicon. LM Studio and compatible local servers were tested against simulated HTTP contracts. The official OpenAI request format, consent flow and key isolation were tested without contacting a paid endpoint. Compatible cloud providers can differ in model names and supported generation parameters. [Ollama chat](https://docs.ollama.com/api/chat) · [LM Studio compatibility](https://lmstudio.ai/docs/developer/openai-compat) · [OpenAI Chat Completions](https://platform.openai.com/docs/api-reference/chat/create)
 
 | Insights on macOS | Intelligence settings |
 | --- | --- |
@@ -88,9 +88,9 @@ flowchart TD
 
 | Platform | Evidence |
 | --- | --- |
-| macOS · Apple Silicon | Tested interactively. In 0.5.0 the native app generated both Built-in insights and an Ollama briefing for a public repository. |
-| macOS · Intel | Limited verification. The 0.2.6 x86_64 build opened through Rosetta on Apple Silicon. Physical Intel testing is pending. |
-| Windows · x64 | The 0.3.0 executable and NSIS installer built on Windows via GitHub Actions. Interactive Windows testing is pending. |
+| macOS · Apple Silicon | 0.6.0 DMG installed and opened. Public REST, Built-in, local Ollama, native JSON export and Keychain checks passed. Ad hoc signature. |
+| macOS · Intel | Limited verification. The 0.6.0 x86_64 bundle opened and closed three times through Rosetta on Apple Silicon. Physical Intel testing is pending. |
+| Windows · x64 | The 0.6.0 NSIS installer built on Windows via private GitHub Actions. The packaged executable was verified as x64. Interactive Windows testing is pending. |
 | Linux | Currently unsupported. |
 
 ## Run locally
@@ -108,7 +108,7 @@ For development in a browser, run `npm run dev` and open `http://127.0.0.1:4173/
 
 Repository requests use anonymous, read-only GitHub REST endpoints. The app caches public responses, shares simultaneous lookups and reports quota limits. Preferences, favorites and history stay on the device. DevPulse has no telemetry.
 
-For the public contribution calendar, open **Settings → GitHub Connection** in the desktop app. Create a fine-grained token for public read-only access, then choose **Validate and save**. Rust validates it and stores it in macOS Keychain or Windows Credential Manager. A fixed GraphQL operation filters contributions by public repository visibility. **Disconnect** removes the local credential. [Credential setup and data handling](docs/CREDENTIAL_SECURITY.md)
+For the public contribution calendar, open **Settings → GitHub Connection** in the desktop app. Create a fine-grained token for public read-only access, then choose **Connect GitHub → Enter token securely** and enter it in the system dialog. Rust validates it and stores it in macOS Keychain or Windows Credential Manager. A fixed GraphQL operation filters contributions by public repository visibility. **Disconnect** removes the local credential. [Credential setup and data handling](docs/CREDENTIAL_SECURITY.md)
 
 ## Architecture and roadmap
 
@@ -120,6 +120,9 @@ React and TypeScript render the shared interface. Vite serves the development pr
 | Advanced developer analytics | Delivered in 0.3.0 |
 | Repository Intelligence and comparison | Implemented in 0.4.0, awaiting review |
 | Hybrid AI Insights | Implemented in 0.5.0, awaiting review |
-| Security & QA, open-source release | Future phases pending authorization |
+| Security and release readiness | 0.6.0 private candidate, ready with limitations |
+| Open-source release | Pending Product Owner authorization |
+
+[Phase 06 report](docs/PHASE_06_REPORT.md) · [Security audit](docs/SECURITY_AUDIT.md) · [Privacy](docs/PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [Third-party licenses](docs/THIRD_PARTY.md)
 
 [Phase 05 verification](docs/PHASE_05_REPORT.md) · [Phase 04 report](docs/PHASE_04_REPORT.md) · [Platform evidence](docs/PHASE_03_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
