@@ -1,6 +1,7 @@
 import { demo } from "../analytics/demo";
 import { liveSource, type Source } from "../analytics/model";
-import { read } from "../desktop/read";
+import { EngineError } from "../data/github/client";
+import { read, RequestFailure } from "../desktop/read";
 import { repositoryResponse } from "../desktop/transport";
 import type { ProfileResult, PublicDetails } from "../domain/github";
 import { normalizeUsername } from "../lib/username";
@@ -66,7 +67,13 @@ async function snapshot(
     return result;
   } catch (e) {
     signal.throwIfAborted();
-    if (!previous) throw e;
+    const transient =
+      e instanceof EngineError
+        ? ["network", "rate", "busy"].includes(e.code)
+        : e instanceof RequestFailure
+          ? /network|limit/i.test(e.message)
+          : e instanceof TypeError;
+    if (!previous || !transient) throw e;
     return {
       ...previous,
       facts: previous.facts.map((f) => ({
@@ -91,7 +98,9 @@ export async function contextFor(
     comparing &&
     (!first.trim() ||
       !second.trim() ||
-      first.trim().toLowerCase() === second.trim().toLowerCase())
+      (repo
+        ? repositoryKey(first) === repositoryKey(second)
+        : normalizeUsername(first) === normalizeUsername(second)))
   )
     throw Error("Enter two different public sources.");
   if (comparing) {

@@ -51,6 +51,26 @@ it("rejects invented statistics, extra prose, duplicate and unknown references",
     { highlights: ["profile", "profile"] },
   ])
     expect(() => applySelection(obj, c)).toThrow();
-  expect(applySelection({ highlights: ["profile"] }, c)).toEqual([c[0]]);
+  const composed = applySelection(
+    { highlights: ["profile.observation", "profile.limit"] },
+    c,
+  );
+  expect(composed.findings).toEqual([c[0]]);
+  expect(composed.briefing.map((v) => v.aspect)).toEqual([
+    "observation",
+    "limit",
+  ]);
+  expect(() => applySelection({ highlights: ["profile.action"] }, c)).toThrow();
   expect(providers[defaults("ollama").kind].mode).toBe("local");
+});
+
+it("withholds inconsistent repository coverage and rejects unavailable observations", () => {
+  const facts = developerFacts({ ...demo, owned: 0, days: null });
+  expect(facts.find((f) => f.id === "profile")?.available).toBe(false);
+  expect(() =>
+    applySelection({ highlights: ["activity.observation"] }, facts),
+  ).toThrow();
+  expect(
+    applySelection({ highlights: ["activity.limit"] }, facts).briefing[0].text,
+  ).toContain("coverage");
 });

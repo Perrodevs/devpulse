@@ -116,3 +116,59 @@ test("repository snapshot is reusable after a network failure and themes preserv
   await page.getByRole("button", { name: "Clear history" }).click();
   await expect(page.getByText("No saved analyses yet.")).toBeVisible();
 });
+
+test("simulated desktop generation sends only reviewed evidence after cloud consent", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "devpulse.insights.config",
+      JSON.stringify({
+        kind: "openai",
+        base: "https://api.openai.com/v1",
+        model: "fixture",
+        timeout: 60,
+        limit: 128,
+      }),
+    );
+    Object.assign(window, {
+      isTauri: true,
+      __TAURI_INTERNALS__: {
+        transformCallback: () => 1,
+        unregisterCallback: () => {},
+        invoke: async (
+          cmd: string,
+          args: { authorized: boolean; facts: Array<{ id: string }> },
+        ) => {
+          if (cmd === "ai_request") {
+            sessionStorage.setItem("qa.request", JSON.stringify(args));
+            return {
+              highlights: ["profile.observation", "activity.limit"],
+              usage: { input: 44, output: 12 },
+            };
+          }
+          return 1;
+        },
+      },
+    });
+  });
+  await page.goto("/#/insights");
+  await page.getByRole("button", { name: "Prepare evidence" }).click();
+  const expected = await page.locator("details pre").innerText();
+  expect(
+    await page.evaluate(() => sessionStorage.getItem("qa.request")),
+  ).toBeNull();
+  await page
+    .getByRole("button", { name: "Authorize cloud generation" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Evidence briefing" }),
+  ).toBeVisible();
+  const sent = JSON.parse(
+    (await page.evaluate(() => sessionStorage.getItem("qa.request")))!,
+  );
+  expect(sent.authorized).toBe(true);
+  expect(sent.facts).toEqual(JSON.parse(expected));
+  expect(sent.config).not.toHaveProperty("key");
+  await expect(page.getByText("AI-generated interpretation")).toBeVisible();
+});

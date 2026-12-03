@@ -1,4 +1,9 @@
-import { analyze, startDate, type Source } from "../analytics/model";
+import {
+  analyze,
+  ecosystemTopics,
+  startDate,
+  type Source,
+} from "../analytics/model";
 import type { Intelligence } from "../data/github/intelligence";
 import type { Finding } from "./contracts";
 
@@ -50,12 +55,14 @@ export function developerFacts(s: Source) {
   add(
     "profile",
     "Public repository coverage",
-    a.coverage.retrieved + " of " + a.coverage.totalOwned,
+    a.coverage.retrieved <= a.coverage.totalOwned
+      ? a.coverage.retrieved + " of " + a.coverage.totalOwned
+      : null,
     "Repositories retrieved for @" +
       s.handle +
-      ". Directory coverage is " +
-      a.coverage.directory +
-      ".",
+      (a.coverage.retrieved > a.coverage.totalOwned
+        ? ". Snapshot counters disagree; coverage cannot be established."
+        : ". Directory coverage is " + a.coverage.directory + "."),
   );
   const top = [...a.repositories].sort(
     (l, r) => r.stars - l.stars || l.name.localeCompare(r.name),
@@ -80,6 +87,13 @@ export function developerFacts(s: Source) {
     "Contribution counts grouped by UTC weekday.",
     { limitation: "Requires a complete calendar for the period." },
   );
+  add(
+    "eventSample",
+    "Recent public events",
+    a.events?.length,
+    "Retrieved public events dated within the selected interval.",
+    { limitation: "The event feed covers at most 30 recent records." },
+  );
   const days = a.daily;
   const total = (items: NonNullable<typeof days>) =>
     items.reduce((n, d) => n + d.count, 0);
@@ -92,7 +106,13 @@ export function developerFacts(s: Source) {
     "Two adjacent activity windows",
     trend ? trend.join(" → ") : null,
     trend
-      ? "Public contribution totals in the previous and latest 30-day windows."
+      ? "Public contributions " +
+          (trend[1] > trend[0]
+            ? "increased"
+            : trend[1] < trend[0]
+              ? "decreased"
+              : "were unchanged") +
+          " between the previous and latest 30-day windows."
       : "There is insufficient calendar coverage to establish an activity trend.",
     { limitation: "Two equal windows describe observed public activity only." },
   );
@@ -231,6 +251,23 @@ export function repositoryFacts(r: Intelligence) {
       limitation: "Historical language shares are unavailable.",
     },
   );
+  add(
+    "ecosystems",
+    "Declared ecosystems",
+    m.topics
+      ? m.topics.filter((t) => ecosystemTopics.includes(t)).join(", ") ||
+          "No recognized ecosystem topics"
+      : null,
+    "Recognized ecosystems declared in public repository topics.",
+    { category: "Technology" },
+  );
+  add(
+    "diversity",
+    "Measured language diversity",
+    entries?.length,
+    "Number of languages in the measured byte map.",
+    { category: "Technology" },
+  );
   return rows;
 }
 export function comparisonFacts(
@@ -249,6 +286,7 @@ export function comparisonFacts(
   for (const key of [
     "profile",
     "activity",
+    "eventSample",
     "trend",
     "stars",
     "archive",
@@ -266,6 +304,14 @@ export function comparisonFacts(
         l.title,
         l.evidence + " | " + r.evidence,
         "Left and right observations, respectively.",
+        {
+          limitation: (
+            "Left: " +
+            l.limitation +
+            " Right: " +
+            r.limitation
+          ).slice(0, 350),
+        },
       );
       rows.at(-1)!.available = l.available && r.available;
     }

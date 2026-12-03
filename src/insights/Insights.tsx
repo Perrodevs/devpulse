@@ -55,6 +55,7 @@ export function Insights({ query }: { query: URLSearchParams }) {
     findings: Finding[],
     subject: string,
     usage?: Report["usage"],
+    briefing?: Report["briefing"],
   ) {
     const r: Report = {
       id: crypto.randomUUID(),
@@ -63,6 +64,7 @@ export function Insights({ query }: { query: URLSearchParams }) {
       kind: c.kind,
       model: c.kind === "builtin" ? "Deterministic rules" : c.model,
       findings,
+      briefing,
       usage,
     };
     select(r);
@@ -99,7 +101,7 @@ export function Insights({ query }: { query: URLSearchParams }) {
       notice("Waiting for " + providers[r.c.kind].label + "…");
       const out = await adapter.generate(r.c, r.facts, s, true);
       s.throwIfAborted();
-      publish(r.c, out.findings, r.subject, out.usage);
+      publish(r.c, out.findings, r.subject, out.usage, out.briefing);
     });
   }
   function replace(next: Report[]) {
@@ -296,11 +298,26 @@ export function Insights({ query }: { query: URLSearchParams }) {
               ))}
             </div>
           </div>
-          {active.kind !== "builtin" && (
-            <p className="caption">
-              The model selected and ordered these observations. The underlying
-              values come from the cited snapshot.
-            </p>
+          {active.briefing && (
+            <section className="panel chartpanel">
+              <h3>Evidence briefing</h3>
+              <p className="caption">
+                The model chose the focus and sequence. Each statement resolves
+                to a cited observation, limitation or owner action.
+              </p>
+              {active.briefing.map((clause) => (
+                <p key={clause.id + "." + clause.aspect}>
+                  <strong>
+                    {clause.aspect === "limit"
+                      ? "Limitation"
+                      : clause.aspect === "action"
+                        ? "Owner recommendation"
+                        : "Observation"}
+                  </strong>{" "}
+                  · {clause.text} <small>[{clause.id}]</small>
+                </p>
+              ))}
+            </section>
           )}
           <div className="analysis-grid">
             {active.findings.map((f) => (

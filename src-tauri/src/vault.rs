@@ -119,3 +119,22 @@ if($f.ShowDialog() -eq 'OK'){[Console]::Write($t.Text)}else{exit 1}"#]).output()
     }
     Ok(Zeroizing::new(value.to_owned()))
 }
+
+#[cfg(test)]
+mod provider_keys {
+    use super::*;
+    #[test]
+    fn endpoint_accounts_are_isolated() {
+        let origin = format!("https://devpulse-qa-{}.invalid/v1", std::process::id());
+        let other = format!("{origin}/different");
+        let entry = ai_entry(&origin).unwrap();
+        entry.set_password("test-only-marker").unwrap();
+        assert_eq!(
+            ai_read(&origin).unwrap().unwrap().as_str(),
+            "test-only-marker"
+        );
+        assert!(ai_read(&other).unwrap().is_none());
+        erase(&entry).unwrap();
+        assert!(ai_read(&origin).unwrap().is_none());
+    }
+}

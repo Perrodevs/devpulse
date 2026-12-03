@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { invoke, isTauri } from "@tauri-apps/api/core";
+import { saveReport } from "../desktop/save";
 import type { Analysis } from "./model";
 import { serialize, type Format } from "./export";
 export function ExportControls({ report }: { report: Analysis }) {
@@ -11,20 +11,7 @@ export function ExportControls({ report }: { report: Analysis }) {
       const name =
         "DevPulse-" + report.profile + "-" + report.period.to + "." + format;
       const content = serialize(report, format);
-      if (isTauri()) {
-        const saved = await invoke<boolean>("export_report", { name, content });
-        set(saved ? "Report saved." : "Save cancelled.");
-      } else {
-        const url = URL.createObjectURL(
-          new Blob([content], { type: "text/plain;charset=utf-8" }),
-        );
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = name;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        set("Report downloaded.");
-      }
+      set(await saveReport(name, content));
     } catch {
       set("Could not save the report.");
     } finally {

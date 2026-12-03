@@ -25,6 +25,21 @@ export const providers = {
   openai: { label: "OpenAI", base: "https://api.openai.com/v1", mode: "cloud" },
   cloud: { label: "Custom cloud", base: "", mode: "cloud" },
 } as const;
+export interface Capabilities {
+  discovery: boolean;
+  nativeSchema: boolean;
+  systemCredentials: boolean;
+  remoteConsent: boolean;
+}
+export function capabilities(kind: Kind): Capabilities {
+  const cloud = providers[kind].mode === "cloud";
+  return {
+    discovery: kind !== "builtin",
+    nativeSchema: kind === "ollama" || kind === "openai",
+    systemCredentials: cloud,
+    remoteConsent: cloud,
+  };
+}
 export const configuration = z
   .object({
     kind: z.enum(kinds),
@@ -69,6 +84,16 @@ export const usage = z.object({
   input: z.number().int().nonnegative().nullable(),
   output: z.number().int().nonnegative().nullable(),
 });
+export const briefing = z
+  .array(
+    z.object({
+      id: z.string().max(40),
+      aspect: z.enum(["observation", "limit", "action"]),
+      text: z.string().max(1600),
+    }),
+  )
+  .min(1)
+  .max(8);
 export const report = z
   .object({
     id: z.string(),
@@ -78,6 +103,7 @@ export const report = z
     model: z.string().max(128),
     findings: z.array(finding).min(1).max(32),
     usage: usage.optional(),
+    briefing: briefing.optional(),
   })
   .strict();
 export type Report = z.infer<typeof report>;
@@ -88,11 +114,38 @@ export function applySelection(raw: unknown, context: Finding[]) {
   const { highlights } = selection.parse(raw);
   if (new Set(highlights).size !== highlights.length)
     throw Error("Duplicate evidence references.");
-  return highlights.map((id) => {
+  const findings = new Map<string, Finding>();
+  const clauses = highlights.map((reference) => {
+    const [id, aspect, ...extra] = reference.split(".");
     const f = context.find((item) => item.id === id);
-    if (!f) throw Error("Unsupported evidence reference.");
-    return f;
+    if (!f || extra.length) throw Error("Unsupported evidence reference.");
+    findings.set(id, f);
+    switch (aspect) {
+      case "limit":
+        return { id, aspect, text: f.title + ". " + f.limitation } as const;
+      case "observation":
+        if (f.available)
+          return {
+            id,
+            aspect,
+            text: f.title + " — " + f.evidence + ". " + f.description,
+          } as const;
+        break;
+      case "action":
+        if (f.audience === "Owner")
+          return {
+            id,
+            aspect,
+            text: f.description + " Evidence: " + f.evidence + ".",
+          } as const;
+        break;
+    }
+    throw Error("Unsupported interpretation for this evidence.");
   });
+  return {
+    findings: [...findings.values()],
+    briefing: briefing.parse(clauses),
+  };
 }
 export type Operation = "discover" | "generate";
 export interface ProviderAdapter {
@@ -106,5 +159,9 @@ export interface ProviderAdapter {
     context: Finding[],
     signal: AbortSignal,
     authorized: boolean,
-  ): Promise<{ findings: Finding[]; usage: z.infer<typeof usage> }>;
+  ): Promise<{
+    findings: Finding[];
+    briefing: z.infer<typeof briefing>;
+    usage: z.infer<typeof usage>;
+  }>;
 }

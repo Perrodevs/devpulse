@@ -51,6 +51,36 @@ function sum(rows: [string, number][]) {
   for (const [k, v] of rows) totals.set(k, (totals.get(k) ?? 0) + v);
   return [...totals].map(([label, value]) => ({ label, value }));
 }
+export const ecosystemTopics = [
+  "react",
+  "angular",
+  "vue",
+  "svelte",
+  "nodejs",
+  "deno",
+  "bun",
+  "django",
+  "flask",
+  "fastapi",
+  "rails",
+  "spring",
+  "dotnet",
+  "android",
+  "ios",
+  "swiftui",
+  "flutter",
+  "tauri",
+  "electron",
+  "arduino",
+  "esp32",
+  "webgl",
+  "kubernetes",
+  "docker",
+  "pytorch",
+  "tensorflow",
+  "unity",
+  "godot",
+];
 export function analyze(source: Source, from: string, to: string) {
   const within = (s: string) => s.slice(0, 10) >= from && s.slice(0, 10) <= to;
   const days = source.days?.filter((d) => within(d.date));
@@ -119,38 +149,7 @@ export function analyze(source: Source, from: string, to: string) {
     weekdays,
     creations,
     ecosystems: [...new Set(repos.flatMap((r) => r.topics))]
-      .filter((topic) =>
-        [
-          "react",
-          "angular",
-          "vue",
-          "svelte",
-          "nodejs",
-          "deno",
-          "bun",
-          "django",
-          "flask",
-          "fastapi",
-          "rails",
-          "spring",
-          "dotnet",
-          "android",
-          "ios",
-          "swiftui",
-          "flutter",
-          "tauri",
-          "electron",
-          "arduino",
-          "esp32",
-          "webgl",
-          "kubernetes",
-          "docker",
-          "pytorch",
-          "tensorflow",
-          "unity",
-          "godot",
-        ].includes(topic),
-      )
+      .filter((topic) => ecosystemTopics.includes(topic))
       .sort()
       .map((topic) => ({
         topic,

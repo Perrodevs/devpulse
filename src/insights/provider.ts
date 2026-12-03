@@ -41,6 +41,55 @@ export function address(c: Config) {
     throw Error("Local inference requires a loopback address.");
   return url.href.replace(/\/$/, "");
 }
+export type ProviderErrorCode =
+  | "authorization"
+  | "connection"
+  | "timeout"
+  | "rate"
+  | "cancelled"
+  | "schema"
+  | "configuration";
+export class ProviderFailure extends Error {
+  constructor(
+    public code: ProviderErrorCode,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+function failure(error: unknown): ProviderFailure {
+  const raw = typeof error === "string" ? error : "";
+  const matches: [RegExp, ProviderErrorCode, string][] = [
+    [/cancel/i, "cancelled", "Request cancelled."],
+    [/timed out/i, "timeout", "Provider timed out."],
+    [
+      /rate limit|busy|running/i,
+      "rate",
+      "Provider is busy or rate-limited. Retry later.",
+    ],
+    [
+      /credential|authorization/i,
+      "authorization",
+      "Provider authorization failed. Check the key for this endpoint.",
+    ],
+    [
+      /unreachable|lookup failed|Interrupted/i,
+      "connection",
+      "Provider unreachable. Check its server and address.",
+    ],
+    [
+      /response|evidence|output/i,
+      "schema",
+      "The provider returned an invalid or unsupported evidence response.",
+    ],
+  ];
+  for (const [pattern, code, notice] of matches)
+    if (pattern.test(raw)) return new ProviderFailure(code, notice);
+  return new ProviderFailure(
+    "configuration",
+    "Check the provider address, installed model and configuration.",
+  );
+}
 let next = 0;
 async function request(
   c: Config,
@@ -73,6 +122,9 @@ async function request(
     const result = await pending;
     signal.throwIfAborted();
     return result;
+  } catch (e) {
+    signal.throwIfAborted();
+    throw failure(e);
   } finally {
     signal.removeEventListener("abort", cancel);
   }
@@ -89,7 +141,7 @@ export const adapter: ProviderAdapter = {
       .strict()
       .parse(await request(c, "generate", context, s, a));
     return {
-      findings: applySelection({ highlights: parsed.highlights }, context),
+      ...applySelection({ highlights: parsed.highlights }, context),
       usage: parsed.usage,
     };
   },

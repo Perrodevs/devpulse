@@ -2,6 +2,7 @@
 
 ## 0.5.0 · Hybrid AI Insights
 
+- Briefings generativos con referencias y enfoques validados; pruebas de contratos simulados, cancelación, llavero y Ollama real.
 - Insights y Settings permiten preparar contexto, autorizar una generación, cancelar, volver a Built-in y exportar o borrar el historial local.
 - Transporte nativo de Ollama y APIs compatibles, control de destino, cancelación y credenciales por endpoint en el almacén del sistema.
 - Interpretación determinista de perfiles, repositorios, tecnologías y comparaciones.

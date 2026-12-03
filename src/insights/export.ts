@@ -1,4 +1,4 @@
-import { invoke, isTauri } from "@tauri-apps/api/core";
+import { saveReport } from "../desktop/save";
 import { providers, type Report } from "./contracts";
 const plain = (s: string) =>
   s
@@ -11,6 +11,9 @@ export function serializeInsights(r: Report, format: "json" | "md") {
     "# DevPulse Insights",
     plain(r.subject),
     plain(providers[r.kind].label + " · " + r.model + " · " + r.date),
+    ...(r.briefing ?? []).map((c) =>
+      plain(c.aspect + " [" + c.id + "] " + c.text),
+    ),
     ...r.findings.flatMap((f) => [
       "## " + plain(f.title),
       plain(f.description),
@@ -31,19 +34,9 @@ export function serializeInsights(r: Report, format: "json" | "md") {
 export async function exportInsights(r: Report, format: "json" | "md") {
   const name = "DevPulse-Insights-" + r.date.slice(0, 10) + "." + format,
     content = serializeInsights(r, format);
-  if (isTauri())
-    return (await invoke<boolean>("export_report", { name, content }))
-      ? "Analysis saved."
-      : "Save cancelled.";
-  const url = URL.createObjectURL(
-    new Blob([content], {
-      type: format === "json" ? "application/json" : "text/markdown",
-    }),
+  return saveReport(
+    name,
+    content,
+    format === "json" ? "application/json" : "text/markdown",
   );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return "Analysis downloaded.";
 }

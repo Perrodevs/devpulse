@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BrainCircuit } from "lucide-react";
 import { isTauri } from "@tauri-apps/api/core";
 import {
+  capabilities,
   configuration,
   defaults,
   kinds,
@@ -62,7 +63,7 @@ export function IntelligenceSettings() {
     [granted, grant] = useState(false);
   const job = useRef<AbortController | null>(null);
   useEffect(() => () => job.current?.abort(), []);
-  const cloud = providers[c.kind].mode === "cloud";
+  const cloud = capabilities(c.kind).remoteConsent;
   function edit(next: Config) {
     set(next);
     list([]);
