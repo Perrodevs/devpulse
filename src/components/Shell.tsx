@@ -97,7 +97,7 @@ export function Shell({
           <Layers size={17} />
           <span>
             {publicWorkspace ? "GitHub workspace" : "Demo workspace"}
-            <small>DEVPULSE v0.3.0</small>
+            <small>DEVPULSE v0.4.0</small>
           </span>
         </div>
       </div>

@@ -27,8 +27,9 @@ export const releaseLabel = (r: Intelligence) =>
 export function Explorer({ repo }: { repo: string }) {
   const [input, setInput] = useState(repo),
     [invalid, setInvalid] = useState(false);
+  const [revision, refresh] = useState(0);
   const router = useRouter(),
-    result = useRepository(repo);
+    result = useRepository(repo, revision);
   return (
     <div className="analysis">
       <div className="eyebrow">
@@ -42,7 +43,8 @@ export function Explorer({ repo }: { repo: string }) {
           e.preventDefault();
           const key = repositoryKey(input);
           setInvalid(!key);
-          if (key) router.push("/explorer/" + key);
+          if (key === repo) refresh((v) => v + 1);
+          else if (key) router.push("/explorer/" + key);
         }}
       >
         <label>
@@ -57,6 +59,15 @@ export function Explorer({ repo }: { repo: string }) {
         </label>
         <button className="button">Open repository</button>
       </form>
+      <Link
+        href={
+          "/repository-compare" +
+          (repo ? "?first=" + encodeURIComponent(repo) : "")
+        }
+        className="caption"
+      >
+        Compare repositories →
+      </Link>
       {invalid && (
         <p role="alert">
           Enter a GitHub owner and repository separated by a slash.

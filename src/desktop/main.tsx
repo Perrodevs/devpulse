@@ -1,3 +1,4 @@
+import { RepositoryCompare } from "@/features/repository/RepositoryCompare";
 import { Explorer } from "@/features/repository/Explorer";
 import { repositoryKey } from "@/data/github/intelligence";
 import { Analytics } from "@/analytics/Analytics";
@@ -77,8 +78,12 @@ function App() {
   const scenario = url.searchParams.get("scenario");
   return (
     <Shell names={dataset.repositories.map((r) => r.name)}>
-      {slug === "explorer" ||
-      (slug.startsWith("explorer/") && repositoryKey(slug.slice(9))) ? (
+      {slug === "repository-compare" ? (
+        <RepositoryCompare
+          initial={repositoryKey(url.searchParams.get("first") ?? "") ?? ""}
+        />
+      ) : slug === "explorer" ||
+        (slug.startsWith("explorer/") && repositoryKey(slug.slice(9))) ? (
         <Explorer key={slug} repo={repositoryKey(slug.slice(9)) ?? ""} />
       ) : slug === "analytics" ? (
         <Analytics

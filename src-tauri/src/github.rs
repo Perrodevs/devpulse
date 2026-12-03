@@ -141,7 +141,7 @@ impl Engine {
                 .redirect(reqwest::redirect::Policy::none())
                 .connect_timeout(Duration::from_secs(5))
                 .timeout(Duration::from_secs(9))
-                .user_agent("DevPulseDesktop/0.3.0")
+                .user_agent("DevPulseDesktop/0.4.0")
                 .build()
                 .expect("HTTP initialization"),
             pending: Mutex::default(),
@@ -468,6 +468,16 @@ mod tests {
     }
     #[test]
     fn fixed_endpoints() {
+        for (repo, resource, ok) in [
+            ("Hello-World", "metadata", true),
+            ("..", "release", false),
+            ("hello", "other", false),
+        ] {
+            let op = serde_json::from_value::<Operation>(
+                json!({"kind":"repository","user":"octocat","repo":repo,"resource":resource}),
+            );
+            assert_eq!(op.ok().and_then(|op| op.endpoint().ok()).is_some(), ok);
+        }
         for name in ["", "../private", "https://evil.test", "x/y", "-a"] {
             assert!(Operation::Profile { user: name.into() }.endpoint().is_err())
         }

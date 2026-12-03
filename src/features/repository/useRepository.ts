@@ -4,9 +4,10 @@ import { EngineError } from "@/data/github/client";
 import type { Intelligence } from "@/data/github/intelligence";
 const loaded = new Map<string, Intelligence["info"]>();
 export const loadedRepositories = () => [...loaded.values()];
-export function useRepository(key: string) {
+export function useRepository(key: string, revision = 0) {
   const [state, set] = useState<{
     key: string;
+    revision: number;
     data?: Intelligence;
     error?: string;
   }>();
@@ -19,7 +20,7 @@ export function useRepository(key: string) {
         loaded.delete(key);
         loaded.set(key, data.info);
         if (loaded.size > 50) loaded.delete(loaded.keys().next().value!);
-        set({ key, data });
+        set({ key, revision, data });
       },
       (e) => {
         if (controller.signal.aborted) return;
@@ -36,10 +37,10 @@ export function useRepository(key: string) {
               ? "Request limit reached. Retry in " + e.retry + " seconds."
               : errors[e.code]
             : "Could not reach the repository service.";
-        set({ key, error });
+        set({ key, revision, error });
       },
     );
     return () => controller.abort();
-  }, [key]);
-  return state?.key === key ? state : undefined;
+  }, [key, revision]);
+  return state?.key === key && state.revision === revision ? state : undefined;
 }

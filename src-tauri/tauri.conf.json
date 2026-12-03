@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "DevPulse",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "identifier": "dev.perrodevs.devpulse",
   "build": {
     "beforeDevCommand": "npm run dev",

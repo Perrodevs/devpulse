@@ -2,6 +2,7 @@
 
 ## 0.4.0 · Repository Intelligence
 
+- Comparación de dos repositorios públicos con las barras de Compare Developers y cobertura por repositorio.
 - Explorer permite abrir owner/repository, volver a los resultados de la sesión y consultar indicadores de mantenimiento.
 - Lecturas REST anónimas de repositorios con validación pública, caché y cobertura independiente por sección.
 

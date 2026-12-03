@@ -1,3 +1,5 @@
+import { ComparisonMetric } from "@/components/ComparisonMetric";
+import Link from "@/desktop/navigation";
 import { useState } from "react";
 import { normalizeUsername } from "../lib/username";
 import { useSource } from "./useSource";
@@ -18,6 +20,9 @@ export function Compare() {
         PUBLIC GITHUB
       </div>
       <h1>Compare developers</h1>
+      <Link className="caption" href="/repository-compare">
+        Compare repositories →
+      </Link>
       <form
         className="analysis-controls"
         onSubmit={(e) => {
@@ -92,36 +97,20 @@ function Comparison({ left, right }: { left: Source; right: Source }) {
                   k === "total" ? a.contributions.total : a.snapshot[k],
                 );
                 return (
-                  <div className="compare-row" key={k}>
-                    <strong>
-                      {
-                        [
-                          "Public repositories",
-                          "Stars",
-                          "Forks",
-                          "Followers",
-                          "Public contributions",
-                        ][i]
-                      }
-                    </strong>
-                    {vals.map((n, j) => (
-                      <div key={j}>
-                        <small>@{reports[j].profile}</small> {fmt(n)}
-                        {n !== null && (
-                          <span className="comparison-track" aria-hidden="true">
-                            <span
-                              style={{
-                                width:
-                                  (100 * n) /
-                                    Math.max(1, ...vals.map((v) => v ?? 0)) +
-                                  "%",
-                              }}
-                            />
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  <ComparisonMetric
+                    key={k}
+                    label={
+                      [
+                        "Public repositories",
+                        "Stars",
+                        "Forks",
+                        "Followers",
+                        "Public contributions",
+                      ][i]
+                    }
+                    names={reports.map((a) => "@" + a.profile)}
+                    values={vals}
+                  />
                 );
               },
             )}
