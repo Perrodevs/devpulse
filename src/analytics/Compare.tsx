@@ -107,12 +107,18 @@ function Comparison({ left, right }: { left: Source; right: Source }) {
                     {vals.map((n, j) => (
                       <div key={j}>
                         <small>@{reports[j].profile}</small> {fmt(n)}
-                        <meter
-                          aria-label={reports[j].profile + " " + k}
-                          max={Math.max(1, ...vals.map((n) => n ?? 0))}
-                          value={n ?? 0}
-                          hidden={n === null}
-                        />
+                        {n !== null && (
+                          <span className="comparison-track" aria-hidden="true">
+                            <span
+                              style={{
+                                width:
+                                  (100 * n) /
+                                    Math.max(1, ...vals.map((v) => v ?? 0)) +
+                                  "%",
+                              }}
+                            />
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>

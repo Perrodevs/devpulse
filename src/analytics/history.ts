@@ -37,7 +37,12 @@ export function saveEntries(list: Entry[]) {
   localStorage.setItem(key, JSON.stringify(list));
   localStorage.setItem(
     legacy,
-    JSON.stringify(list.slice(0, 6).map((e) => e.name)),
+    JSON.stringify(
+      list
+        .filter((e) => e.visited !== null || !e.favorite)
+        .slice(0, 6)
+        .map((e) => e.name),
+    ),
   );
 }
 export function rememberProfile(name: string) {

@@ -1235,10 +1235,20 @@ dialog::backdrop {
   grid-template-columns: 1fr 1fr 1fr;
   gap: 12px;
 }
-.compare-row meter {
-  width: 100%;
-  accent-color: var(--accent);
+.comparison-track {
+  display: block;
+  height: 6px;
+  background: var(--edge);
+  border-radius: 4px;
+  margin-top: 5px;
+  overflow: hidden;
 }
+.comparison-track > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
 .chart-empty {
   padding-block: 24px;
 }

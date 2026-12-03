@@ -2,6 +2,7 @@
 
 ## 0.3.0 · Advanced Developer Analytics
 
+- Compare usa el acento del tema activo y el historial excluye favoritos cuya fecha de visita se borró.
 - Exportaciones JSON, CSV y Markdown con diálogo de guardado nativo, evidencia de ecosistemas por topics y pruebas de los seis temas.
 - Compilación manual de Windows x64 con instalador NSIS como artefacto privado.
 - Analytics y Compare muestran datos por periodo, Technology Profile y cobertura por perfil. Developers guarda favoritos e historial local.

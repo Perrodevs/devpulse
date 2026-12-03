@@ -2,12 +2,24 @@ import { useState } from "react";
 import { useRouter } from "@/desktop/navigation";
 import { Search } from "lucide-react";
 import { normalizeUsername } from "@/lib/username";
-import { entries } from "@/analytics/history";
+
 export { rememberProfile } from "@/analytics/history";
 export function recentNames() {
-  return entries()
-    .slice(0, 6)
-    .map((r) => r.name);
+  try {
+    const list: unknown = JSON.parse(
+      localStorage.getItem("devpulse-recent") ?? "[]",
+    );
+    return Array.isArray(list)
+      ? list
+          .filter(
+            (n): n is string =>
+              typeof n === "string" && normalizeUsername(n) === n,
+          )
+          .slice(0, 6)
+      : [];
+  } catch {
+    return [];
+  }
 }
 export function ProfileSearch() {
   const router = useRouter();

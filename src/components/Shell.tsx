@@ -28,6 +28,7 @@ export function Shell({
     path === "/analytics" &&
     new URL(location, "https://devpulse.local").searchParams.get("user");
   const live = path.startsWith("/developer/") || !!analyticsUser;
+  const publicWorkspace = live || ["/compare", "/developers"].includes(path);
   const profilePath = analyticsUser
     ? "/developer/" + encodeURIComponent(analyticsUser)
     : path;
@@ -87,7 +88,7 @@ export function Shell({
         <div className="workspace">
           <Layers size={17} />
           <span>
-            {live ? "GitHub workspace" : "Demo workspace"}
+            {publicWorkspace ? "GitHub workspace" : "Demo workspace"}
             <small>DEVPULSE v0.3.0</small>
           </span>
         </div>
@@ -150,9 +151,7 @@ export function Shell({
             </button>
             <span className="demo">
               <i />
-              {live || ["compare", "developers"].includes(path.slice(1))
-                ? "Public GitHub"
-                : "Demo mode"}
+              {publicWorkspace ? "Public GitHub" : "Demo mode"}
             </span>
             <Link
               className="icon"
