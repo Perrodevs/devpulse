@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Licencia MIT de Perrodevs y avisos de terceros incluidos en la distribución.
+
 - La confirmación cloud en macOS se cierra cuando vence o se cancela su solicitud.
 
 - Compare muestra eventos públicos recientes cuando falta cobertura del calendario, y redondea los porcentajes de lenguaje con su unidad. El feed incluye estrellas otorgadas y cambios de repositorio a público. Los ejes de conteos usan enteros.

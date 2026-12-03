@@ -6,7 +6,7 @@ The UI uses React, React DOM, Recharts, Lucide React, Zod and the Tauri API. The
 
 The bundled Geist and Geist Mono font files are copyright 2023 Vercel, in collaboration with basement.studio, under the SIL Open Font License 1.1. The full notice ships next to the fonts. [Font license](../public/fonts/LICENSE.txt)
 
-To refresh the inventory, inspect the version and license fields in package-lock.json and run Cargo metadata for each target. Reconcile the exact binary contents and their required notices before public redistribution. The owner has yet to select a license for DevPulse itself.
+To refresh the inventory, inspect the version and license fields in package-lock.json and run Cargo metadata for each target. Redistributed notices accompany both desktop packages. DevPulse code is licensed under MIT by Perrodevs. The app icon and badge are project assets. The UI uses Lucide icons and the existing illustrations. The screenshots depict the application and public GitHub or demo data. [Notices](../THIRD_PARTY_NOTICES.md) · [Project license](../LICENSE)
 
 ```sh
 cargo metadata --locked --manifest-path src-tauri/Cargo.toml --format-version 1 --filter-platform aarch64-apple-darwin

@@ -3,6 +3,8 @@ name = "devpulse"
 version = "0.6.0"
 edition = "2021"
 publish = false
+license = "MIT"
+repository = "https://github.com/Perrodevs/devpulse"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
