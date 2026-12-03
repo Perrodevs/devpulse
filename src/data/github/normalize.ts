@@ -120,6 +120,8 @@ export function languageStats(repos: PublicRepository[]) {
   };
 }
 const eventTitles: Record<string, string> = {
+  WatchEvent: "Starred a repository",
+  PublicEvent: "Made a repository public",
   PushEvent: "Pushed commits",
   PullRequestEvent: "Pull request activity",
   IssuesEvent: "Issue activity",

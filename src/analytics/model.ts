@@ -51,6 +51,14 @@ function sum(rows: [string, number][]) {
   for (const [k, v] of rows) totals.set(k, (totals.get(k) ?? 0) + v);
   return [...totals].map(([label, value]) => ({ label, value }));
 }
+export function eventsByDay(events: Source["events"]) {
+  return (
+    events &&
+    sum(events.map((e) => [e.date.slice(0, 10), 1])).sort((a, b) =>
+      a.label.localeCompare(b.label),
+    )
+  );
+}
 export const ecosystemTopics = [
   "react",
   "angular",

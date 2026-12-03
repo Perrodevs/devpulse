@@ -16,7 +16,7 @@ La consulta lee hasta 50 grupos de repositorios con commits y 100 registros por 
 
 ## Actividad y tendencias
 
-El feed toma la primera página de 30 eventos de la cuenta e incluye pushes, pull requests, issues, releases, forks y creación de repositorios. Excluye creación de ramas y tags. Un feed vacío describe esa ventana. GitHub documenta hasta 300 eventos en los últimos 30 días y posibles retrasos de hasta seis horas. Los eventos recientes no reconstruyen el calendario. El modo real no muestra tendencias históricas inventadas. [Events API](https://docs.github.com/en/rest/activity/events)
+El feed toma la primera página de 30 eventos de la cuenta e incluye pushes, pull requests, issues, releases, forks, estrellas otorgadas, cambios de repositorio a público y creación de repositorios. Excluye creación de ramas y tags. Un feed vacío describe esa ventana. GitHub documenta hasta 300 eventos en los últimos 30 días y posibles retrasos de hasta seis horas. Los eventos recientes no reconstruyen el calendario. El modo real no muestra tendencias históricas inventadas. [Events API](https://docs.github.com/en/rest/activity/events)
 
 ## Fecha de lectura
 

@@ -3,7 +3,13 @@ import { ExportControls } from "./ExportControls";
 import { useState } from "react";
 import { useRouter } from "../desktop/navigation";
 import { normalizeUsername } from "../lib/username";
-import { analyze, startDate, type Source, type Analysis } from "./model";
+import {
+  eventsByDay,
+  analyze,
+  startDate,
+  type Source,
+  type Analysis,
+} from "./model";
 import { useSource } from "./useSource";
 import { demo } from "./demo";
 import { useRange } from "./Range";
@@ -188,18 +194,7 @@ function ReportBody({ a }: { a: Analysis }) {
         <Chart
           title="Public repository activity"
           legend="Recent public events by date, including activity in third-party projects"
-          points={
-            a.events &&
-            Object.entries(
-              a.events.reduce<Record<string, number>>((acc, e) => {
-                const k = e.date.slice(0, 10);
-                acc[k] = (acc[k] ?? 0) + 1;
-                return acc;
-              }, {}),
-            )
-              .sort()
-              .map(([label, value]) => ({ label, value }))
-          }
+          points={eventsByDay(a.events)}
         />
         <Chart
           title="Primary languages"
@@ -238,6 +233,7 @@ function ReportBody({ a }: { a: Analysis }) {
       </p>
       <Chart
         title="Language distribution"
+        percent={a.source === "Demo"}
         legend={
           a.source === "Demo"
             ? "Simulated share of code (%)"

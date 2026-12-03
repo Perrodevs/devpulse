@@ -8,6 +8,7 @@ import {
   profile,
   repository,
   languageStats,
+  events,
 } from "../../src/data/github/normalize";
 import {
   GitHubClient,
@@ -221,4 +222,27 @@ it("distinguishes a forbidden credential from GraphQL throttling over HTTP 200",
   await expect(
     client.request("/graphql", sig, { query: "test" }),
   ).rejects.toMatchObject({ code: "rate" });
+});
+
+it("includes stars and visibility events only for the requested public actor", () => {
+  const row = {
+    id: "12",
+    type: "WatchEvent",
+    public: true,
+    actor: { login: "Example" },
+    repo: { name: "test/public" },
+    created_at: "2026-11-30T16:03:20Z",
+    payload: { action: "started" },
+  };
+  expect(
+    events(
+      [
+        row,
+        { ...row, type: "PublicEvent", payload: null },
+        { ...row, public: false },
+        { ...row, actor: { login: "other" } },
+      ],
+      "example",
+    ).map((e) => e.title),
+  ).toEqual(["Starred a repository", "Made a repository public"]);
 });

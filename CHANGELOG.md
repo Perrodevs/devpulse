@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Compare muestra eventos públicos recientes cuando falta cobertura del calendario, y redondea los porcentajes de lenguaje con su unidad. El feed incluye estrellas otorgadas y cambios de repositorio a público. Los ejes de conteos usan enteros.
+
 ## 0.6.0 · Security and release readiness
 
 - DMG Apple Silicon y NSIS Windows x64 de revisión. Se documentaron auditoría, privacidad, atribuciones y criterios para la publicación.

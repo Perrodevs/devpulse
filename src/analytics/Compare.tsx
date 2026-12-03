@@ -4,7 +4,7 @@ import Link from "@/desktop/navigation";
 import { useState } from "react";
 import { normalizeUsername } from "../lib/username";
 import { useSource } from "./useSource";
-import { analyze, startDate, type Source } from "./model";
+import { analyze, eventsByDay, startDate, type Source } from "./model";
 import { useRange } from "./Range";
 import { fmt } from "./Analytics";
 import { Chart } from "./Chart";
@@ -69,6 +69,7 @@ function Comparison({ left, right }: { left: Source; right: Source }) {
   const end = [left.asOf, right.asOf].sort()[0].slice(0, 10),
     range = useRange(end, startDate(end, "12"));
   const reports = [left, right].map((s) => analyze(s, range.from, range.to));
+  const useCalendar = reports.every((report) => report.monthly !== null);
   return (
     <>
       <ContextLink
@@ -121,17 +122,41 @@ function Comparison({ left, right }: { left: Source; right: Source }) {
                 );
               },
             )}
+            {!useCalendar && (
+              <p className="caption">
+                Public contribution totals require a verified calendar for the
+                selected dates.{" "}
+                <Link href="/settings#github-connection">
+                  GitHub connection settings
+                </Link>
+              </p>
+            )}
           </section>
           <div className="analysis-grid">
             {reports.map((a) => (
               <div className="analysis" key={a.profile}>
                 <Chart
-                  title={"Activity · @" + a.profile}
-                  legend="Monthly public contributions in the common period"
-                  points={a.monthly}
+                  title={
+                    (useCalendar ? "Contributions · @" : "Public events · @") +
+                    a.profile
+                  }
+                  legend={
+                    useCalendar
+                      ? "Monthly public contributions in the common period"
+                      : "Daily activity from a sample of up to 30 recent public events in the selected period"
+                  }
+                  points={useCalendar ? a.monthly : eventsByDay(a.events)}
+                  emptyMessage={
+                    useCalendar
+                      ? undefined
+                      : a.events === null
+                        ? "Public event data could not be retrieved."
+                        : "No events from the recent sample fall in this period."
+                  }
                 />
                 <Chart
                   title={"Languages · @" + a.profile}
+                  percent
                   legend={
                     fmt(a.coverage.byteMaps) +
                     " sampled repositories · share of bytes (%)"

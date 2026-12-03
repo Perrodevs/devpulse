@@ -45,9 +45,20 @@ test("compares public coverage and persists a favorite independently from histor
               complete: !partial,
               days: null,
               notes: [],
-              events: null,
-              languages: [],
-              analyzed: 0,
+              events: partial
+                ? null
+                : [
+                    {
+                      id: "1",
+                      date: "2026-11-28",
+                      repo: "first/public",
+                      title: "Push",
+                    },
+                  ],
+              languages: partial
+                ? [{ name: "CSS", share: 1.7078431780928545 }]
+                : [],
+              analyzed: partial ? 1 : 0,
               refreshed: "2026-11-30T12:00:00Z",
             },
     });
@@ -62,6 +73,28 @@ test("compares public coverage and persists a favorite independently from histor
   await expect(page.locator(".compare-row").nth(1)).toContainText(
     "Unavailable",
   );
+  const activity = page
+    .locator("section")
+    .filter({
+      has: page.getByRole("heading", {
+        name: "Public events · @first",
+        exact: true,
+      }),
+    });
+  await expect(activity.getByText("2026-11-28")).toBeVisible();
+  await expect(
+    page.getByText("Public event data could not be retrieved."),
+  ).toBeVisible();
+  const languages = page
+    .locator("section")
+    .filter({
+      has: page.getByRole("heading", {
+        name: "Languages · @second",
+        exact: true,
+      }),
+    });
+  await languages.locator(".recharts-bar-rectangle path").hover();
+  await expect(languages.getByText("1.71%", { exact: true })).toBeVisible();
   await page.goto("/developers");
   const row = page.locator(".library-row").filter({ hasText: "@second" });
   await row.getByRole("button", { name: "Favorite", exact: true }).click();
