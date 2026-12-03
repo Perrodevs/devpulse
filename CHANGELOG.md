@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0-beta.1 · First public beta candidate
+## 1.0.0-beta.1 · First public beta
 
-- Candidato 59f1e6a verificado. Los hashes de los paquetes y los resultados completos figuran en docs/PHASE_07_REPORT.md.
+- [Primera beta publicada](https://github.com/Perrodevs/devpulse/releases/tag/v1.0.0-beta.1) desde 59f1e6a. Los hashes de los paquetes y los resultados completos figuran en docs/PHASE_07_REPORT.md.
 - Guía de instalación de la beta, matrices de compatibilidad y normas de participación.
 - Validación para pull requests y empaquetado manual por plataforma con permisos de lectura.
 - Licencia MIT de Perrodevs y avisos de terceros incluidos en la distribución.

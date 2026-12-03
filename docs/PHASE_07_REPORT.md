@@ -8,15 +8,15 @@ El titular MIT es Perrodevs, propietario del repositorio y autor registrado con 
 
 ## Registro de entrega
 
-Los artefactos previstos son DevPulse_1.0.0-beta.1_aarch64.dmg, DevPulse_1.0.0-beta.1_x64-setup.exe y SHA256SUMS.txt. El manifiesto se genera sobre los bytes finales después de compilar el commit candidato. El informe de verificación de main puede actualizarse después para identificar ese commit y sus hashes.
+DevPulse 1.0.0-beta.1 se publicó como prerelease bajo licencia MIT con autorización final del propietario. [Repositorio público](https://github.com/Perrodevs/devpulse) · [Primera beta pública](https://github.com/Perrodevs/devpulse/releases/tag/v1.0.0-beta.1)
 
-Estado público: pendiente de confirmación del propietario. Tag previsto: v1.0.0-beta.1, pendiente. [Repositorio de destino](https://github.com/Perrodevs/devpulse) · [Destino previsto de la prerelease](https://github.com/Perrodevs/devpulse/releases/tag/v1.0.0-beta.1). Los enlaces públicos y las descargas anónimas se comprobarán tras publicar.
+Descargas verificadas sin autenticación: [DMG Apple Silicon](https://github.com/Perrodevs/devpulse/releases/download/v1.0.0-beta.1/DevPulse_1.0.0-beta.1_aarch64.dmg) · [Instalador Windows x64](https://github.com/Perrodevs/devpulse/releases/download/v1.0.0-beta.1/DevPulse_1.0.0-beta.1_x64-setup.exe) · [SHA256SUMS.txt](https://github.com/Perrodevs/devpulse/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)
 
 [Notas oficiales](BETA_RELEASE_NOTES.md) · [Estado de preparación](RELEASE_READINESS.md) · [Retrospectiva](PROJECT_RETROSPECTIVE.md)
 
 ## Resultado verificado del candidato
 
-**READY FOR PUBLIC BETA WITH LIMITATIONS**. Commit que debe recibir el tag anotado y al que pertenecen los dos paquetes: `59f1e6ab90e569a41eb18f0f682426e57054755c`. La actualización posterior de main registra los resultados. Se debe usar explícitamente el SHA candidato al crear el tag.
+El tag anotado v1.0.0-beta.1 (objeto `301706b52d2a4dc8fa9fd51b26a5f388121cbb06`) apunta a `59f1e6ab90e569a41eb18f0f682426e57054755c`. Ambos instaladores proceden de ese commit. El checkpoint de main fue a319dc4.
 
 | Artefacto | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -38,7 +38,7 @@ La revisión cubrió los 231 archivos del candidato, las tres ramas, los dos tag
 
 npm audit informó cero vulnerabilidades en 311 dependencias. Cargo audit informó cero vulnerabilidades y cuatro avisos de mantenimiento (chrono, zbus_names, zvariant, zvariant_derive). Los últimos tres están en el lockfile y fuera de las resoluciones de los dos objetivos revisados. Se conserva el seguimiento de dependencias transitivas sin actualizar el árbol en masa.
 
-Descripción y topics configurados. Issues habilitados. GitHub respondió 404 al consultar y al intentar activar los reportes privados de vulnerabilidades en el repositorio privado. Reintentar al hacerlo público. SECURITY.md explica cómo pedir un canal privado mientras el formulario esté indisponible.
+Descripción y topics configurados. Issues habilitados. Los reportes privados de vulnerabilidades quedaron habilitados y GitHub confirmó ese estado después de cambiar la visibilidad.
 
 ### Commits y publicación
 
@@ -47,5 +47,10 @@ Descripción y topics configurados. Issues habilitados. GitHub respondió 404 al
 - 5162589 — versión visible y metadatos.
 - 1e1cc18 — validación y empaquetado manual.
 - 59f1e6a — candidato, documentación de comunidad, notas y retrospectiva.
+- a319dc4 — informe de verificación previo a la autorización de publicación.
 
-El repositorio permanece privado a la espera de confirmación. Tras la aprobación, verificar los hashes locales, cambiar la visibilidad, crear el tag anotado sobre el SHA indicado, publicar una prerelease con los tres archivos y comprobar descargas anónimas contra el manifiesto. Registrar el resultado público después de esas comprobaciones.
+## Comprobación pública
+
+En una sesión sin autenticación se verificaron el repositorio, la página de la prerelease, el árbol del tag, la licencia y el informe. Se cotejaron 35 archivos de documentación, capturas y código con los archivos locales. GitHub marcó la publicación como prerelease y reconoció la licencia MIT. Las notas publicadas coinciden con el texto oficial en inglés.
+
+Los tres adjuntos se descargaron de sus URL públicas y coincidieron byte por byte con los archivos autorizados. Los SHA-256 de ambos instaladores coincidieron tanto con los valores aprobados como con el manifiesto descargado. El manifiesto tiene SHA-256 `3a73efc32f2610ad155f6b2b5978b756d1cbfd303755ef9f6078884669a581b5`. El escaneo anterior al cambio de visibilidad cubrió 46 commits sin detecciones de secretos.

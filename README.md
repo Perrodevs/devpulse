@@ -12,7 +12,7 @@ DevPulse is an open-source, privacy-first desktop application for GitHub analyti
 
 ## Installation and quick start
 
-1. Open [GitHub Releases](https://github.com/Perrodevs/devpulse/releases) and select **v1.0.0-beta.1** when published. Download the arm64 DMG for macOS or the x64 setup executable for Windows, together with SHA256SUMS.txt.
+1. Open the [v1.0.0-beta.1 release](https://github.com/Perrodevs/devpulse/releases/tag/v1.0.0-beta.1). Download the arm64 DMG for macOS or the x64 setup executable for Windows, together with SHA256SUMS.txt.
 2. Compare the checksum with the matching line in that file. On macOS, run `shasum -a 256 DevPulse_1.0.0-beta.1_aarch64.dmg`. In PowerShell, run `Get-FileHash .\DevPulse_1.0.0-beta.1_x64-setup.exe -Algorithm SHA256`.
 3. On macOS, open the DMG and copy DevPulse into Applications. On Windows, run the per-user installer. This beta uses an ad hoc macOS signature and has no notarization or commercial Windows signature. Gatekeeper or SmartScreen may warn or block installation. Follow your device policy and review the platform guidance. [Apple app security](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) · [Microsoft SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/)
 4. Open DevPulse and choose the offline demo or enter a public GitHub username. Try Repository Explorer with `octocat/Hello-World`, then choose **Open insights**. Built-in runs on your device without an API key.
@@ -139,7 +139,7 @@ React and TypeScript render the shared interface. Vite serves the development pr
 | Repository Intelligence and comparison | Delivered in 0.4.0 |
 | Hybrid AI Insights | Delivered in 0.5.0 |
 | Security and release readiness | 0.6.0 private candidate, ready with limitations |
-| Open-source release | 1.0.0-beta.1 prepared for the publication checkpoint |
+| Open-source release | First public beta published under MIT |
 
 [Phase 06 report](docs/PHASE_06_REPORT.md) · [Security audit](docs/SECURITY_AUDIT.md) · [Privacy](docs/PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [Third-party licenses](docs/THIRD_PARTY.md)
 

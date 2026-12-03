@@ -9,3 +9,7 @@ Analytics añadió fechas UTC, distribución por lenguajes, tendencias y compara
 Insights se construyó sobre evidencias con procedencia. Built-in funciona sin conexión con la demo o datos guardados. Ollama y los adaptadores opcionales eligen referencias verificables. La aplicación conserva los valores originales y exige consentimiento por solicitud cloud. La auditoría llevó a sacar el alta del PAT de la webview, limitar lecturas y ligar el diálogo de aprobación al plazo de la operación.
 
 La lección de distribución fue distinguir un instalador compilado de una experiencia probada. Apple Silicon permitió validar la interfaz y el ciclo de vida real. Rosetta y el runner Windows aportaron pruebas más acotadas. Los siguientes candidatos pueden ampliar la validación interactiva en Windows, probar LM Studio, completar el calendario con un PAT dedicado y evaluar firma comercial. Estas verificaciones tienen prioridad sobre ampliar las funciones de la beta.
+
+## Lanzamiento del Day 01
+
+La primera beta pública salió bajo licencia MIT desde el commit 59f1e6a. El tag anotado fija el código de los instaladores y main conserva el informe de verificación posterior. Descargar ambos paquetes sin sesión y comparar sus bytes con el manifiesto permitió comprobar exactamente lo que recibe un usuario. [Repositorio público](https://github.com/Perrodevs/devpulse) · [DevPulse v1.0.0-beta.1](https://github.com/Perrodevs/devpulse/releases/tag/v1.0.0-beta.1) · [Informe de cierre](PHASE_07_REPORT.md)
