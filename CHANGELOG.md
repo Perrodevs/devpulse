@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 · Hybrid AI Insights
+
+- Contratos tipados para proveedores y selección de evidencias verificables.
+
 ## 0.4.0 · Repository Intelligence
 
 - Presentación en inglés con insignias locales, cinco capturas verificadas, matriz de capacidades por autenticación y soporte por plataforma.
