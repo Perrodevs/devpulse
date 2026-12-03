@@ -596,6 +596,25 @@ mod tests {
     }
     #[tokio::test]
     #[ignore = "requires running Ollama with smollm2:135m already installed"]
+    async fn cancel_live_ollama_job() {
+        let jobs = Jobs::default();
+        let cfg = || cfg(Kind::Ollama, "http://127.0.0.1:11434");
+        let run = run_job(&jobs, 71, cfg(), Action::Generate, vec![fact()], false);
+        let stop = async {
+            tokio::time::sleep(Duration::from_millis(10)).await;
+            cancel(&jobs, 71);
+        };
+        let (result, ()) = tokio::join!(run, stop);
+        assert_eq!(result.unwrap_err(), "Request cancelled.");
+        assert!(run_job(&jobs, 72, cfg(), Action::Discover, vec![], false)
+            .await
+            .unwrap()["models"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("smollm2:135m")));
+    }
+    #[tokio::test]
+    #[ignore = "requires running Ollama with smollm2:135m already installed"]
     async fn existing_ollama() {
         let c = cfg(Kind::Ollama, "http://127.0.0.1:11434");
         assert!(
