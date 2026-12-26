@@ -1,0 +1,58 @@
+.review {
+  margin-block: 16px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.review h2,
+.review b,
+.review summary {
+  color: var(--text);
+}
+.review summary {
+  cursor: pointer;
+  padding-block: 10px;
+}
+.review strong,
+.review a {
+  color: var(--accent);
+}
+.review strong {
+  font: 600 21px var(--mono);
+}
+.review-head,
+.review-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.review-actions {
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+.review-row {
+  border-top: 1px solid var(--edge);
+  padding-block: 10px;
+}
+.review-row b {
+  margin-right: 6px;
+}
+.review-track {
+  display: flex;
+  gap: 3px;
+  height: 7px;
+  margin: 16px 0;
+}
+.review-track span {
+  background: var(--edge);
+  border-radius: 3px;
+}
+.review-track .present {
+  background: var(--accent);
+}
+.review-track .gap {
+  background: var(--meta);
+}

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Load chart components on demand to keep Recharts out of the entry bundle.
+- Add Repository Doctor with weighted coverage and local JSON and Markdown reports.
 
 ## 1.0.0-beta.1 · First public beta
 

@@ -1,3 +1,4 @@
+import { Doctor } from "./Doctor";
 import { ContextLink } from "@/insights/ContextLink";
 import { useState } from "react";
 import {
@@ -193,6 +194,7 @@ function Detail({ data: d }: { data: Intelligence }) {
           ))}
         </div>
       </section>
+      <Doctor key={d.queried} data={d} />
       <div className="analysis-metrics">
         {[
           { name: "Stars", n: r.stargazers_count, Icon: Star },
