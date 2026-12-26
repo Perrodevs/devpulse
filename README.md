@@ -19,6 +19,16 @@ DevPulse is an open-source, privacy-first desktop application for GitHub analyti
 
 ![Repository Intelligence displaying the public octocat/Hello-World repository in the macOS app](docs/assets/repository-intelligence.webp)
 
+## Local recommendations (development branch)
+
+In **Repositories** or a public profile, open **Project Intelligence**. The top three suggestions follow the directory filters. Expand the list or select **Quick wins only** for metadata edits. Archived repositories and forks are excluded. The ranking uses the current snapshot and makes no extra requests.
+
+A missing description adds 30 points, an unspecified license identifier adds 25, at least 90 days since the last GitHub update adds 20, and missing topics add 15. Stars add up to 10 points using the ceiling of log₂(stars + 1). Higher scores mean higher review priority. An update can reflect metadata changes. Inactivity alone does not establish abandonment.
+
+Open a public repository in **Repository Explorer** to see **Repository Doctor**. Expand **Evidence and weights** to inspect seven checks. A higher score means more of the known signals were detected. For example, a detected README (30) and a missing issue template (10) with all other signals unavailable yield 75/100 with 40% weighted coverage. Review coverage before comparing scores. Stable releases may be irrelevant for a website. Tests and CI are outside this assessment.
+
+Use **Save Markdown** or **Save JSON** to keep the evidence and suggested actions. Both features use built-in rules and require no model or AI key. Opening a live repository still requires GitHub data.
+
 ## Explore a repository
 
 1. Open **Repository Explorer** and enter `octocat/Hello-World`, or follow a repository from a developer's public profile.

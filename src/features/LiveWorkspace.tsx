@@ -227,6 +227,7 @@ export function LiveWorkspace({ user }: { user: string }) {
           </div>
           <div id="repositories">
             <Repositories
+              snapshot={data.refreshed}
               full
               repos={data.repositories}
               live

@@ -4,6 +4,7 @@
 
 - Load chart components on demand to keep Recharts out of the entry bundle.
 - Add Repository Doctor with weighted coverage and local JSON and Markdown reports.
+- Rank filtered projects locally and explain priority points, with a quick wins filter.
 
 ## 1.0.0-beta.1 · First public beta
 

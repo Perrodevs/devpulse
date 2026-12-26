@@ -73,6 +73,7 @@ export function Workspace({
       )}
       {(slug === "" || slug === "repositories") && (
         <Repositories
+          snapshot={data.days.at(-1)?.date}
           repos={data.repositories}
           full={slug === "repositories"}
           initial={query}

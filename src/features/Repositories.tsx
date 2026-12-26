@@ -1,3 +1,4 @@
+import { Priorities } from "./repository/Priorities";
 import Link from "@/desktop/navigation";
 import { useState } from "react";
 import { BookMarked, Star, GitFork, Scale, Search } from "lucide-react";
@@ -13,12 +14,14 @@ export function Repositories({
   initial = "",
   live = false,
   complete = true,
+  snapshot,
 }: {
   repos: Repository[];
   full?: boolean;
   initial?: string;
   live?: boolean;
   complete?: boolean;
+  snapshot?: string;
 }) {
   const [query, setQuery] = useState(initial),
     [lang, setLang] = useState("All languages"),
@@ -115,6 +118,9 @@ export function Repositories({
             </>
           )}
         </div>
+      )}
+      {full && snapshot && list.length > 0 && (
+        <Priorities repos={list} snapshot={snapshot} complete={complete} />
       )}
       <div className="repogrid">
         {(full ? list : list.slice(0, 3)).map((r) => (
