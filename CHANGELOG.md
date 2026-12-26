@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Load chart components on demand to keep Recharts out of the entry bundle.
+
 ## 1.0.0-beta.1 · First public beta
 
 - [Primera beta publicada](https://github.com/Perrodevs/devpulse/releases/tag/v1.0.0-beta.1) desde 59f1e6a. Los hashes de los paquetes y los resultados completos figuran en docs/PHASE_07_REPORT.md.
